@@ -1,0 +1,397 @@
+[0.010s] Invoking command in '/home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/build/fastlio2': AMENT_PREFIX_PATH=/home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/install/livox_ros_driver2:${AMENT_PREFIX_PATH} CMAKE_PREFIX_PATH=/home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/install/livox_ros_driver2:/opt/ros/humble LD_LIBRARY_PATH=/home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/install/livox_ros_driver2/lib:${LD_LIBRARY_PATH} PYTHONPATH=/home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/install/livox_ros_driver2/local/lib/python3.10/dist-packages:${PYTHONPATH} /usr/bin/cmake /home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/src/fastlio2 -DROS_EDITION=ROS2 -DDISTRO_ROS=humble -DCMAKE_INSTALL_PREFIX=/home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/install/fastlio2
+[0.077s] -- The C compiler identification is GNU 11.4.0
+[0.126s] -- The CXX compiler identification is GNU 11.4.0
+[0.135s] -- Detecting C compiler ABI info
+[0.222s] -- Detecting C compiler ABI info - done
+[0.233s] -- Check for working C compiler: /usr/bin/cc - skipped
+[0.233s] -- Detecting C compile features
+[0.233s] -- Detecting C compile features - done
+[0.237s] -- Detecting CXX compiler ABI info
+[0.333s] -- Detecting CXX compiler ABI info - done
+[0.343s] -- Check for working CXX compiler: /usr/bin/c++ - skipped
+[0.343s] -- Detecting CXX compile features
+[0.344s] -- Detecting CXX compile features - done
+[0.346s] -- Found ament_cmake: 1.3.14 (/opt/ros/humble/share/ament_cmake/cmake)
+[0.485s] -- Found Python3: /usr/bin/python3 (found version "3.10.12") found components: Interpreter 
+[0.551s] -- Found rclcpp: 16.0.18 (/opt/ros/humble/share/rclcpp/cmake)
+[0.584s] -- Found rosidl_generator_c: 3.1.8 (/opt/ros/humble/share/rosidl_generator_c/cmake)
+[0.587s] -- Found rosidl_adapter: 3.1.8 (/opt/ros/humble/share/rosidl_adapter/cmake)
+[0.592s] -- Found rosidl_generator_cpp: 3.1.8 (/opt/ros/humble/share/rosidl_generator_cpp/cmake)
+[0.599s] -- Using all available rosidl_typesupport_c: rosidl_typesupport_fastrtps_c;rosidl_typesupport_introspection_c
+[0.609s] -- Using all available rosidl_typesupport_cpp: rosidl_typesupport_fastrtps_cpp;rosidl_typesupport_introspection_cpp
+[0.634s] -- Found rmw_implementation_cmake: 6.1.2 (/opt/ros/humble/share/rmw_implementation_cmake/cmake)
+[0.636s] -- Found rmw_fastrtps_cpp: 6.2.10 (/opt/ros/humble/share/rmw_fastrtps_cpp/cmake)
+[0.707s] -- Found OpenSSL: /usr/lib/x86_64-linux-gnu/libcrypto.so (found version "3.0.2")  
+[0.731s] -- Found FastRTPS: /opt/ros/humble/include  
+[0.778s] -- Using RMW implementation 'rmw_fastrtps_cpp' as default
+[0.783s] -- Looking for pthread.h
+[0.842s] -- Looking for pthread.h - found
+[0.842s] -- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+[0.932s] -- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+[0.934s] -- Found Threads: TRUE  
+[0.977s] -- Found tf2: 0.25.19 (/opt/ros/humble/share/tf2/cmake)
+[0.991s] -- Found tf2_ros: 0.25.19 (/opt/ros/humble/share/tf2_ros/cmake)
+[1.048s] -- Found nav_msgs: 4.9.1 (/opt/ros/humble/share/nav_msgs/cmake)
+[1.059s] -- Found sensor_msgs: 4.9.1 (/opt/ros/humble/share/sensor_msgs/cmake)
+[1.069s] -- Found livox_ros_driver2: 1.0.0 (/home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/install/livox_ros_driver2/share/livox_ros_driver2/cmake)
+[1.102s] -- Checking for module 'eigen3'
+[1.115s] --   Found eigen3, version 3.4.0
+[1.159s] -- Found Eigen: /usr/include/eigen3 (Required is at least version "3.1") 
+[1.159s] -- Eigen found (include: /usr/include/eigen3, version: 3.4.0)
+[1.188s] -- Checking for module 'flann'
+[1.202s] --   Found flann, version 1.9.1
+[1.254s] -- Found FLANN: /usr/lib/x86_64-linux-gnu/libflann_cpp.so  
+[1.255s] -- FLANN found (include: /usr/include, lib: /usr/lib/x86_64-linux-gnu/libflann_cpp.so)
+[2.293s] -- Checking for module 'libusb-1.0'
+[2.312s] --   Found libusb-1.0, version 1.0.25
+[2.364s] -- Found libusb: /usr/lib/x86_64-linux-gnu/libusb-1.0.so  
+[2.365s] -- OpenNI found (version: 1.5.4.0, include: /usr/include/ni, lib: /usr/lib/libOpenNI.so;libusb::libusb)
+[2.439s] -- OpenNI2 found (version: 2.2.0.33, include: /usr/include/openni2, lib: /usr/lib/x86_64-linux-gnu/libOpenNI2.so;libusb::libusb)
+[2.582s] -- Eigen found (include: /usr/include/eigen3, version: 3.4.0)
+[2.588s] -- OpenNI found (version: 1.5.4.0, include: /usr/include/ni, lib: /usr/lib/libOpenNI.so;libusb::libusb)
+[2.593s] -- OpenNI2 found (version: 2.2.0.33, include: /usr/include/openni2, lib: /usr/lib/x86_64-linux-gnu/libOpenNI2.so;libusb::libusb)
+[2.706s] -- Found Qhull version 8.0.2
+[2.826s] -- OpenNI found (version: 1.5.4.0, include: /usr/include/ni, lib: /usr/lib/libOpenNI.so;libusb::libusb)
+[2.946s] -- Found PCL_COMMON: /usr/lib/x86_64-linux-gnu/libpcl_common.so  
+[2.947s] -- Found PCL_KDTREE: /usr/lib/x86_64-linux-gnu/libpcl_kdtree.so  
+[2.947s] -- Found PCL_OCTREE: /usr/lib/x86_64-linux-gnu/libpcl_octree.so  
+[2.948s] -- Found PCL_SEARCH: /usr/lib/x86_64-linux-gnu/libpcl_search.so  
+[2.949s] -- Found PCL_SAMPLE_CONSENSUS: /usr/lib/x86_64-linux-gnu/libpcl_sample_consensus.so  
+[2.949s] -- Found PCL_FILTERS: /usr/lib/x86_64-linux-gnu/libpcl_filters.so  
+[2.949s] -- Found PCL_2D: /usr/include/pcl-1.12  
+[2.950s] -- Found PCL_GEOMETRY: /usr/include/pcl-1.12  
+[2.950s] -- Found PCL_IO: /usr/lib/x86_64-linux-gnu/libpcl_io.so  
+[2.951s] -- Found PCL_FEATURES: /usr/lib/x86_64-linux-gnu/libpcl_features.so  
+[2.951s] -- Found PCL_ML: /usr/lib/x86_64-linux-gnu/libpcl_ml.so  
+[2.952s] -- Found PCL_SEGMENTATION: /usr/lib/x86_64-linux-gnu/libpcl_segmentation.so  
+[2.953s] -- Found PCL_VISUALIZATION: /usr/lib/x86_64-linux-gnu/libpcl_visualization.so  
+[2.953s] -- Found PCL_SURFACE: /usr/lib/x86_64-linux-gnu/libpcl_surface.so  
+[2.954s] -- Found PCL_REGISTRATION: /usr/lib/x86_64-linux-gnu/libpcl_registration.so  
+[2.954s] -- Found PCL_KEYPOINTS: /usr/lib/x86_64-linux-gnu/libpcl_keypoints.so  
+[2.955s] -- Found PCL_TRACKING: /usr/lib/x86_64-linux-gnu/libpcl_tracking.so  
+[2.956s] -- Found PCL_RECOGNITION: /usr/lib/x86_64-linux-gnu/libpcl_recognition.so  
+[2.956s] -- Found PCL_STEREO: /usr/lib/x86_64-linux-gnu/libpcl_stereo.so  
+[2.957s] -- Found PCL_APPS: /usr/lib/x86_64-linux-gnu/libpcl_apps.so  
+[2.958s] -- Found PCL_IN_HAND_SCANNER: /usr/include/pcl-1.12  
+[2.958s] -- Found PCL_MODELER: /usr/include/pcl-1.12  
+[2.958s] -- Found PCL_POINT_CLOUD_EDITOR: /usr/include/pcl-1.12  
+[2.959s] -- Found PCL_OUTOFCORE: /usr/lib/x86_64-linux-gnu/libpcl_outofcore.so  
+[2.960s] -- Found PCL_PEOPLE: /usr/lib/x86_64-linux-gnu/libpcl_people.so  
+[3.340s] [33mCMake Warning (dev) at CMakeLists.txt:35 (find_package):
+[3.340s]   Policy CMP0074 is not set: find_package uses <PackageName>_ROOT variables.
+[3.340s]   Run "cmake --help-policy CMP0074" for policy details.  Use the cmake_policy
+[3.340s]   command to set the policy and suppress this warning.
+[3.340s] 
+[3.340s]   CMake variable PCL_ROOT is set to:
+[3.340s] 
+[3.340s]     /usr
+[3.340s] 
+[3.340s]   For compatibility, CMake is ignoring the variable.
+[3.340s] This warning is for project developers.  Use -Wno-dev to suppress it.
+[3.340s] [0m
+[3.360s] -- Found required Ceres dependency: Eigen version 3.4.0 in /usr/include/eigen3
+[3.363s] -- Found required Ceres dependency: glog
+[3.363s] -- Found required Ceres dependency: gflags
+[3.363s] -- Found Ceres version: 2.0.0 installed in: /usr with components: [EigenSparse, SparseLinearAlgebraLibrary, LAPACK, SuiteSparse, CXSparse, SchurSpecializations, Multithreading]
+[3.372s] -- Found ament_lint_auto: 0.12.15 (/opt/ros/humble/share/ament_lint_auto/cmake)
+[3.423s] -- Added test 'cppcheck' to perform static code analysis on C / C++ code
+[3.423s] -- Configured cppcheck include dirs: 
+[3.423s] -- Configured cppcheck exclude dirs and/or files: 
+[3.423s] -- Added test 'flake8' to check Python code syntax and style conventions
+[3.424s] -- Added test 'lint_cmake' to check CMake code style
+[3.424s] -- Added test 'pep257' to check Python code against some of the docstring style conventions in PEP 257
+[3.425s] -- Added test 'uncrustify' to check C / C++ code style
+[3.425s] -- Configured uncrustify additional arguments: 
+[3.426s] -- Added test 'xmllint' to check XML markup files
+[3.427s] -- Configuring done
+[3.448s] -- Generating done
+[3.449s] [33mCMake Warning:
+[3.449s]   Manually-specified variables were not used by the project:
+[3.450s] 
+[3.450s]     DISTRO_ROS
+[3.450s]     ROS_EDITION
+[3.450s] 
+[3.450s] [0m
+[3.455s] -- Build files have been written to: /home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/build/fastlio2
+[3.466s] Invoked command in '/home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/build/fastlio2' returned '0': AMENT_PREFIX_PATH=/home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/install/livox_ros_driver2:${AMENT_PREFIX_PATH} CMAKE_PREFIX_PATH=/home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/install/livox_ros_driver2:/opt/ros/humble LD_LIBRARY_PATH=/home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/install/livox_ros_driver2/lib:${LD_LIBRARY_PATH} PYTHONPATH=/home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/install/livox_ros_driver2/local/lib/python3.10/dist-packages:${PYTHONPATH} /usr/bin/cmake /home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/src/fastlio2 -DROS_EDITION=ROS2 -DDISTRO_ROS=humble -DCMAKE_INSTALL_PREFIX=/home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/install/fastlio2
+[3.467s] Invoking command in '/home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/build/fastlio2': AMENT_PREFIX_PATH=/home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/install/livox_ros_driver2:${AMENT_PREFIX_PATH} CMAKE_PREFIX_PATH=/home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/install/livox_ros_driver2:/opt/ros/humble LD_LIBRARY_PATH=/home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/install/livox_ros_driver2/lib:${LD_LIBRARY_PATH} PYTHONPATH=/home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/install/livox_ros_driver2/local/lib/python3.10/dist-packages:${PYTHONPATH} /usr/bin/cmake --build /home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/build/fastlio2 -- -j32 -l32
+[3.525s] [ 11%] [32mBuilding CXX object CMakeFiles/lio_node.dir/src/lio_node.cpp.o[0m
+[3.526s] [ 33%] [32mBuilding CXX object CMakeFiles/lio_node.dir/src/map_builder/ieskf.cpp.o[0m
+[3.526s] [ 33%] [32mBuilding CXX object CMakeFiles/lio_node.dir/src/map_builder/commons.cpp.o[0m
+[3.526s] [ 44%] [32mBuilding CXX object CMakeFiles/lio_node.dir/src/map_builder/imu_processor.cpp.o[0m
+[3.526s] [ 55%] [32mBuilding CXX object CMakeFiles/lio_node.dir/src/map_builder/ikd_Tree.cpp.o[0m
+[3.527s] [ 77%] [32mBuilding CXX object CMakeFiles/lio_node.dir/src/map_builder/map_builder.cpp.o[0m
+[3.527s] [ 77%] [32mBuilding CXX object CMakeFiles/lio_node.dir/src/map_builder/lidar_processor.cpp.o[0m
+[3.527s] [ 88%] [32mBuilding CXX object CMakeFiles/lio_node.dir/src/utils.cpp.o[0m
+[5.494s] /home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/src/fastlio2/src/map_builder/ikd_Tree.cpp: In instantiation of ‘[01m[Kvoid KD_TREE<PointType>::multi_thread_rebuild() [with PointType = pcl::PointXYZ][m[K’:
+[5.494s] [01m[K/home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/src/fastlio2/src/map_builder/ikd_Tree.cpp:1730:16:[m[K   required from here
+[5.494s] [01m[K/home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/src/fastlio2/src/map_builder/ikd_Tree.cpp:329:17:[m[K [01;35m[Kwarning: [m[Kunused variable ‘[01m[Kvalid_old[m[K’ [[01;35m[K]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wunused-variable-Wunused-variable]8;;[m[K]
+[5.494s]   329 |             int [01;35m[Kvalid_old[m[K = old_root_node->TreeSize - old_root_node->invalid_point_num;
+[5.494s]       |                 [01;35m[K^~~~~~~~~[m[K
+[5.494s] [01m[K/home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/src/fastlio2/src/map_builder/ikd_Tree.cpp:330:17:[m[K [01;35m[Kwarning: [m[Kunused variable ‘[01m[Kvalid_new[m[K’ [[01;35m[K]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wunused-variable-Wunused-variable]8;;[m[K]
+[5.494s]   330 |             int [01;35m[Kvalid_new[m[K = new_root_node->TreeSize - new_root_node->invalid_point_num;
+[5.494s]       |                 [01;35m[K^~~~~~~~~[m[K
+[5.494s] [01m[K/home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/src/fastlio2/src/map_builder/ikd_Tree.cpp:231:33:[m[K [01;35m[Kwarning: [m[Kunused variable ‘[01m[Knew_node_ptr[m[K’ [[01;35m[K]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wunused-variable-Wunused-variable]8;;[m[K]
+[5.495s]   231 |     KD_TREE_NODE *father_ptr, **[01;35m[Knew_node_ptr[m[K;
+[5.495s]       |                                 [01;35m[K^~~~~~~~~~~~[m[K
+[5.496s] /home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/src/fastlio2/src/map_builder/ikd_Tree.cpp: In instantiation of ‘[01m[Kvoid KD_TREE<PointType>::Rebuild(KD_TREE<PointType>::KD_TREE_NODE**) [with PointType = pcl::PointXYZ][m[K’:
+[5.496s] [01m[K/home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/src/fastlio2/src/map_builder/ikd_Tree.cpp:1730:16:[m[K   required from here
+[5.497s] [01m[K/home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/src/fastlio2/src/map_builder/ikd_Tree.cpp:751:13:[m[K [01;35m[Kwarning: [m[Kunused variable ‘[01m[Ksize_rec[m[K’ [[01;35m[K]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wunused-variable-Wunused-variable]8;;[m[K]
+[5.497s]   751 |         int [01;35m[Ksize_rec[m[K = (*root)->TreeSize;
+[5.497s]       |             [01;35m[K^~~~~~~~[m[K
+[5.497s] /home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/src/fastlio2/src/map_builder/ikd_Tree.cpp: In instantiation of ‘[01m[Kint KD_TREE<PointType>::Delete_by_range(KD_TREE<PointType>::KD_TREE_NODE**, BoxPointType, bool, bool) [with PointType = pcl::PointXYZ][m[K’:
+[5.497s] [01m[K/home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/src/fastlio2/src/map_builder/ikd_Tree.cpp:1730:16:[m[K   required from here
+[5.497s] [01m[K/home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/src/fastlio2/src/map_builder/ikd_Tree.cpp:802:21:[m[K [01;35m[Kwarning: [m[Kunused variable ‘[01m[KTimeout[m[K’ [[01;35m[K]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wunused-variable-Wunused-variable]8;;[m[K]
+[5.498s]   802 |     struct timespec [01;35m[KTimeout[m[K;
+[5.498s]       |                     [01;35m[K^~~~~~~[m[K
+[5.498s] /home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/src/fastlio2/src/map_builder/ikd_Tree.cpp: In instantiation of ‘[01m[Kvoid KD_TREE<PointType>::Delete_by_point(KD_TREE<PointType>::KD_TREE_NODE**, PointType, bool) [with PointType = pcl::PointXYZ][m[K’:
+[5.498s] [01m[K/home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/src/fastlio2/src/map_builder/ikd_Tree.cpp:1730:16:[m[K   required from here
+[5.498s] [01m[K/home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/src/fastlio2/src/map_builder/ikd_Tree.cpp:867:21:[m[K [01;35m[Kwarning: [m[Kunused variable ‘[01m[KTimeout[m[K’ [[01;35m[K]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wunused-variable-Wunused-variable]8;;[m[K]
+[5.498s]   867 |     struct timespec [01;35m[KTimeout[m[K;
+[5.498s]       |                     [01;35m[K^~~~~~~[m[K
+[5.498s] /home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/src/fastlio2/src/map_builder/ikd_Tree.cpp: In instantiation of ‘[01m[Kvoid KD_TREE<PointType>::Add_by_point(KD_TREE<PointType>::KD_TREE_NODE**, PointType, bool, int) [with PointType = pcl::PointXYZ][m[K’:
+[5.498s] [01m[K/home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/src/fastlio2/src/map_builder/ikd_Tree.cpp:1730:16:[m[K   required from here
+[5.498s] [01m[K/home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/src/fastlio2/src/map_builder/ikd_Tree.cpp:1006:21:[m[K [01;35m[Kwarning: [m[Kunused variable ‘[01m[KTimeout[m[K’ [[01;35m[K]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wunused-variable-Wunused-variable]8;;[m[K]
+[5.498s]  1006 |     struct timespec [01;35m[KTimeout[m[K;
+[5.499s]       |                     [01;35m[K^~~~~~~[m[K
+[5.499s] /home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/src/fastlio2/src/map_builder/ikd_Tree.cpp: In instantiation of ‘[01m[Kvoid KD_TREE<PointType>::Add_by_range(KD_TREE<PointType>::KD_TREE_NODE**, BoxPointType, bool) [with PointType = pcl::PointXYZ][m[K’:
+[5.499s] [01m[K/home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/src/fastlio2/src/map_builder/ikd_Tree.cpp:1730:16:[m[K   required from here
+[5.499s] [01m[K/home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/src/fastlio2/src/map_builder/ikd_Tree.cpp:946:21:[m[K [01;35m[Kwarning: [m[Kunused variable ‘[01m[KTimeout[m[K’ [[01;35m[K]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wunused-variable-Wunused-variable]8;;[m[K]
+[5.499s]   946 |     struct timespec [01;35m[KTimeout[m[K;
+[5.499s]       |                     [01;35m[K^~~~~~~[m[K
+[5.499s] /home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/src/fastlio2/src/map_builder/ikd_Tree.cpp: In instantiation of ‘[01m[Kvoid KD_TREE<PointType>::Search(KD_TREE<PointType>::KD_TREE_NODE*, int, PointType, KD_TREE<PointType>::MANUAL_HEAP&, float) [with PointType = pcl::PointXYZ][m[K’:
+[5.499s] [01m[K/home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/src/fastlio2/src/map_builder/ikd_Tree.cpp:1730:16:[m[K   required from here
+[5.499s] [01m[K/home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/src/fastlio2/src/map_builder/ikd_Tree.cpp:1097:63:[m[K [01;35m[Kwarning: [m[Ksuggest parentheses around ‘[01m[K&&[m[K’ within ‘[01m[K||[m[K’ [[01;35m[K]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wparentheses-Wparentheses]8;;[m[K]
+[5.499s]  1097 |     if (q.size() < k_nearest || [01;35m[Kdist_left_node < q.top().dist && dist_right_node < q.top().dist[m[K)
+[5.500s]       |                                 [01;35m[K~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[m[K
+[5.500s] [01m[K/home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/src/fastlio2/src/map_builder/ikd_Tree.cpp:1094:9:[m[K [01;35m[Kwarning: [m[Kunused variable ‘[01m[Kcur_search_counter[m[K’ [[01;35m[K]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wunused-variable-Wunused-variable]8;;[m[K]
+[5.500s]  1094 |     int [01;35m[Kcur_search_counter[m[K;
+[5.500s]       |         [01;35m[K^~~~~~~~~~~~~~~~~~[m[K
+[5.507s] /home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/src/fastlio2/src/map_builder/ikd_Tree.cpp: In instantiation of ‘[01m[Kint KD_TREE<PointType>::Add_Points(KD_TREE<PointType>::PointVector&, bool) [with PointType = pcl::PointXYZ; KD_TREE<PointType>::PointVector = std::vector<pcl::PointXYZ, Eigen::aligned_allocator<pcl::PointXYZ> >][m[K’:
+[5.507s] [01m[K/home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/src/fastlio2/src/map_builder/ikd_Tree.cpp:1730:16:[m[K   required from here
+[5.507s] [01m[K/home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/src/fastlio2/src/map_builder/ikd_Tree.cpp:485:23:[m[K [01;35m[Kwarning: [m[Kcomparison of integer expressions of different signedness: ‘[01m[Kint[m[K’ and ‘[01m[Kstd::vector<pcl::PointXYZ, Eigen::aligned_allocator<pcl::PointXYZ> >::size_type[m[K’ {aka ‘[01m[Klong unsigned int[m[K’} [[01;35m[K]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wsign-compare-Wsign-compare]8;;[m[K]
+[5.507s]   485 |     for (int i = 0; [01;35m[Ki < PointToAdd.size()[m[K; i++)
+[5.508s]       |                     [01;35m[K~~^~~~~~~~~~~~~~~~~~~[m[K
+[5.508s] [01m[K/home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/src/fastlio2/src/map_builder/ikd_Tree.cpp:502:39:[m[K [01;35m[Kwarning: [m[Kcomparison of integer expressions of different signedness: ‘[01m[Kint[m[K’ and ‘[01m[Kstd::vector<pcl::PointXYZ, Eigen::aligned_allocator<pcl::PointXYZ> >::size_type[m[K’ {aka ‘[01m[Klong unsigned int[m[K’} [[01;35m[K]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wsign-compare-Wsign-compare]8;;[m[K]
+[5.508s]   502 |             for (int index = 0; [01;35m[Kindex < Downsample_Storage.size()[m[K; index++)
+[5.508s]       |                                 [01;35m[K~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~[m[K
+[5.508s] [01m[K/home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/src/fastlio2/src/map_builder/ikd_Tree.cpp:478:9:[m[K [01;35m[Kwarning: [m[Kunused variable ‘[01m[KNewPointSize[m[K’ [[01;35m[K]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wunused-variable-Wunused-variable]8;;[m[K]
+[5.508s]   478 |     int [01;35m[KNewPointSize[m[K = PointToAdd.size();
+[5.508s]       |         [01;35m[K^~~~~~~~~~~~[m[K
+[5.509s] [01m[K/home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/src/fastlio2/src/map_builder/ikd_Tree.cpp:479:9:[m[K [01;35m[Kwarning: [m[Kunused variable ‘[01m[Ktree_size[m[K’ [[01;35m[K]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wunused-variable-Wunused-variable]8;;[m[K]
+[5.509s]   479 |     int [01;35m[Ktree_size[m[K = size();
+[5.509s]       |         [01;35m[K^~~~~~~~~[m[K
+[5.509s] /home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/src/fastlio2/src/map_builder/ikd_Tree.cpp: In instantiation of ‘[01m[Kvoid KD_TREE<PointType>::Add_Point_Boxes(std::vector<BoxPointType>&) [with PointType = pcl::PointXYZ][m[K’:
+[5.509s] [01m[K/home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/src/fastlio2/src/map_builder/ikd_Tree.cpp:1730:16:[m[K   required from here
+[5.509s] [01m[K/home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/src/fastlio2/src/map_builder/ikd_Tree.cpp:576:23:[m[K [01;35m[Kwarning: [m[Kcomparison of integer expressions of different signedness: ‘[01m[Kint[m[K’ and ‘[01m[Kstd::vector<BoxPointType>::size_type[m[K’ {aka ‘[01m[Klong unsigned int[m[K’} [[01;35m[K]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wsign-compare-Wsign-compare]8;;[m[K]
+[5.509s]   576 |     for (int i = 0; [01;35m[Ki < BoxPoints.size()[m[K; i++)
+[5.509s]       |                     [01;35m[K~~^~~~~~~~~~~~~~~~~~[m[K
+[5.510s] /home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/src/fastlio2/src/map_builder/ikd_Tree.cpp: In instantiation of ‘[01m[Kvoid KD_TREE<PointType>::Delete_Points(KD_TREE<PointType>::PointVector&) [with PointType = pcl::PointXYZ; KD_TREE<PointType>::PointVector = std::vector<pcl::PointXYZ, Eigen::aligned_allocator<pcl::PointXYZ> >][m[K’:
+[5.510s] [01m[K/home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/src/fastlio2/src/map_builder/ikd_Tree.cpp:1730:16:[m[K   required from here
+[5.510s] [01m[K/home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/src/fastlio2/src/map_builder/ikd_Tree.cpp:604:23:[m[K [01;35m[Kwarning: [m[Kcomparison of integer expressions of different signedness: ‘[01m[Kint[m[K’ and ‘[01m[Kstd::vector<pcl::PointXYZ, Eigen::aligned_allocator<pcl::PointXYZ> >::size_type[m[K’ {aka ‘[01m[Klong unsigned int[m[K’} [[01;35m[K]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wsign-compare-Wsign-compare]8;;[m[K]
+[5.510s]   604 |     for (int i = 0; [01;35m[Ki < PointToDel.size()[m[K; i++)
+[5.510s]       |                     [01;35m[K~~^~~~~~~~~~~~~~~~~~~[m[K
+[5.510s] /home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/src/fastlio2/src/map_builder/ikd_Tree.cpp: In instantiation of ‘[01m[Kint KD_TREE<PointType>::Delete_Point_Boxes(std::vector<BoxPointType>&) [with PointType = pcl::PointXYZ][m[K’:
+[5.510s] [01m[K/home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/src/fastlio2/src/map_builder/ikd_Tree.cpp:1730:16:[m[K   required from here
+[5.510s] [01m[K/home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/src/fastlio2/src/map_builder/ikd_Tree.cpp:633:23:[m[K [01;35m[Kwarning: [m[Kcomparison of integer expressions of different signedness: ‘[01m[Kint[m[K’ and ‘[01m[Kstd::vector<BoxPointType>::size_type[m[K’ {aka ‘[01m[Klong unsigned int[m[K’} [[01;35m[K]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wsign-compare-Wsign-compare]8;;[m[K]
+[5.510s]   633 |     for (int i = 0; [01;35m[Ki < BoxPoints.size()[m[K; i++)
+[5.510s]       |                     [01;35m[K~~^~~~~~~~~~~~~~~~~~[m[K
+[5.510s] /home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/src/fastlio2/src/map_builder/ikd_Tree.cpp: In instantiation of ‘[01m[Kvoid KD_TREE<PointType>::acquire_removed_points(KD_TREE<PointType>::PointVector&) [with PointType = pcl::PointXYZ; KD_TREE<PointType>::PointVector = std::vector<pcl::PointXYZ, Eigen::aligned_allocator<pcl::PointXYZ> >][m[K’:
+[5.511s] [01m[K/home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/src/fastlio2/src/map_builder/ikd_Tree.cpp:1730:16:[m[K   required from here
+[5.511s] [01m[K/home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/src/fastlio2/src/map_builder/ikd_Tree.cpp:662:23:[m[K [01;35m[Kwarning: [m[Kcomparison of integer expressions of different signedness: ‘[01m[Kint[m[K’ and ‘[01m[Kstd::vector<pcl::PointXYZ, Eigen::aligned_allocator<pcl::PointXYZ> >::size_type[m[K’ {aka ‘[01m[Klong unsigned int[m[K’} [[01;35m[K]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wsign-compare-Wsign-compare]8;;[m[K]
+[5.511s]   662 |     for (int i = 0; [01;35m[Ki < Points_deleted.size()[m[K; i++)
+[5.511s]       |                     [01;35m[K~~^~~~~~~~~~~~~~~~~~~~~~~[m[K
+[5.511s] [01m[K/home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/src/fastlio2/src/map_builder/ikd_Tree.cpp:666:23:[m[K [01;35m[Kwarning: [m[Kcomparison of integer expressions of different signedness: ‘[01m[Kint[m[K’ and ‘[01m[Kstd::vector<pcl::PointXYZ, Eigen::aligned_allocator<pcl::PointXYZ> >::size_type[m[K’ {aka ‘[01m[Klong unsigned int[m[K’} [[01;35m[K]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wsign-compare-Wsign-compare]8;;[m[K]
+[5.511s]   666 |     for (int i = 0; [01;35m[Ki < Multithread_Points_deleted.size()[m[K; i++)
+[5.511s]       |                     [01;35m[K~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[m[K
+[5.512s] /home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/src/fastlio2/src/map_builder/ikd_Tree.cpp: In instantiation of ‘[01m[Kvoid KD_TREE<PointType>::multi_thread_rebuild() [with PointType = pcl::PointXYZI][m[K’:
+[5.512s] [01m[K/home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/src/fastlio2/src/map_builder/ikd_Tree.cpp:1731:16:[m[K   required from here
+[5.512s] [01m[K/home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/src/fastlio2/src/map_builder/ikd_Tree.cpp:329:17:[m[K [01;35m[Kwarning: [m[Kunused variable ‘[01m[Kvalid_old[m[K’ [[01;35m[K]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wunused-variable-Wunused-variable]8;;[m[K]
+[5.512s]   329 |             int [01;35m[Kvalid_old[m[K = old_root_node->TreeSize - old_root_node->invalid_point_num;
+[5.512s]       |                 [01;35m[K^~~~~~~~~[m[K
+[5.512s] [01m[K/home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/src/fastlio2/src/map_builder/ikd_Tree.cpp:330:17:[m[K [01;35m[Kwarning: [m[Kunused variable ‘[01m[Kvalid_new[m[K’ [[01;35m[K]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wunused-variable-Wunused-variable]8;;[m[K]
+[5.512s]   330 |             int [01;35m[Kvalid_new[m[K = new_root_node->TreeSize - new_root_node->invalid_point_num;
+[5.512s]       |                 [01;35m[K^~~~~~~~~[m[K
+[5.513s] [01m[K/home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/src/fastlio2/src/map_builder/ikd_Tree.cpp:231:33:[m[K [01;35m[Kwarning: [m[Kunused variable ‘[01m[Knew_node_ptr[m[K’ [[01;35m[K]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wunused-variable-Wunused-variable]8;;[m[K]
+[5.513s]   231 |     KD_TREE_NODE *father_ptr, **[01;35m[Knew_node_ptr[m[K;
+[5.513s]       |                                 [01;35m[K^~~~~~~~~~~~[m[K
+[5.514s] /home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/src/fastlio2/src/map_builder/ikd_Tree.cpp: In instantiation of ‘[01m[Kvoid KD_TREE<PointType>::Rebuild(KD_TREE<PointType>::KD_TREE_NODE**) [with PointType = pcl::PointXYZI][m[K’:
+[5.514s] [01m[K/home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/src/fastlio2/src/map_builder/ikd_Tree.cpp:1731:16:[m[K   required from here
+[5.514s] [01m[K/home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/src/fastlio2/src/map_builder/ikd_Tree.cpp:751:13:[m[K [01;35m[Kwarning: [m[Kunused variable ‘[01m[Ksize_rec[m[K’ [[01;35m[K]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wunused-variable-Wunused-variable]8;;[m[K]
+[5.514s]   751 |         int [01;35m[Ksize_rec[m[K = (*root)->TreeSize;
+[5.514s]       |             [01;35m[K^~~~~~~~[m[K
+[5.515s] /home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/src/fastlio2/src/map_builder/ikd_Tree.cpp: In instantiation of ‘[01m[Kint KD_TREE<PointType>::Delete_by_range(KD_TREE<PointType>::KD_TREE_NODE**, BoxPointType, bool, bool) [with PointType = pcl::PointXYZI][m[K’:
+[5.515s] [01m[K/home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/src/fastlio2/src/map_builder/ikd_Tree.cpp:1731:16:[m[K   required from here
+[5.515s] [01m[K/home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/src/fastlio2/src/map_builder/ikd_Tree.cpp:802:21:[m[K [01;35m[Kwarning: [m[Kunused variable ‘[01m[KTimeout[m[K’ [[01;35m[K]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wunused-variable-Wunused-variable]8;;[m[K]
+[5.515s]   802 |     struct timespec [01;35m[KTimeout[m[K;
+[5.515s]       |                     [01;35m[K^~~~~~~[m[K
+[5.516s] /home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/src/fastlio2/src/map_builder/ikd_Tree.cpp: In instantiation of ‘[01m[Kvoid KD_TREE<PointType>::Delete_by_point(KD_TREE<PointType>::KD_TREE_NODE**, PointType, bool) [with PointType = pcl::PointXYZI][m[K’:
+[5.516s] [01m[K/home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/src/fastlio2/src/map_builder/ikd_Tree.cpp:1731:16:[m[K   required from here
+[5.516s] [01m[K/home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/src/fastlio2/src/map_builder/ikd_Tree.cpp:867:21:[m[K [01;35m[Kwarning: [m[Kunused variable ‘[01m[KTimeout[m[K’ [[01;35m[K]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wunused-variable-Wunused-variable]8;;[m[K]
+[5.516s]   867 |     struct timespec [01;35m[KTimeout[m[K;
+[5.516s]       |                     [01;35m[K^~~~~~~[m[K
+[5.516s] /home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/src/fastlio2/src/map_builder/ikd_Tree.cpp: In instantiation of ‘[01m[Kvoid KD_TREE<PointType>::Add_by_point(KD_TREE<PointType>::KD_TREE_NODE**, PointType, bool, int) [with PointType = pcl::PointXYZI][m[K’:
+[5.516s] [01m[K/home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/src/fastlio2/src/map_builder/ikd_Tree.cpp:1731:16:[m[K   required from here
+[5.516s] [01m[K/home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/src/fastlio2/src/map_builder/ikd_Tree.cpp:1006:21:[m[K [01;35m[Kwarning: [m[Kunused variable ‘[01m[KTimeout[m[K’ [[01;35m[K]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wunused-variable-Wunused-variable]8;;[m[K]
+[5.517s]  1006 |     struct timespec [01;35m[KTimeout[m[K;
+[5.517s]       |                     [01;35m[K^~~~~~~[m[K
+[5.517s] /home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/src/fastlio2/src/map_builder/ikd_Tree.cpp: In instantiation of ‘[01m[Kvoid KD_TREE<PointType>::Add_by_range(KD_TREE<PointType>::KD_TREE_NODE**, BoxPointType, bool) [with PointType = pcl::PointXYZI][m[K’:
+[5.517s] [01m[K/home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/src/fastlio2/src/map_builder/ikd_Tree.cpp:1731:16:[m[K   required from here
+[5.517s] [01m[K/home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/src/fastlio2/src/map_builder/ikd_Tree.cpp:946:21:[m[K [01;35m[Kwarning: [m[Kunused variable ‘[01m[KTimeout[m[K’ [[01;35m[K]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wunused-variable-Wunused-variable]8;;[m[K]
+[5.517s]   946 |     struct timespec [01;35m[KTimeout[m[K;
+[5.517s]       |                     [01;35m[K^~~~~~~[m[K
+[5.517s] /home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/src/fastlio2/src/map_builder/ikd_Tree.cpp: In instantiation of ‘[01m[Kvoid KD_TREE<PointType>::Search(KD_TREE<PointType>::KD_TREE_NODE*, int, PointType, KD_TREE<PointType>::MANUAL_HEAP&, float) [with PointType = pcl::PointXYZI][m[K’:
+[5.518s] [01m[K/home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/src/fastlio2/src/map_builder/ikd_Tree.cpp:1731:16:[m[K   required from here
+[5.518s] [01m[K/home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/src/fastlio2/src/map_builder/ikd_Tree.cpp:1097:63:[m[K [01;35m[Kwarning: [m[Ksuggest parentheses around ‘[01m[K&&[m[K’ within ‘[01m[K||[m[K’ [[01;35m[K]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wparentheses-Wparentheses]8;;[m[K]
+[5.518s]  1097 |     if (q.size() < k_nearest || [01;35m[Kdist_left_node < q.top().dist && dist_right_node < q.top().dist[m[K)
+[5.518s]       |                                 [01;35m[K~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[m[K
+[5.518s] [01m[K/home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/src/fastlio2/src/map_builder/ikd_Tree.cpp:1094:9:[m[K [01;35m[Kwarning: [m[Kunused variable ‘[01m[Kcur_search_counter[m[K’ [[01;35m[K]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wunused-variable-Wunused-variable]8;;[m[K]
+[5.518s]  1094 |     int [01;35m[Kcur_search_counter[m[K;
+[5.518s]       |         [01;35m[K^~~~~~~~~~~~~~~~~~[m[K
+[5.524s] /home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/src/fastlio2/src/map_builder/ikd_Tree.cpp: In instantiation of ‘[01m[Kint KD_TREE<PointType>::Add_Points(KD_TREE<PointType>::PointVector&, bool) [with PointType = pcl::PointXYZI; KD_TREE<PointType>::PointVector = std::vector<pcl::PointXYZI, Eigen::aligned_allocator<pcl::PointXYZI> >][m[K’:
+[5.524s] [01m[K/home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/src/fastlio2/src/map_builder/ikd_Tree.cpp:1731:16:[m[K   required from here
+[5.524s] [01m[K/home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/src/fastlio2/src/map_builder/ikd_Tree.cpp:485:23:[m[K [01;35m[Kwarning: [m[Kcomparison of integer expressions of different signedness: ‘[01m[Kint[m[K’ and ‘[01m[Kstd::vector<pcl::PointXYZI, Eigen::aligned_allocator<pcl::PointXYZI> >::size_type[m[K’ {aka ‘[01m[Klong unsigned int[m[K’} [[01;35m[K]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wsign-compare-Wsign-compare]8;;[m[K]
+[5.524s]   485 |     for (int i = 0; [01;35m[Ki < PointToAdd.size()[m[K; i++)
+[5.524s]       |                     [01;35m[K~~^~~~~~~~~~~~~~~~~~~[m[K
+[5.524s] [01m[K/home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/src/fastlio2/src/map_builder/ikd_Tree.cpp:502:39:[m[K [01;35m[Kwarning: [m[Kcomparison of integer expressions of different signedness: ‘[01m[Kint[m[K’ and ‘[01m[Kstd::vector<pcl::PointXYZI, Eigen::aligned_allocator<pcl::PointXYZI> >::size_type[m[K’ {aka ‘[01m[Klong unsigned int[m[K’} [[01;35m[K]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wsign-compare-Wsign-compare]8;;[m[K]
+[5.525s]   502 |             for (int index = 0; [01;35m[Kindex < Downsample_Storage.size()[m[K; index++)
+[5.525s]       |                                 [01;35m[K~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~[m[K
+[5.525s] [01m[K/home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/src/fastlio2/src/map_builder/ikd_Tree.cpp:478:9:[m[K [01;35m[Kwarning: [m[Kunused variable ‘[01m[KNewPointSize[m[K’ [[01;35m[K]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wunused-variable-Wunused-variable]8;;[m[K]
+[5.525s]   478 |     int [01;35m[KNewPointSize[m[K = PointToAdd.size();
+[5.525s]       |         [01;35m[K^~~~~~~~~~~~[m[K
+[5.526s] [01m[K/home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/src/fastlio2/src/map_builder/ikd_Tree.cpp:479:9:[m[K [01;35m[Kwarning: [m[Kunused variable ‘[01m[Ktree_size[m[K’ [[01;35m[K]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wunused-variable-Wunused-variable]8;;[m[K]
+[5.526s]   479 |     int [01;35m[Ktree_size[m[K = size();
+[5.526s]       |         [01;35m[K^~~~~~~~~[m[K
+[5.526s] /home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/src/fastlio2/src/map_builder/ikd_Tree.cpp: In instantiation of ‘[01m[Kvoid KD_TREE<PointType>::Add_Point_Boxes(std::vector<BoxPointType>&) [with PointType = pcl::PointXYZI][m[K’:
+[5.526s] [01m[K/home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/src/fastlio2/src/map_builder/ikd_Tree.cpp:1731:16:[m[K   required from here
+[5.526s] [01m[K/home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/src/fastlio2/src/map_builder/ikd_Tree.cpp:576:23:[m[K [01;35m[Kwarning: [m[Kcomparison of integer expressions of different signedness: ‘[01m[Kint[m[K’ and ‘[01m[Kstd::vector<BoxPointType>::size_type[m[K’ {aka ‘[01m[Klong unsigned int[m[K’} [[01;35m[K]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wsign-compare-Wsign-compare]8;;[m[K]
+[5.526s]   576 |     for (int i = 0; [01;35m[Ki < BoxPoints.size()[m[K; i++)
+[5.527s]       |                     [01;35m[K~~^~~~~~~~~~~~~~~~~~[m[K
+[5.527s] /home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/src/fastlio2/src/map_builder/ikd_Tree.cpp: In instantiation of ‘[01m[Kvoid KD_TREE<PointType>::Delete_Points(KD_TREE<PointType>::PointVector&) [with PointType = pcl::PointXYZI; KD_TREE<PointType>::PointVector = std::vector<pcl::PointXYZI, Eigen::aligned_allocator<pcl::PointXYZI> >][m[K’:
+[5.527s] [01m[K/home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/src/fastlio2/src/map_builder/ikd_Tree.cpp:1731:16:[m[K   required from here
+[5.527s] [01m[K/home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/src/fastlio2/src/map_builder/ikd_Tree.cpp:604:23:[m[K [01;35m[Kwarning: [m[Kcomparison of integer expressions of different signedness: ‘[01m[Kint[m[K’ and ‘[01m[Kstd::vector<pcl::PointXYZI, Eigen::aligned_allocator<pcl::PointXYZI> >::size_type[m[K’ {aka ‘[01m[Klong unsigned int[m[K’} [[01;35m[K]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wsign-compare-Wsign-compare]8;;[m[K]
+[5.527s]   604 |     for (int i = 0; [01;35m[Ki < PointToDel.size()[m[K; i++)
+[5.527s]       |                     [01;35m[K~~^~~~~~~~~~~~~~~~~~~[m[K
+[5.527s] /home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/src/fastlio2/src/map_builder/ikd_Tree.cpp: In instantiation of ‘[01m[Kint KD_TREE<PointType>::Delete_Point_Boxes(std::vector<BoxPointType>&) [with PointType = pcl::PointXYZI][m[K’:
+[5.527s] [01m[K/home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/src/fastlio2/src/map_builder/ikd_Tree.cpp:1731:16:[m[K   required from here
+[5.527s] [01m[K/home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/src/fastlio2/src/map_builder/ikd_Tree.cpp:633:23:[m[K [01;35m[Kwarning: [m[Kcomparison of integer expressions of different signedness: ‘[01m[Kint[m[K’ and ‘[01m[Kstd::vector<BoxPointType>::size_type[m[K’ {aka ‘[01m[Klong unsigned int[m[K’} [[01;35m[K]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wsign-compare-Wsign-compare]8;;[m[K]
+[5.527s]   633 |     for (int i = 0; [01;35m[Ki < BoxPoints.size()[m[K; i++)
+[5.527s]       |                     [01;35m[K~~^~~~~~~~~~~~~~~~~~[m[K
+[5.527s] /home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/src/fastlio2/src/map_builder/ikd_Tree.cpp: In instantiation of ‘[01m[Kvoid KD_TREE<PointType>::acquire_removed_points(KD_TREE<PointType>::PointVector&) [with PointType = pcl::PointXYZI; KD_TREE<PointType>::PointVector = std::vector<pcl::PointXYZI, Eigen::aligned_allocator<pcl::PointXYZI> >][m[K’:
+[5.528s] [01m[K/home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/src/fastlio2/src/map_builder/ikd_Tree.cpp:1731:16:[m[K   required from here
+[5.528s] [01m[K/home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/src/fastlio2/src/map_builder/ikd_Tree.cpp:662:23:[m[K [01;35m[Kwarning: [m[Kcomparison of integer expressions of different signedness: ‘[01m[Kint[m[K’ and ‘[01m[Kstd::vector<pcl::PointXYZI, Eigen::aligned_allocator<pcl::PointXYZI> >::size_type[m[K’ {aka ‘[01m[Klong unsigned int[m[K’} [[01;35m[K]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wsign-compare-Wsign-compare]8;;[m[K]
+[5.528s]   662 |     for (int i = 0; [01;35m[Ki < Points_deleted.size()[m[K; i++)
+[5.528s]       |                     [01;35m[K~~^~~~~~~~~~~~~~~~~~~~~~~[m[K
+[5.528s] [01m[K/home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/src/fastlio2/src/map_builder/ikd_Tree.cpp:666:23:[m[K [01;35m[Kwarning: [m[Kcomparison of integer expressions of different signedness: ‘[01m[Kint[m[K’ and ‘[01m[Kstd::vector<pcl::PointXYZI, Eigen::aligned_allocator<pcl::PointXYZI> >::size_type[m[K’ {aka ‘[01m[Klong unsigned int[m[K’} [[01;35m[K]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wsign-compare-Wsign-compare]8;;[m[K]
+[5.528s]   666 |     for (int i = 0; [01;35m[Ki < Multithread_Points_deleted.size()[m[K; i++)
+[5.528s]       |                     [01;35m[K~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[m[K
+[5.530s] /home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/src/fastlio2/src/map_builder/ikd_Tree.cpp: In instantiation of ‘[01m[Kvoid KD_TREE<PointType>::multi_thread_rebuild() [with PointType = pcl::PointXYZINormal][m[K’:
+[5.530s] [01m[K/home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/src/fastlio2/src/map_builder/ikd_Tree.cpp:1732:16:[m[K   required from here
+[5.530s] [01m[K/home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/src/fastlio2/src/map_builder/ikd_Tree.cpp:329:17:[m[K [01;35m[Kwarning: [m[Kunused variable ‘[01m[Kvalid_old[m[K’ [[01;35m[K]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wunused-variable-Wunused-variable]8;;[m[K]
+[5.530s]   329 |             int [01;35m[Kvalid_old[m[K = old_root_node->TreeSize - old_root_node->invalid_point_num;
+[5.531s]       |                 [01;35m[K^~~~~~~~~[m[K
+[5.531s] [01m[K/home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/src/fastlio2/src/map_builder/ikd_Tree.cpp:330:17:[m[K [01;35m[Kwarning: [m[Kunused variable ‘[01m[Kvalid_new[m[K’ [[01;35m[K]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wunused-variable-Wunused-variable]8;;[m[K]
+[5.531s]   330 |             int [01;35m[Kvalid_new[m[K = new_root_node->TreeSize - new_root_node->invalid_point_num;
+[5.531s]       |                 [01;35m[K^~~~~~~~~[m[K
+[5.531s] [01m[K/home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/src/fastlio2/src/map_builder/ikd_Tree.cpp:231:33:[m[K [01;35m[Kwarning: [m[Kunused variable ‘[01m[Knew_node_ptr[m[K’ [[01;35m[K]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wunused-variable-Wunused-variable]8;;[m[K]
+[5.531s]   231 |     KD_TREE_NODE *father_ptr, **[01;35m[Knew_node_ptr[m[K;
+[5.531s]       |                                 [01;35m[K^~~~~~~~~~~~[m[K
+[5.533s] /home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/src/fastlio2/src/map_builder/ikd_Tree.cpp: In instantiation of ‘[01m[Kvoid KD_TREE<PointType>::Rebuild(KD_TREE<PointType>::KD_TREE_NODE**) [with PointType = pcl::PointXYZINormal][m[K’:
+[5.533s] [01m[K/home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/src/fastlio2/src/map_builder/ikd_Tree.cpp:1732:16:[m[K   required from here
+[5.533s] [01m[K/home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/src/fastlio2/src/map_builder/ikd_Tree.cpp:751:13:[m[K [01;35m[Kwarning: [m[Kunused variable ‘[01m[Ksize_rec[m[K’ [[01;35m[K]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wunused-variable-Wunused-variable]8;;[m[K]
+[5.533s]   751 |         int [01;35m[Ksize_rec[m[K = (*root)->TreeSize;
+[5.533s]       |             [01;35m[K^~~~~~~~[m[K
+[5.534s] /home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/src/fastlio2/src/map_builder/ikd_Tree.cpp: In instantiation of ‘[01m[Kint KD_TREE<PointType>::Delete_by_range(KD_TREE<PointType>::KD_TREE_NODE**, BoxPointType, bool, bool) [with PointType = pcl::PointXYZINormal][m[K’:
+[5.534s] [01m[K/home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/src/fastlio2/src/map_builder/ikd_Tree.cpp:1732:16:[m[K   required from here
+[5.534s] [01m[K/home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/src/fastlio2/src/map_builder/ikd_Tree.cpp:802:21:[m[K [01;35m[Kwarning: [m[Kunused variable ‘[01m[KTimeout[m[K’ [[01;35m[K]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wunused-variable-Wunused-variable]8;;[m[K]
+[5.534s]   802 |     struct timespec [01;35m[KTimeout[m[K;
+[5.534s]       |                     [01;35m[K^~~~~~~[m[K
+[5.535s] /home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/src/fastlio2/src/map_builder/ikd_Tree.cpp: In instantiation of ‘[01m[Kvoid KD_TREE<PointType>::Delete_by_point(KD_TREE<PointType>::KD_TREE_NODE**, PointType, bool) [with PointType = pcl::PointXYZINormal][m[K’:
+[5.535s] [01m[K/home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/src/fastlio2/src/map_builder/ikd_Tree.cpp:1732:16:[m[K   required from here
+[5.535s] [01m[K/home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/src/fastlio2/src/map_builder/ikd_Tree.cpp:867:21:[m[K [01;35m[Kwarning: [m[Kunused variable ‘[01m[KTimeout[m[K’ [[01;35m[K]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wunused-variable-Wunused-variable]8;;[m[K]
+[5.535s]   867 |     struct timespec [01;35m[KTimeout[m[K;
+[5.535s]       |                     [01;35m[K^~~~~~~[m[K
+[5.535s] /home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/src/fastlio2/src/map_builder/ikd_Tree.cpp: In instantiation of ‘[01m[Kvoid KD_TREE<PointType>::Add_by_point(KD_TREE<PointType>::KD_TREE_NODE**, PointType, bool, int) [with PointType = pcl::PointXYZINormal][m[K’:
+[5.535s] [01m[K/home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/src/fastlio2/src/map_builder/ikd_Tree.cpp:1732:16:[m[K   required from here
+[5.535s] [01m[K/home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/src/fastlio2/src/map_builder/ikd_Tree.cpp:1006:21:[m[K [01;35m[Kwarning: [m[Kunused variable ‘[01m[KTimeout[m[K’ [[01;35m[K]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wunused-variable-Wunused-variable]8;;[m[K]
+[5.536s]  1006 |     struct timespec [01;35m[KTimeout[m[K;
+[5.536s]       |                     [01;35m[K^~~~~~~[m[K
+[5.536s] /home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/src/fastlio2/src/map_builder/ikd_Tree.cpp: In instantiation of ‘[01m[Kvoid KD_TREE<PointType>::Add_by_range(KD_TREE<PointType>::KD_TREE_NODE**, BoxPointType, bool) [with PointType = pcl::PointXYZINormal][m[K’:
+[5.536s] [01m[K/home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/src/fastlio2/src/map_builder/ikd_Tree.cpp:1732:16:[m[K   required from here
+[5.536s] [01m[K/home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/src/fastlio2/src/map_builder/ikd_Tree.cpp:946:21:[m[K [01;35m[Kwarning: [m[Kunused variable ‘[01m[KTimeout[m[K’ [[01;35m[K]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wunused-variable-Wunused-variable]8;;[m[K]
+[5.536s]   946 |     struct timespec [01;35m[KTimeout[m[K;
+[5.536s]       |                     [01;35m[K^~~~~~~[m[K
+[5.537s] /home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/src/fastlio2/src/map_builder/ikd_Tree.cpp: In instantiation of ‘[01m[Kvoid KD_TREE<PointType>::Search(KD_TREE<PointType>::KD_TREE_NODE*, int, PointType, KD_TREE<PointType>::MANUAL_HEAP&, float) [with PointType = pcl::PointXYZINormal][m[K’:
+[5.537s] [01m[K/home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/src/fastlio2/src/map_builder/ikd_Tree.cpp:1732:16:[m[K   required from here
+[5.537s] [01m[K/home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/src/fastlio2/src/map_builder/ikd_Tree.cpp:1097:63:[m[K [01;35m[Kwarning: [m[Ksuggest parentheses around ‘[01m[K&&[m[K’ within ‘[01m[K||[m[K’ [[01;35m[K]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wparentheses-Wparentheses]8;;[m[K]
+[5.537s]  1097 |     if (q.size() < k_nearest || [01;35m[Kdist_left_node < q.top().dist && dist_right_node < q.top().dist[m[K)
+[5.537s]       |                                 [01;35m[K~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[m[K
+[5.537s] [01m[K/home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/src/fastlio2/src/map_builder/ikd_Tree.cpp:1094:9:[m[K [01;35m[Kwarning: [m[Kunused variable ‘[01m[Kcur_search_counter[m[K’ [[01;35m[K]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wunused-variable-Wunused-variable]8;;[m[K]
+[5.537s]  1094 |     int [01;35m[Kcur_search_counter[m[K;
+[5.537s]       |         [01;35m[K^~~~~~~~~~~~~~~~~~[m[K
+[5.543s] /home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/src/fastlio2/src/map_builder/ikd_Tree.cpp: In instantiation of ‘[01m[Kint KD_TREE<PointType>::Add_Points(KD_TREE<PointType>::PointVector&, bool) [with PointType = pcl::PointXYZINormal; KD_TREE<PointType>::PointVector = std::vector<pcl::PointXYZINormal, Eigen::aligned_allocator<pcl::PointXYZINormal> >][m[K’:
+[5.544s] [01m[K/home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/src/fastlio2/src/map_builder/ikd_Tree.cpp:1732:16:[m[K   required from here
+[5.544s] [01m[K/home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/src/fastlio2/src/map_builder/ikd_Tree.cpp:485:23:[m[K [01;35m[Kwarning: [m[Kcomparison of integer expressions of different signedness: ‘[01m[Kint[m[K’ and ‘[01m[Kstd::vector<pcl::PointXYZINormal, Eigen::aligned_allocator<pcl::PointXYZINormal> >::size_type[m[K’ {aka ‘[01m[Klong unsigned int[m[K’} [[01;35m[K]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wsign-compare-Wsign-compare]8;;[m[K]
+[5.544s]   485 |     for (int i = 0; [01;35m[Ki < PointToAdd.size()[m[K; i++)
+[5.544s]       |                     [01;35m[K~~^~~~~~~~~~~~~~~~~~~[m[K
+[5.544s] [01m[K/home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/src/fastlio2/src/map_builder/ikd_Tree.cpp:502:39:[m[K [01;35m[Kwarning: [m[Kcomparison of integer expressions of different signedness: ‘[01m[Kint[m[K’ and ‘[01m[Kstd::vector<pcl::PointXYZINormal, Eigen::aligned_allocator<pcl::PointXYZINormal> >::size_type[m[K’ {aka ‘[01m[Klong unsigned int[m[K’} [[01;35m[K]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wsign-compare-Wsign-compare]8;;[m[K]
+[5.545s]   502 |             for (int index = 0; [01;35m[Kindex < Downsample_Storage.size()[m[K; index++)
+[5.545s]       |                                 [01;35m[K~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~[m[K
+[5.545s] [01m[K/home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/src/fastlio2/src/map_builder/ikd_Tree.cpp:478:9:[m[K [01;35m[Kwarning: [m[Kunused variable ‘[01m[KNewPointSize[m[K’ [[01;35m[K]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wunused-variable-Wunused-variable]8;;[m[K]
+[5.545s]   478 |     int [01;35m[KNewPointSize[m[K = PointToAdd.size();
+[5.545s]       |         [01;35m[K^~~~~~~~~~~~[m[K
+[5.545s] [01m[K/home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/src/fastlio2/src/map_builder/ikd_Tree.cpp:479:9:[m[K [01;35m[Kwarning: [m[Kunused variable ‘[01m[Ktree_size[m[K’ [[01;35m[K]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wunused-variable-Wunused-variable]8;;[m[K]
+[5.546s]   479 |     int [01;35m[Ktree_size[m[K = size();
+[5.546s]       |         [01;35m[K^~~~~~~~~[m[K
+[5.546s] /home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/src/fastlio2/src/map_builder/ikd_Tree.cpp: In instantiation of ‘[01m[Kvoid KD_TREE<PointType>::Add_Point_Boxes(std::vector<BoxPointType>&) [with PointType = pcl::PointXYZINormal][m[K’:
+[5.546s] [01m[K/home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/src/fastlio2/src/map_builder/ikd_Tree.cpp:1732:16:[m[K   required from here
+[5.546s] [01m[K/home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/src/fastlio2/src/map_builder/ikd_Tree.cpp:576:23:[m[K [01;35m[Kwarning: [m[Kcomparison of integer expressions of different signedness: ‘[01m[Kint[m[K’ and ‘[01m[Kstd::vector<BoxPointType>::size_type[m[K’ {aka ‘[01m[Klong unsigned int[m[K’} [[01;35m[K]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wsign-compare-Wsign-compare]8;;[m[K]
+[5.546s]   576 |     for (int i = 0; [01;35m[Ki < BoxPoints.size()[m[K; i++)
+[5.546s]       |                     [01;35m[K~~^~~~~~~~~~~~~~~~~~[m[K
+[5.546s] /home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/src/fastlio2/src/map_builder/ikd_Tree.cpp: In instantiation of ‘[01m[Kvoid KD_TREE<PointType>::Delete_Points(KD_TREE<PointType>::PointVector&) [with PointType = pcl::PointXYZINormal; KD_TREE<PointType>::PointVector = std::vector<pcl::PointXYZINormal, Eigen::aligned_allocator<pcl::PointXYZINormal> >][m[K’:
+[5.546s] [01m[K/home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/src/fastlio2/src/map_builder/ikd_Tree.cpp:1732:16:[m[K   required from here
+[5.546s] [01m[K/home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/src/fastlio2/src/map_builder/ikd_Tree.cpp:604:23:[m[K [01;35m[Kwarning: [m[Kcomparison of integer expressions of different signedness: ‘[01m[Kint[m[K’ and ‘[01m[Kstd::vector<pcl::PointXYZINormal, Eigen::aligned_allocator<pcl::PointXYZINormal> >::size_type[m[K’ {aka ‘[01m[Klong unsigned int[m[K’} [[01;35m[K]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wsign-compare-Wsign-compare]8;;[m[K]
+[5.546s]   604 |     for (int i = 0; [01;35m[Ki < PointToDel.size()[m[K; i++)
+[5.547s]       |                     [01;35m[K~~^~~~~~~~~~~~~~~~~~~[m[K
+[5.547s] /home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/src/fastlio2/src/map_builder/ikd_Tree.cpp: In instantiation of ‘[01m[Kint KD_TREE<PointType>::Delete_Point_Boxes(std::vector<BoxPointType>&) [with PointType = pcl::PointXYZINormal][m[K’:
+[5.547s] [01m[K/home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/src/fastlio2/src/map_builder/ikd_Tree.cpp:1732:16:[m[K   required from here
+[5.547s] [01m[K/home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/src/fastlio2/src/map_builder/ikd_Tree.cpp:633:23:[m[K [01;35m[Kwarning: [m[Kcomparison of integer expressions of different signedness: ‘[01m[Kint[m[K’ and ‘[01m[Kstd::vector<BoxPointType>::size_type[m[K’ {aka ‘[01m[Klong unsigned int[m[K’} [[01;35m[K]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wsign-compare-Wsign-compare]8;;[m[K]
+[5.547s]   633 |     for (int i = 0; [01;35m[Ki < BoxPoints.size()[m[K; i++)
+[5.547s]       |                     [01;35m[K~~^~~~~~~~~~~~~~~~~~[m[K
+[5.547s] /home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/src/fastlio2/src/map_builder/ikd_Tree.cpp: In instantiation of ‘[01m[Kvoid KD_TREE<PointType>::acquire_removed_points(KD_TREE<PointType>::PointVector&) [with PointType = pcl::PointXYZINormal; KD_TREE<PointType>::PointVector = std::vector<pcl::PointXYZINormal, Eigen::aligned_allocator<pcl::PointXYZINormal> >][m[K’:
+[5.547s] [01m[K/home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/src/fastlio2/src/map_builder/ikd_Tree.cpp:1732:16:[m[K   required from here
+[5.547s] [01m[K/home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/src/fastlio2/src/map_builder/ikd_Tree.cpp:662:23:[m[K [01;35m[Kwarning: [m[Kcomparison of integer expressions of different signedness: ‘[01m[Kint[m[K’ and ‘[01m[Kstd::vector<pcl::PointXYZINormal, Eigen::aligned_allocator<pcl::PointXYZINormal> >::size_type[m[K’ {aka ‘[01m[Klong unsigned int[m[K’} [[01;35m[K]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wsign-compare-Wsign-compare]8;;[m[K]
+[5.547s]   662 |     for (int i = 0; [01;35m[Ki < Points_deleted.size()[m[K; i++)
+[5.547s]       |                     [01;35m[K~~^~~~~~~~~~~~~~~~~~~~~~~[m[K
+[5.548s] [01m[K/home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/src/fastlio2/src/map_builder/ikd_Tree.cpp:666:23:[m[K [01;35m[Kwarning: [m[Kcomparison of integer expressions of different signedness: ‘[01m[Kint[m[K’ and ‘[01m[Kstd::vector<pcl::PointXYZINormal, Eigen::aligned_allocator<pcl::PointXYZINormal> >::size_type[m[K’ {aka ‘[01m[Klong unsigned int[m[K’} [[01;35m[K]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wsign-compare-Wsign-compare]8;;[m[K]
+[5.548s]   666 |     for (int i = 0; [01;35m[Ki < Multithread_Points_deleted.size()[m[K; i++)
+[5.548s]       |                     [01;35m[K~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[m[K
+[20.845s] [100%] [32m[1mLinking CXX executable lio_node[0m
+[21.324s] [100%] Built target lio_node
+[21.336s] Invoked command in '/home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/build/fastlio2' returned '0': AMENT_PREFIX_PATH=/home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/install/livox_ros_driver2:${AMENT_PREFIX_PATH} CMAKE_PREFIX_PATH=/home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/install/livox_ros_driver2:/opt/ros/humble LD_LIBRARY_PATH=/home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/install/livox_ros_driver2/lib:${LD_LIBRARY_PATH} PYTHONPATH=/home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/install/livox_ros_driver2/local/lib/python3.10/dist-packages:${PYTHONPATH} /usr/bin/cmake --build /home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/build/fastlio2 -- -j32 -l32
+[21.338s] Invoking command in '/home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/build/fastlio2': AMENT_PREFIX_PATH=/home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/install/livox_ros_driver2:${AMENT_PREFIX_PATH} CMAKE_PREFIX_PATH=/home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/install/livox_ros_driver2:/opt/ros/humble LD_LIBRARY_PATH=/home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/install/livox_ros_driver2/lib:${LD_LIBRARY_PATH} PYTHONPATH=/home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/install/livox_ros_driver2/local/lib/python3.10/dist-packages:${PYTHONPATH} /usr/bin/cmake --install /home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/build/fastlio2
+[21.349s] -- Install configuration: "Release"
+[21.349s] -- Installing: /home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/install/fastlio2/lib/fastlio2/lio_node
+[21.351s] -- Set runtime path of "/home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/install/fastlio2/lib/fastlio2/lio_node" to ""
+[21.351s] -- Installing: /home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/install/fastlio2/share/fastlio2/launch
+[21.352s] -- Installing: /home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/install/fastlio2/share/fastlio2/launch/lio_launch.py
+[21.352s] -- Installing: /home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/install/fastlio2/share/fastlio2/rviz
+[21.352s] -- Installing: /home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/install/fastlio2/share/fastlio2/rviz/fastlio2.rviz
+[21.352s] -- Installing: /home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/install/fastlio2/share/fastlio2/config
+[21.352s] -- Installing: /home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/install/fastlio2/share/fastlio2/config/lio.yaml
+[21.352s] -- Installing: /home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/install/fastlio2/share/ament_index/resource_index/package_run_dependencies/fastlio2
+[21.353s] -- Installing: /home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/install/fastlio2/share/ament_index/resource_index/parent_prefix_path/fastlio2
+[21.353s] -- Installing: /home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/install/fastlio2/share/fastlio2/environment/ament_prefix_path.sh
+[21.353s] -- Installing: /home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/install/fastlio2/share/fastlio2/environment/ament_prefix_path.dsv
+[21.353s] -- Installing: /home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/install/fastlio2/share/fastlio2/environment/path.sh
+[21.353s] -- Installing: /home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/install/fastlio2/share/fastlio2/environment/path.dsv
+[21.353s] -- Installing: /home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/install/fastlio2/share/fastlio2/local_setup.bash
+[21.353s] -- Installing: /home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/install/fastlio2/share/fastlio2/local_setup.sh
+[21.353s] -- Installing: /home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/install/fastlio2/share/fastlio2/local_setup.zsh
+[21.353s] -- Installing: /home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/install/fastlio2/share/fastlio2/local_setup.dsv
+[21.353s] -- Installing: /home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/install/fastlio2/share/fastlio2/package.dsv
+[21.354s] -- Installing: /home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/install/fastlio2/share/ament_index/resource_index/packages/fastlio2
+[21.354s] -- Installing: /home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/install/fastlio2/share/fastlio2/cmake/fastlio2Config.cmake
+[21.354s] -- Installing: /home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/install/fastlio2/share/fastlio2/cmake/fastlio2Config-version.cmake
+[21.354s] -- Installing: /home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/install/fastlio2/share/fastlio2/package.xml
+[21.356s] Invoked command in '/home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/build/fastlio2' returned '0': AMENT_PREFIX_PATH=/home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/install/livox_ros_driver2:${AMENT_PREFIX_PATH} CMAKE_PREFIX_PATH=/home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/install/livox_ros_driver2:/opt/ros/humble LD_LIBRARY_PATH=/home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/install/livox_ros_driver2/lib:${LD_LIBRARY_PATH} PYTHONPATH=/home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/install/livox_ros_driver2/local/lib/python3.10/dist-packages:${PYTHONPATH} /usr/bin/cmake --install /home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/build/fastlio2

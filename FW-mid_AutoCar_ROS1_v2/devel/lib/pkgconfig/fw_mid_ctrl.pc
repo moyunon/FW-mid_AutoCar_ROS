@@ -1,0 +1,8 @@
+prefix=/home/robot/FW-mid_AutoCar_ROS1/devel
+
+Name: fw_mid_ctrl
+Description: Description of fw_mid_ctrl
+Version: 0.0.0
+Cflags: 
+Libs: -L${prefix}/lib 
+Requires: 

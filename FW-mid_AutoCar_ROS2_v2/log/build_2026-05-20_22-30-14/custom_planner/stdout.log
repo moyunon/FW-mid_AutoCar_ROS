@@ -1,0 +1,20 @@
+running egg_info
+writing ../../build/custom_planner/custom_planner.egg-info/PKG-INFO
+writing dependency_links to ../../build/custom_planner/custom_planner.egg-info/dependency_links.txt
+writing entry points to ../../build/custom_planner/custom_planner.egg-info/entry_points.txt
+writing requirements to ../../build/custom_planner/custom_planner.egg-info/requires.txt
+writing top-level names to ../../build/custom_planner/custom_planner.egg-info/top_level.txt
+reading manifest file '../../build/custom_planner/custom_planner.egg-info/SOURCES.txt'
+writing manifest file '../../build/custom_planner/custom_planner.egg-info/SOURCES.txt'
+running build
+running build_py
+running install
+running install_lib
+running install_data
+running install_egg_info
+removing '/home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/install/custom_planner/lib/python3.10/site-packages/custom_planner-0.0.0-py3.10.egg-info' (and everything under it)
+Copying ../../build/custom_planner/custom_planner.egg-info to /home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/install/custom_planner/lib/python3.10/site-packages/custom_planner-0.0.0-py3.10.egg-info
+running install_scripts
+Installing astar_node script to /home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/install/custom_planner/lib/custom_planner
+Installing local_navigator_node script to /home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/install/custom_planner/lib/custom_planner
+writing list of installed files to '/home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/build/custom_planner/install.log'

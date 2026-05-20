@@ -1,0 +1,10 @@
+{
+  "package_name": "interface",
+  "non_idl_tuples": [
+    "/home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/src/interface:srv/SaveMaps.srv",
+    "/home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/src/interface:srv/Relocalize.srv",
+    "/home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/src/interface:srv/IsValid.srv",
+    "/home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/src/interface:srv/RefineMap.srv",
+    "/home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/src/interface:srv/SavePoses.srv"
+  ]
+}

@@ -1,0 +1,4 @@
+[console_scripts]
+astar_node = custom_planner.astar_node:main
+local_navigator_node = custom_planner.local_navigator_node:main
+

@@ -1,0 +1,2 @@
+fw_mid_ctrl
+-DCATKIN_DEVEL_PREFIX=/home/robot/FW-mid_AutoCar_ROS1/devel -DCMAKE_INSTALL_PREFIX=/home/robot/FW-mid_AutoCar_ROS1/install -G Unix Makefiles

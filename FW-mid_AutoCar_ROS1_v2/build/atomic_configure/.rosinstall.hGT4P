@@ -1,0 +1,2 @@
+- setup-file:
+    local-name: /home/robot/FW-mid_AutoCar_ROS1/devel/setup.sh

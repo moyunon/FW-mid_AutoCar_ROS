@@ -1,0 +1,22 @@
+[0.381s] Invoking command in '/home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/src/custom_planner': PYTHONPATH=/home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/build/custom_planner/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/install/custom_planner/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../../build/custom_planner build --build-base /home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/build/custom_planner/build install --record /home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/build/custom_planner/install.log --single-version-externally-managed install_data
+[0.537s] running egg_info
+[0.537s] writing ../../build/custom_planner/custom_planner.egg-info/PKG-INFO
+[0.537s] writing dependency_links to ../../build/custom_planner/custom_planner.egg-info/dependency_links.txt
+[0.538s] writing entry points to ../../build/custom_planner/custom_planner.egg-info/entry_points.txt
+[0.538s] writing requirements to ../../build/custom_planner/custom_planner.egg-info/requires.txt
+[0.538s] writing top-level names to ../../build/custom_planner/custom_planner.egg-info/top_level.txt
+[0.539s] reading manifest file '../../build/custom_planner/custom_planner.egg-info/SOURCES.txt'
+[0.539s] writing manifest file '../../build/custom_planner/custom_planner.egg-info/SOURCES.txt'
+[0.539s] running build
+[0.540s] running build_py
+[0.540s] running install
+[0.540s] running install_lib
+[0.541s] running install_data
+[0.541s] running install_egg_info
+[0.542s] removing '/home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/install/custom_planner/lib/python3.10/site-packages/custom_planner-0.0.0-py3.10.egg-info' (and everything under it)
+[0.542s] Copying ../../build/custom_planner/custom_planner.egg-info to /home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/install/custom_planner/lib/python3.10/site-packages/custom_planner-0.0.0-py3.10.egg-info
+[0.543s] running install_scripts
+[0.558s] Installing astar_node script to /home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/install/custom_planner/lib/custom_planner
+[0.558s] Installing local_navigator_node script to /home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/install/custom_planner/lib/custom_planner
+[0.558s] writing list of installed files to '/home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/build/custom_planner/install.log'
+[0.580s] Invoked command in '/home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/src/custom_planner' returned '0': PYTHONPATH=/home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/build/custom_planner/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/install/custom_planner/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../../build/custom_planner build --build-base /home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/build/custom_planner/build install --record /home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/build/custom_planner/install.log --single-version-externally-managed install_data
