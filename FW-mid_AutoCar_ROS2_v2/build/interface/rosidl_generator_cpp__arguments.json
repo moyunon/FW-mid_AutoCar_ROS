@@ -1,13 +1,13 @@
 {
   "package_name": "interface",
-  "output_dir": "/home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/build/interface/rosidl_generator_cpp/interface",
+  "output_dir": "/home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/build/interface/rosidl_generator_cpp/interface",
   "template_dir": "/opt/ros/humble/share/rosidl_generator_cpp/cmake/../resource",
   "idl_tuples": [
-    "/home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/build/interface/rosidl_adapter/interface:srv/SaveMaps.idl",
-    "/home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/build/interface/rosidl_adapter/interface:srv/Relocalize.idl",
-    "/home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/build/interface/rosidl_adapter/interface:srv/IsValid.idl",
-    "/home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/build/interface/rosidl_adapter/interface:srv/RefineMap.idl",
-    "/home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/build/interface/rosidl_adapter/interface:srv/SavePoses.idl"
+    "/home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/build/interface/rosidl_adapter/interface:srv/SaveMaps.idl",
+    "/home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/build/interface/rosidl_adapter/interface:srv/Relocalize.idl",
+    "/home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/build/interface/rosidl_adapter/interface:srv/IsValid.idl",
+    "/home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/build/interface/rosidl_adapter/interface:srv/RefineMap.idl",
+    "/home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/build/interface/rosidl_adapter/interface:srv/SavePoses.idl"
   ],
   "ros_interface_dependencies": [
     "std_msgs:/opt/ros/humble/share/std_msgs/msg/Bool.idl",
@@ -59,11 +59,11 @@
     "/opt/ros/humble/share/rosidl_generator_cpp/cmake/../resource/srv__builder.hpp.em",
     "/opt/ros/humble/share/rosidl_generator_cpp/cmake/../resource/srv__struct.hpp.em",
     "/opt/ros/humble/share/rosidl_generator_cpp/cmake/../resource/srv__traits.hpp.em",
-    "/home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/build/interface/rosidl_adapter/interface/srv/SaveMaps.idl",
-    "/home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/build/interface/rosidl_adapter/interface/srv/Relocalize.idl",
-    "/home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/build/interface/rosidl_adapter/interface/srv/IsValid.idl",
-    "/home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/build/interface/rosidl_adapter/interface/srv/RefineMap.idl",
-    "/home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/build/interface/rosidl_adapter/interface/srv/SavePoses.idl",
+    "/home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/build/interface/rosidl_adapter/interface/srv/SaveMaps.idl",
+    "/home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/build/interface/rosidl_adapter/interface/srv/Relocalize.idl",
+    "/home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/build/interface/rosidl_adapter/interface/srv/IsValid.idl",
+    "/home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/build/interface/rosidl_adapter/interface/srv/RefineMap.idl",
+    "/home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/build/interface/rosidl_adapter/interface/srv/SavePoses.idl",
     "/opt/ros/humble/share/std_msgs/msg/Bool.idl",
     "/opt/ros/humble/share/std_msgs/msg/Byte.idl",
     "/opt/ros/humble/share/std_msgs/msg/ByteMultiArray.idl",

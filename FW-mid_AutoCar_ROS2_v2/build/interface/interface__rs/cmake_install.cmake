@@ -1,8 +1,8 @@
-# Install script for directory: /home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/build/interface/interface__rs
+# Install script for directory: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/build/interface/interface__rs
 
 # Set the install prefix
 if(NOT DEFINED CMAKE_INSTALL_PREFIX)
-  set(CMAKE_INSTALL_PREFIX "/home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/install/interface")
+  set(CMAKE_INSTALL_PREFIX "/home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/interface")
 endif()
 string(REGEX REPLACE "/$" "" CMAKE_INSTALL_PREFIX "${CMAKE_INSTALL_PREFIX}")
 

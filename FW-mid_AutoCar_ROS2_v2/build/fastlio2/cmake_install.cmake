@@ -1,8 +1,8 @@
-# Install script for directory: /home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/src/fastlio2
+# Install script for directory: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/src/fastlio2
 
 # Set the install prefix
 if(NOT DEFINED CMAKE_INSTALL_PREFIX)
-  set(CMAKE_INSTALL_PREFIX "/home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/install/fastlio2")
+  set(CMAKE_INSTALL_PREFIX "/home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/fastlio2")
 endif()
 string(REGEX REPLACE "/$" "" CMAKE_INSTALL_PREFIX "${CMAKE_INSTALL_PREFIX}")
 
@@ -49,12 +49,12 @@ if("x${CMAKE_INSTALL_COMPONENT}x" STREQUAL "xUnspecifiedx" OR NOT CMAKE_INSTALL_
          FILE "$ENV{DESTDIR}${CMAKE_INSTALL_PREFIX}/lib/fastlio2/lio_node"
          RPATH "")
   endif()
-  file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/lib/fastlio2" TYPE EXECUTABLE FILES "/home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/build/fastlio2/lio_node")
+  file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/lib/fastlio2" TYPE EXECUTABLE FILES "/home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/build/fastlio2/lio_node")
   if(EXISTS "$ENV{DESTDIR}${CMAKE_INSTALL_PREFIX}/lib/fastlio2/lio_node" AND
      NOT IS_SYMLINK "$ENV{DESTDIR}${CMAKE_INSTALL_PREFIX}/lib/fastlio2/lio_node")
     file(RPATH_CHANGE
          FILE "$ENV{DESTDIR}${CMAKE_INSTALL_PREFIX}/lib/fastlio2/lio_node"
-         OLD_RPATH "/opt/ros/humble/lib:/home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/install/livox_ros_driver2/lib:"
+         OLD_RPATH "/opt/ros/humble/lib:/home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/livox_ros_driver2/lib:"
          NEW_RPATH "")
     if(CMAKE_INSTALL_DO_STRIP)
       execute_process(COMMAND "/usr/bin/strip" "$ENV{DESTDIR}${CMAKE_INSTALL_PREFIX}/lib/fastlio2/lio_node")
@@ -63,23 +63,23 @@ if("x${CMAKE_INSTALL_COMPONENT}x" STREQUAL "xUnspecifiedx" OR NOT CMAKE_INSTALL_
 endif()
 
 if("x${CMAKE_INSTALL_COMPONENT}x" STREQUAL "xUnspecifiedx" OR NOT CMAKE_INSTALL_COMPONENT)
-  file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/share/fastlio2" TYPE DIRECTORY FILES "/home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/src/fastlio2/launch")
+  file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/share/fastlio2" TYPE DIRECTORY FILES "/home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/src/fastlio2/launch")
 endif()
 
 if("x${CMAKE_INSTALL_COMPONENT}x" STREQUAL "xUnspecifiedx" OR NOT CMAKE_INSTALL_COMPONENT)
-  file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/share/fastlio2" TYPE DIRECTORY FILES "/home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/src/fastlio2/rviz")
+  file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/share/fastlio2" TYPE DIRECTORY FILES "/home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/src/fastlio2/rviz")
 endif()
 
 if("x${CMAKE_INSTALL_COMPONENT}x" STREQUAL "xUnspecifiedx" OR NOT CMAKE_INSTALL_COMPONENT)
-  file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/share/fastlio2" TYPE DIRECTORY FILES "/home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/src/fastlio2/config")
+  file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/share/fastlio2" TYPE DIRECTORY FILES "/home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/src/fastlio2/config")
 endif()
 
 if("x${CMAKE_INSTALL_COMPONENT}x" STREQUAL "xUnspecifiedx" OR NOT CMAKE_INSTALL_COMPONENT)
-  file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/share/ament_index/resource_index/package_run_dependencies" TYPE FILE FILES "/home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/build/fastlio2/ament_cmake_index/share/ament_index/resource_index/package_run_dependencies/fastlio2")
+  file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/share/ament_index/resource_index/package_run_dependencies" TYPE FILE FILES "/home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/build/fastlio2/ament_cmake_index/share/ament_index/resource_index/package_run_dependencies/fastlio2")
 endif()
 
 if("x${CMAKE_INSTALL_COMPONENT}x" STREQUAL "xUnspecifiedx" OR NOT CMAKE_INSTALL_COMPONENT)
-  file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/share/ament_index/resource_index/parent_prefix_path" TYPE FILE FILES "/home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/build/fastlio2/ament_cmake_index/share/ament_index/resource_index/parent_prefix_path/fastlio2")
+  file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/share/ament_index/resource_index/parent_prefix_path" TYPE FILE FILES "/home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/build/fastlio2/ament_cmake_index/share/ament_index/resource_index/parent_prefix_path/fastlio2")
 endif()
 
 if("x${CMAKE_INSTALL_COMPONENT}x" STREQUAL "xUnspecifiedx" OR NOT CMAKE_INSTALL_COMPONENT)
@@ -87,7 +87,7 @@ if("x${CMAKE_INSTALL_COMPONENT}x" STREQUAL "xUnspecifiedx" OR NOT CMAKE_INSTALL_
 endif()
 
 if("x${CMAKE_INSTALL_COMPONENT}x" STREQUAL "xUnspecifiedx" OR NOT CMAKE_INSTALL_COMPONENT)
-  file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/share/fastlio2/environment" TYPE FILE FILES "/home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/build/fastlio2/ament_cmake_environment_hooks/ament_prefix_path.dsv")
+  file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/share/fastlio2/environment" TYPE FILE FILES "/home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/build/fastlio2/ament_cmake_environment_hooks/ament_prefix_path.dsv")
 endif()
 
 if("x${CMAKE_INSTALL_COMPONENT}x" STREQUAL "xUnspecifiedx" OR NOT CMAKE_INSTALL_COMPONENT)
@@ -95,42 +95,42 @@ if("x${CMAKE_INSTALL_COMPONENT}x" STREQUAL "xUnspecifiedx" OR NOT CMAKE_INSTALL_
 endif()
 
 if("x${CMAKE_INSTALL_COMPONENT}x" STREQUAL "xUnspecifiedx" OR NOT CMAKE_INSTALL_COMPONENT)
-  file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/share/fastlio2/environment" TYPE FILE FILES "/home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/build/fastlio2/ament_cmake_environment_hooks/path.dsv")
+  file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/share/fastlio2/environment" TYPE FILE FILES "/home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/build/fastlio2/ament_cmake_environment_hooks/path.dsv")
 endif()
 
 if("x${CMAKE_INSTALL_COMPONENT}x" STREQUAL "xUnspecifiedx" OR NOT CMAKE_INSTALL_COMPONENT)
-  file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/share/fastlio2" TYPE FILE FILES "/home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/build/fastlio2/ament_cmake_environment_hooks/local_setup.bash")
+  file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/share/fastlio2" TYPE FILE FILES "/home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/build/fastlio2/ament_cmake_environment_hooks/local_setup.bash")
 endif()
 
 if("x${CMAKE_INSTALL_COMPONENT}x" STREQUAL "xUnspecifiedx" OR NOT CMAKE_INSTALL_COMPONENT)
-  file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/share/fastlio2" TYPE FILE FILES "/home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/build/fastlio2/ament_cmake_environment_hooks/local_setup.sh")
+  file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/share/fastlio2" TYPE FILE FILES "/home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/build/fastlio2/ament_cmake_environment_hooks/local_setup.sh")
 endif()
 
 if("x${CMAKE_INSTALL_COMPONENT}x" STREQUAL "xUnspecifiedx" OR NOT CMAKE_INSTALL_COMPONENT)
-  file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/share/fastlio2" TYPE FILE FILES "/home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/build/fastlio2/ament_cmake_environment_hooks/local_setup.zsh")
+  file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/share/fastlio2" TYPE FILE FILES "/home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/build/fastlio2/ament_cmake_environment_hooks/local_setup.zsh")
 endif()
 
 if("x${CMAKE_INSTALL_COMPONENT}x" STREQUAL "xUnspecifiedx" OR NOT CMAKE_INSTALL_COMPONENT)
-  file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/share/fastlio2" TYPE FILE FILES "/home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/build/fastlio2/ament_cmake_environment_hooks/local_setup.dsv")
+  file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/share/fastlio2" TYPE FILE FILES "/home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/build/fastlio2/ament_cmake_environment_hooks/local_setup.dsv")
 endif()
 
 if("x${CMAKE_INSTALL_COMPONENT}x" STREQUAL "xUnspecifiedx" OR NOT CMAKE_INSTALL_COMPONENT)
-  file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/share/fastlio2" TYPE FILE FILES "/home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/build/fastlio2/ament_cmake_environment_hooks/package.dsv")
+  file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/share/fastlio2" TYPE FILE FILES "/home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/build/fastlio2/ament_cmake_environment_hooks/package.dsv")
 endif()
 
 if("x${CMAKE_INSTALL_COMPONENT}x" STREQUAL "xUnspecifiedx" OR NOT CMAKE_INSTALL_COMPONENT)
-  file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/share/ament_index/resource_index/packages" TYPE FILE FILES "/home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/build/fastlio2/ament_cmake_index/share/ament_index/resource_index/packages/fastlio2")
+  file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/share/ament_index/resource_index/packages" TYPE FILE FILES "/home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/build/fastlio2/ament_cmake_index/share/ament_index/resource_index/packages/fastlio2")
 endif()
 
 if("x${CMAKE_INSTALL_COMPONENT}x" STREQUAL "xUnspecifiedx" OR NOT CMAKE_INSTALL_COMPONENT)
   file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/share/fastlio2/cmake" TYPE FILE FILES
-    "/home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/build/fastlio2/ament_cmake_core/fastlio2Config.cmake"
-    "/home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/build/fastlio2/ament_cmake_core/fastlio2Config-version.cmake"
+    "/home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/build/fastlio2/ament_cmake_core/fastlio2Config.cmake"
+    "/home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/build/fastlio2/ament_cmake_core/fastlio2Config-version.cmake"
     )
 endif()
 
 if("x${CMAKE_INSTALL_COMPONENT}x" STREQUAL "xUnspecifiedx" OR NOT CMAKE_INSTALL_COMPONENT)
-  file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/share/fastlio2" TYPE FILE FILES "/home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/src/fastlio2/package.xml")
+  file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/share/fastlio2" TYPE FILE FILES "/home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/src/fastlio2/package.xml")
 endif()
 
 if(CMAKE_INSTALL_COMPONENT)
@@ -141,5 +141,5 @@ endif()
 
 string(REPLACE ";" "\n" CMAKE_INSTALL_MANIFEST_CONTENT
        "${CMAKE_INSTALL_MANIFEST_FILES}")
-file(WRITE "/home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/build/fastlio2/${CMAKE_INSTALL_MANIFEST}"
+file(WRITE "/home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/build/fastlio2/${CMAKE_INSTALL_MANIFEST}"
      "${CMAKE_INSTALL_MANIFEST_CONTENT}")

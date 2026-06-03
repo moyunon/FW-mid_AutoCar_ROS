@@ -1,6 +1,6 @@
 # CMake generated Testfile for 
-# Source directory: /home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/build/interface/interface__py
-# Build directory: /home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/build/interface/interface__py
+# Source directory: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/build/interface/interface__py
+# Build directory: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/build/interface/interface__py
 # 
 # This file includes the relevant testing commands required for 
 # testing this directory and lists subdirectories to be tested as well.

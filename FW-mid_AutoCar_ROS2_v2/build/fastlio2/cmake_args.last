@@ -1,1 +1,1 @@
-None
+['-DROS_EDITION=ROS2', '-DDISTRO_ROS=humble']

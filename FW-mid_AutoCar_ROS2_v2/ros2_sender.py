@@ -7,26 +7,33 @@ class Ros2SocketSender(Node):
     def __init__(self):
         super().__init__('ros2_socket_sender')
         
-        # 1. 订阅本地规划器 custom_planner 输出的 JSON 字符串话题
+        # 1. 订阅本地规划器 custom_planner 输出的控制话题
         self.subscription = self.create_subscription(
             String,
             '/fw_mid/command_dict',
             self.listener_callback,
             10)
         
-        # 2. 锁定车机的无线静态 IP 和自定义端口
-        self.target_ip = "192.168.93.55"  
+        # 一劳永逸改动：使用全网通用广播地址，再也不用管车机换热点后的 IP 了！
+        self.target_ip = "255.255.255.255"  
         self.target_port = 9999
         
-        # 3. 建立高效率、低延迟的 UDP 套接字
+        # 3. 建立 UDP 套接字并开启操作系统的广播（Broadcast）权限
         self.sock = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
-        self.get_logger().info(f"ROS 2 发送端就绪！控制指令无线传至 -> {self.target_ip}:{self.target_port}")
+        self.sock.setsockopt(socket.SOL_SOCKET, socket.SO_BROADCAST, 1)
+        
+        self.get_logger().info(f"🛰️ ROS 2 无线广播发射端就绪！全网搜寻车机端口 -> {self.target_port}")
 
     def listener_callback(self, msg):
         try:
-            # 4. 捕获本地的控制 JSON，直接打包甩过局域网
-            data = msg.data.encode('utf-8')
+            # 4. 捕获本地的话题字符串，打包甩过局域网
+            raw_str = msg.data
+            data = raw_str.encode('utf-8')
             self.sock.sendto(data, (self.target_ip, self.target_port))
+            
+            # 核心新增要求：每一次发送，都毫无保留地在当前终端打印出发送的值！
+            self.get_logger().info(f" [已发送控制数据] -> {raw_str}")
+            
         except Exception as e:
             self.get_logger().error(f"无线发送失败: {e}")
 

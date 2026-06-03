@@ -1,0 +1,45 @@
+running egg_info
+creating ../../build/custom_planner/custom_planner.egg-info
+writing ../../build/custom_planner/custom_planner.egg-info/PKG-INFO
+writing dependency_links to ../../build/custom_planner/custom_planner.egg-info/dependency_links.txt
+writing entry points to ../../build/custom_planner/custom_planner.egg-info/entry_points.txt
+writing requirements to ../../build/custom_planner/custom_planner.egg-info/requires.txt
+writing top-level names to ../../build/custom_planner/custom_planner.egg-info/top_level.txt
+writing manifest file '../../build/custom_planner/custom_planner.egg-info/SOURCES.txt'
+reading manifest file '../../build/custom_planner/custom_planner.egg-info/SOURCES.txt'
+writing manifest file '../../build/custom_planner/custom_planner.egg-info/SOURCES.txt'
+running build
+running build_py
+creating /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/build/custom_planner/build
+creating /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/build/custom_planner/build/lib
+creating /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/build/custom_planner/build/lib/custom_planner
+copying custom_planner/astar_node.py -> /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/build/custom_planner/build/lib/custom_planner
+copying custom_planner/local_navigator_node.py -> /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/build/custom_planner/build/lib/custom_planner
+copying custom_planner/__init__.py -> /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/build/custom_planner/build/lib/custom_planner
+running install
+running install_lib
+creating /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/custom_planner/lib/python3.10/site-packages/custom_planner
+copying /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/build/custom_planner/build/lib/custom_planner/astar_node.py -> /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/custom_planner/lib/python3.10/site-packages/custom_planner
+copying /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/build/custom_planner/build/lib/custom_planner/local_navigator_node.py -> /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/custom_planner/lib/python3.10/site-packages/custom_planner
+copying /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/build/custom_planner/build/lib/custom_planner/__init__.py -> /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/custom_planner/lib/python3.10/site-packages/custom_planner
+byte-compiling /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/custom_planner/lib/python3.10/site-packages/custom_planner/astar_node.py to astar_node.cpython-310.pyc
+byte-compiling /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/custom_planner/lib/python3.10/site-packages/custom_planner/local_navigator_node.py to local_navigator_node.cpython-310.pyc
+byte-compiling /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/custom_planner/lib/python3.10/site-packages/custom_planner/__init__.py to __init__.cpython-310.pyc
+running install_data
+creating /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/custom_planner/share/ament_index
+creating /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/custom_planner/share/ament_index/resource_index
+creating /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/custom_planner/share/ament_index/resource_index/packages
+copying resource/custom_planner -> /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/custom_planner/share/ament_index/resource_index/packages
+copying package.xml -> /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/custom_planner/share/custom_planner
+creating /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/custom_planner/share/custom_planner/maps
+creating /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/custom_planner/share/custom_planner/maps/underground
+copying maps/underground/map_2d.pgm -> /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/custom_planner/share/custom_planner/maps/underground
+copying maps/underground/map_2d.yaml -> /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/custom_planner/share/custom_planner/maps/underground
+creating /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/custom_planner/share/custom_planner/launch
+copying launch/planner.launch.py -> /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/custom_planner/share/custom_planner/launch
+running install_egg_info
+Copying ../../build/custom_planner/custom_planner.egg-info to /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/custom_planner/lib/python3.10/site-packages/custom_planner-0.0.0-py3.10.egg-info
+running install_scripts
+Installing astar_node script to /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/custom_planner/lib/custom_planner
+Installing local_navigator_node script to /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/custom_planner/lib/custom_planner
+writing list of installed files to '/home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/build/custom_planner/install.log'

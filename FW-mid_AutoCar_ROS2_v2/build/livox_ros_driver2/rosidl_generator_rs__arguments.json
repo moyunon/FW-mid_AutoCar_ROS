@@ -1,14 +1,14 @@
 {
   "package_name": "livox_ros_driver2",
-  "output_dir": "/home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/build/livox_ros_driver2/rosidl_generator_rs/livox_ros_driver2",
+  "output_dir": "/home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/build/livox_ros_driver2/rosidl_generator_rs/livox_ros_driver2",
   "template_dir": "/opt/ros/humble/share/rosidl_generator_rs/cmake/../resource",
   "idl_tuples": [
-    "/home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/build/livox_ros_driver2/rosidl_adapter/livox_ros_driver2:msg/CustomPoint.idl",
-    "/home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/build/livox_ros_driver2/rosidl_adapter/livox_ros_driver2:msg/CustomMsg.idl"
+    "/home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/build/livox_ros_driver2/rosidl_adapter/livox_ros_driver2:msg/CustomPoint.idl",
+    "/home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/build/livox_ros_driver2/rosidl_adapter/livox_ros_driver2:msg/CustomMsg.idl"
   ],
   "ros_interface_files": [
-    "/home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/build/livox_ros_driver2/rosidl_adapter/livox_ros_driver2/msg/CustomPoint.idl",
-    "/home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/build/livox_ros_driver2/rosidl_adapter/livox_ros_driver2/msg/CustomMsg.idl"
+    "/home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/build/livox_ros_driver2/rosidl_adapter/livox_ros_driver2/msg/CustomPoint.idl",
+    "/home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/build/livox_ros_driver2/rosidl_adapter/livox_ros_driver2/msg/CustomMsg.idl"
   ],
   "ros_interface_dependencies": [
     "builtin_interfaces:/opt/ros/humble/share/builtin_interfaces/msg/Duration.idl",
@@ -57,10 +57,10 @@
     "/opt/ros/humble/share/rosidl_generator_rs/cmake/../resource/templates/msg_rmw.rs.em",
     "/opt/ros/humble/share/rosidl_generator_rs/cmake/../resource/templates/srv_idiomatic.rs.em",
     "/opt/ros/humble/share/rosidl_generator_rs/cmake/../resource/templates/srv_rmw.rs.em",
-    "/home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/build/livox_ros_driver2/rosidl_adapter/livox_ros_driver2/msg/CustomPoint.idl",
-    "/home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/build/livox_ros_driver2/rosidl_adapter/livox_ros_driver2/msg/CustomMsg.idl",
-    "/home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/build/livox_ros_driver2/rosidl_adapter/livox_ros_driver2/msg/CustomPoint.idl",
-    "/home/moyu/moyu_proj/FW-mid_ROS2_AutoCar_v2/build/livox_ros_driver2/rosidl_adapter/livox_ros_driver2/msg/CustomMsg.idl",
+    "/home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/build/livox_ros_driver2/rosidl_adapter/livox_ros_driver2/msg/CustomPoint.idl",
+    "/home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/build/livox_ros_driver2/rosidl_adapter/livox_ros_driver2/msg/CustomMsg.idl",
+    "/home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/build/livox_ros_driver2/rosidl_adapter/livox_ros_driver2/msg/CustomPoint.idl",
+    "/home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/build/livox_ros_driver2/rosidl_adapter/livox_ros_driver2/msg/CustomMsg.idl",
     "/opt/ros/humble/share/builtin_interfaces/msg/Duration.idl",
     "/opt/ros/humble/share/builtin_interfaces/msg/Time.idl",
     "/opt/ros/humble/share/std_msgs/msg/Bool.idl",

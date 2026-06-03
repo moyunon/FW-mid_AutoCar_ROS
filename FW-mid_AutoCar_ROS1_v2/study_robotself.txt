@@ -1,0 +1,12 @@
+# 底盘通信
+进入工作环境，进入一个终端roscore
+第二个终端 rosrun fw_mid_ctrl can_driver_node.py _can_interface:=can0
+
+# 第三个终端，路径规划启动
+source devel/setup.bash
+roslaunch custom_planner planner.launch
+
+# 第四个终端，打开rviz
+rosrun rviz rviz
+
+点击顶部的 2D Nav Goal 绿色箭头

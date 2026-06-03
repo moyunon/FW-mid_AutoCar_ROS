@@ -11,13 +11,27 @@ rosrun fw_mid_ctrl socket_receiver_node.py
 终端1：小车雷达运行驱动
 source install/setup.bash 
 ros2 launch livox_ros_driver2 msg_MID360_launch.py
+
 source install/setup.bash
 ros2 launch fastlio2 lio_launch.py
+
+
+source install/setup.bash
+ros2 launch localizer localizer_launch.py
+
+ros2 service call /localizer/relocalize interface/srv/Relocalize "{\"pcd_path\": \"/home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/src/hba/maps/underground/map.pcd", \"x\": 0.0, \"y\": 0.0, \"z\": 0.0, \"yaw\": 0.0, \"pitch\": 0.0, \"roll\": 0.0}"
 终端2： 
 source install/setup.bash
 ros2 launch custom_planner planner.launch.py
 终端3：数据发送端
 python3 ros2_sender.py
+
+
+
+
+
+
+
 
 
 运行建图脚本
@@ -43,3 +57,14 @@ ros2 service call /astar_planner_node/get_plan nav_msgs/srv/GetPlan "{
   goal: {header: {frame_id: 'map'}, pose: {position: {x: 20.0, y: 20.0, z: 0.0}}},
   tolerance: 0.1
 }"
+
+安装GTSAM
+# 1. 切换到下载目录并拉取官方 4.2 稳定分支代码
+git clone -b 4.2 https://github.com/borglab/gtsam.git
+# 2. 进入目录并创建编译专属文件夹
+cd gtsam && mkdir build && cd build
+# 3. 使用 CMake 进行配置（这里特意开启了“使用系统自带Eigen”，能完美避开ROS冲突）
+cmake -DGTSAM_BUILD_WITH_MARCH_NATIVE=OFF -DGTSAM_USE_SYSTEM_EIGEN=ON ..
+# 4. 全火力编译（调用你电脑的所有 CPU 核心）并安装
+make -j$(nproc)
+sudo make install
