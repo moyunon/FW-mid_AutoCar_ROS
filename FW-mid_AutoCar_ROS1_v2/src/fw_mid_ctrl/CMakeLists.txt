@@ -6,15 +6,14 @@ find_package(catkin REQUIRED COMPONENTS
   std_msgs
 )
 
-catkin_package(
-#  INCLUDE_DIRS include
-#  LIBRARIES fw_mid_ctrl
-#  CATKIN_DEPENDS rospy std_msgs
-#  DEPENDS system_lib
-)
+catkin_package()
 
-# 告诉 ROS 1 把这个 Python 文件作为可执行节点安装
 catkin_install_python(PROGRAMS
   scripts/can_driver_node.py
+  scripts/socket_receiver_node.py
   DESTINATION ${CATKIN_PACKAGE_BIN_DESTINATION}
+)
+
+install(DIRECTORY launch
+  DESTINATION ${CATKIN_PACKAGE_SHARE_DESTINATION}
 )

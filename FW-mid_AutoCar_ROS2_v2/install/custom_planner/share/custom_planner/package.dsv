@@ -4,3 +4,6 @@ source;share/custom_planner/hook/pythonpath.sh
 source;share/custom_planner/hook/ament_prefix_path.ps1
 source;share/custom_planner/hook/ament_prefix_path.dsv
 source;share/custom_planner/hook/ament_prefix_path.sh
+source;../../build/custom_planner/share/custom_planner/hook/pythonpath_develop.ps1
+source;../../build/custom_planner/share/custom_planner/hook/pythonpath_develop.dsv
+source;../../build/custom_planner/share/custom_planner/hook/pythonpath_develop.sh

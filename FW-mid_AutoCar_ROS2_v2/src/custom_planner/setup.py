@@ -26,7 +26,8 @@ setup(
     entry_points={
         'console_scripts': [
             'astar_node = custom_planner.astar_node:main',
-            'local_navigator_node = custom_planner.local_navigator_node:main'
+            'local_navigator_node = custom_planner.local_navigator_node:main',
+  'cmd_vel_udp_sender = custom_planner.cmd_vel_udp_sender:main'
         ],
     },
 )
