@@ -9,13 +9,26 @@ from launch_ros.actions import Node
 
 def generate_launch_description():
     pkg_dir = get_package_share_directory('custom_planner')
-    map_yaml = os.path.join(pkg_dir, 'maps', 'underground', 'map_2d.yaml')
+
+    map_yaml = os.path.join(
+        pkg_dir,
+        'maps',
+        'underground',
+        'map_2d.yaml'
+    )
+
+    rviz_config = os.path.join(
+        pkg_dir,
+        'rviz',
+        'default.rviz'
+    )
 
     vehicle_ip_arg = DeclareLaunchArgument(
         'vehicle_ip',
         default_value='192.168.93.55',
         description='Vehicle computer IP address in the LAN',
     )
+
     vehicle_port_arg = DeclareLaunchArgument(
         'vehicle_port',
         default_value='9999',
@@ -69,5 +82,11 @@ def generate_launch_description():
             }],
         ),
 
-        Node(package='rviz2', executable='rviz2', output='screen'),
+        Node(
+            package='rviz2',
+            executable='rviz2',
+            name='rviz2',
+            output='screen',
+            arguments=['-d', rviz_config],
+        ),
     ])

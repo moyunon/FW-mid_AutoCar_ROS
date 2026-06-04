@@ -11,10 +11,15 @@ setup(
     data_files=[
         ('share/ament_index/resource_index/packages', ['resource/' + package_name]),
         ('share/' + package_name, ['package.xml']),
-        # 包含 maps 目录
+
+        # maps
         (os.path.join('share', package_name, 'maps', 'underground'), glob('maps/underground/*')),
-        # 包含 launch 目录 (新增)
+
+        # launch
         (os.path.join('share', package_name, 'launch'), glob('launch/*.py')),
+
+        # rviz
+        (os.path.join('share', package_name, 'rviz'), glob('rviz/*.rviz')),
     ],
     install_requires=['setuptools', 'opencv-python', 'pyyaml', 'numpy'],
     zip_safe=True,
@@ -27,7 +32,7 @@ setup(
         'console_scripts': [
             'astar_node = custom_planner.astar_node:main',
             'local_navigator_node = custom_planner.local_navigator_node:main',
-  'cmd_vel_udp_sender = custom_planner.cmd_vel_udp_sender:main'
+            'cmd_vel_udp_sender = custom_planner.cmd_vel_udp_sender:main',
         ],
     },
 )
