@@ -26,6 +26,10 @@ from geometry_msgs.msg import PoseStamped, Twist
 from nav_msgs.msg import Path, OccupancyGrid
 from nav_msgs.srv import GetPlan
 
+from custom_planner.dynamic_obstacle_layer import DynamicObstacleLayer
+from custom_planner.pid_controller import PIDPathController
+from custom_planner.local_avoidance_planner import LocalAvoidancePlanner
+
 import tf2_ros
 
 
@@ -61,6 +65,7 @@ class LocalNavigator(Node):
         self.declare_parameter('plan_topic', '/local_navigator/global_plan')
         self.declare_parameter('planner_service', '/astar_planner_node/get_plan')
 
+        self.declare_parameter('controller_type', 'pid')  # pid / dwa
         self.declare_parameter('control_rate', 10.0)
         self.declare_parameter('lookahead_distance', 0.5)
         self.declare_parameter('waypoint_tolerance', 0.15)
@@ -71,6 +76,8 @@ class LocalNavigator(Node):
         self.declare_parameter('k_xy', 0.8)
         self.declare_parameter('k_yaw', 1.2)
         self.declare_parameter('face_path', True)
+
+        self.declare_parameter('dynamic_avoidance_mode', 'local_replan')  # off / stop / local_replan
 
         # DWA parameters
         self.declare_parameter('costmap_topic', '/astar_planner_node/costmap')
@@ -91,8 +98,11 @@ class LocalNavigator(Node):
         self.declare_parameter('smooth_weight', 0.4)
         self.declare_parameter('speed_weight', 0.15)
 
+
+
         self.global_frame = str(self.get_parameter('global_frame').value)
         self.robot_frame = str(self.get_parameter('robot_frame').value)
+        self.controller_type = str(self.get_parameter('controller_type').value).lower()
         self.lookahead_distance = float(self.get_parameter('lookahead_distance').value)
         self.waypoint_tolerance = float(self.get_parameter('waypoint_tolerance').value)
         self.goal_tolerance = float(self.get_parameter('goal_tolerance').value)
@@ -139,10 +149,23 @@ class LocalNavigator(Node):
             self.costmap_cb,
             1
         )
+        self.dynamic_avoidance_mode = str(
+            self.get_parameter('dynamic_avoidance_mode').value
+        ).lower()
+        
         self.plan_client = self.create_client(GetPlan, planner_service)
 
         self.tf_buffer = tf2_ros.Buffer()
         self.tf_listener = tf2_ros.TransformListener(self.tf_buffer, self)
+
+        # 动态避障层
+        self.dynamic_layer = DynamicObstacleLayer(self, self.robot_frame)
+        self.local_avoidance_planner = LocalAvoidancePlanner(self)
+        self.local_avoidance_path: List[Point2D] = []
+        self.local_avoidance_active = False
+        self.local_avoidance_last_time = None
+        # PID 控制器，保留 DWA 的同时可以通过 controller_type 切换
+        self.pid_controller = PIDPathController(self)
 
         self.global_path: List[Point2D] = []
         self.goal_pose: Optional[PoseStamped] = None
@@ -204,6 +227,7 @@ class LocalNavigator(Node):
         self.waiting_for_plan = True
         self.global_path = []
         self.publish_stop()
+        self.pid_controller.reset()
 
         future = self.plan_client.call_async(req)
         future.add_done_callback(self.plan_res_cb)
@@ -244,6 +268,140 @@ class LocalNavigator(Node):
                 return wx, wy
         return self.global_path[-1]
     
+    def choose_target_from_path(
+        self,
+        path: List[Point2D],
+        robot_x: float,
+        robot_y: float
+    ) -> Optional[Point2D]:
+        if not path:
+            return None
+
+        for wx, wy in path:
+            if math.hypot(wx - robot_x, wy - robot_y) >= self.lookahead_distance:
+                return wx, wy
+        return path[-1]
+
+    def prune_path(self, path: List[Point2D], robot_x: float, robot_y: float) -> List[Point2D]:
+        while len(path) > 1:
+            wx, wy = path[0]
+            if math.hypot(wx - robot_x, wy - robot_y) < self.waypoint_tolerance:
+                path.pop(0)
+            else:
+                break
+        return path
+
+    def publish_path_points(self, points: List[Point2D]) -> None:
+        msg = Path()
+        msg.header.frame_id = self.global_frame
+        msg.header.stamp = self.get_clock().now().to_msg()
+
+        for x, y in points:
+            p = PoseStamped()
+            p.header = msg.header
+            p.pose.position.x = float(x)
+            p.pose.position.y = float(y)
+            p.pose.orientation.w = 1.0
+            msg.poses.append(p)
+
+        self.plan_pub.publish(msg)
+
+    def path_point_is_free(self, x: float, y: float) -> bool:
+        """
+        Optional static costmap check for local detour waypoint.
+        """
+        if self.costmap is None:
+            return True
+
+        occ = self.costmap_value(x, y)
+        return occ <= 50
+
+    def detour_is_free(self, detour: List[Point2D]) -> bool:
+        if not detour:
+            return False
+        return all(self.path_point_is_free(x, y) for x, y in detour)
+
+    def clear_local_avoidance(self) -> None:
+        self.local_avoidance_path = []
+        self.local_avoidance_active = False
+        self.local_avoidance_last_time = None
+
+    def update_local_avoidance_path(
+        self,
+        robot_pose: Pose2D,
+        base_target: Optional[Point2D],
+    ) -> None:
+        """
+        Generate or clear local avoidance path according to current dynamic obstacle state.
+        """
+        if self.dynamic_avoidance_mode != 'local_replan':
+            self.clear_local_avoidance()
+            return
+
+        if not self.dynamic_layer.enabled or not self.dynamic_layer.is_fresh():
+            self.clear_local_avoidance()
+            return
+
+        front_obstacle = self.local_avoidance_planner.has_front_obstacle(
+            self.dynamic_layer.local_points
+        )
+
+        now = self.get_clock().now()
+
+        # If no obstacle and local avoidance is active, allow returning to global path.
+        if not front_obstacle:
+            self.clear_local_avoidance()
+            return
+
+        # Avoid regenerating every frame.
+        if self.local_avoidance_active and self.local_avoidance_last_time is not None:
+            age = (now - self.local_avoidance_last_time).nanoseconds * 1e-9
+            if age < self.local_avoidance_planner.hold_sec and self.local_avoidance_path:
+                return
+
+        detour = self.local_avoidance_planner.make_detour(
+            robot_pose,
+            self.dynamic_layer.local_points,
+            base_target,
+        )
+
+        # Try generated side first.
+        if not self.detour_is_free(detour):
+            # Try the opposite side once.
+            old_side = self.local_avoidance_planner.prefer_side
+            if old_side == 'left':
+                self.local_avoidance_planner.prefer_side = 'right'
+            elif old_side == 'right':
+                self.local_avoidance_planner.prefer_side = 'left'
+            else:
+                # auto 模式下，简单切换为 right 再试一次
+                self.local_avoidance_planner.prefer_side = 'right'
+
+            detour = self.local_avoidance_planner.make_detour(
+                robot_pose,
+                self.dynamic_layer.local_points,
+                base_target,
+            )
+
+            self.local_avoidance_planner.prefer_side = old_side
+
+        if self.detour_is_free(detour):
+            self.local_avoidance_path = detour
+            self.local_avoidance_active = True
+            self.local_avoidance_last_time = now
+            self.get_logger().warn(
+                f'Local dynamic avoidance path generated with {len(detour)} waypoints.',
+                throttle_duration_sec=1.0,
+            )
+        else:
+            # If both sides fail, fall back to stop for safety.
+            self.local_avoidance_path = []
+            self.local_avoidance_active = False
+            self.get_logger().warn(
+                'Local dynamic avoidance failed. No safe detour found.',
+                throttle_duration_sec=1.0,
+            )
+
     def costmap_cb(self, msg: OccupancyGrid) -> None:
         self.costmap = msg
 
@@ -331,6 +489,10 @@ class LocalNavigator(Node):
         if math.isinf(obs_cost):
             return float('inf')
 
+        dyn_cost = self.dynamic_layer.trajectory_cost(traj)
+        if math.isinf(dyn_cost):
+            return float('inf')
+
         end_x, end_y, end_yaw = traj[-1]
         goal_x, goal_y = self.global_path[-1]
 
@@ -352,6 +514,7 @@ class LocalNavigator(Node):
             self.goal_weight * goal_cost +
             self.heading_weight * heading_cost +
             self.obstacle_weight * obs_cost +
+            self.dynamic_layer.weight * dyn_cost +
             self.smooth_weight * smooth_cost -
             self.speed_weight * speed
         )
@@ -408,23 +571,115 @@ class LocalNavigator(Node):
             return
 
         rx, ry, yaw = robot_pose
+
+        # 1. 更新动态障碍物层
+        self.dynamic_layer.update_map_points(robot_pose)
+
+        # 2. 根据动态避障模式处理障碍物
+        if self.dynamic_avoidance_mode == 'stop':
+            # 停车避障模式：检测到近距离障碍物就停
+            self.clear_local_avoidance()
+
+            if self.dynamic_layer.should_emergency_stop():
+                self.publish_stop()
+                self.get_logger().warn(
+                    "Dynamic obstacle emergency stop.",
+                    throttle_duration_sec=1.0,
+                )
+                return
+
+        elif self.dynamic_avoidance_mode == 'local_replan':
+            # 局部绕行模式：先尝试生成临时局部路径
+            base_target = self.choose_target(rx, ry)
+            self.update_local_avoidance_path(robot_pose, base_target)
+
+            # 如果障碍物已经很近，但局部绕行路径生成失败，则停车兜底
+            if self.dynamic_layer.should_emergency_stop() and not self.local_avoidance_active:
+                self.publish_stop()
+                self.get_logger().warn(
+                    "Dynamic obstacle too close, and no local detour found. Stop.",
+                    throttle_duration_sec=1.0,
+                )
+                return
+
+        elif self.dynamic_avoidance_mode == 'off':
+            # 不使用动态避障
+            self.clear_local_avoidance()
+
+        else:
+            self.get_logger().warn(
+                f"Unknown dynamic_avoidance_mode={self.dynamic_avoidance_mode}, "
+                "use off/stop/local_replan.",
+                throttle_duration_sec=2.0,
+            )
+            self.clear_local_avoidance()
+
+        # 3. 修剪已经走过的全局路径点
         self.prune_passed_waypoints(rx, ry)
 
+        # 4. 判断是否到达最终目标点
         final_x, final_y = self.global_path[-1]
         if math.hypot(final_x - rx, final_y - ry) < self.goal_tolerance:
             self.global_path = []
+            self.clear_local_avoidance()
             self.publish_stop()
             self.get_logger().info('Goal reached. Stop.')
             return
 
-        target = self.choose_target(rx, ry)
+        # 5. 决定当前要跟踪哪条路径
+        #    local_replan 模式下，先跟踪局部绕行路径；
+        #    绕行路径走完后，自动回到全局路径。
+        if self.local_avoidance_active and self.local_avoidance_path:
+            self.local_avoidance_path = self.prune_path(
+                self.local_avoidance_path,
+                rx,
+                ry,
+            )
+
+            if not self.local_avoidance_path:
+                # 局部绕行路径已经走完，恢复全局路径
+                self.clear_local_avoidance()
+                active_path = self.global_path
+            else:
+                # 当前跟踪路径 = 局部绕行路径 + 原全局路径
+                active_path = self.local_avoidance_path + self.global_path
+
+        else:
+            active_path = self.global_path
+
+        # 6. 从当前 active_path 中选择 lookahead 目标点
+        target = self.choose_target_from_path(active_path, rx, ry)
         if target is None:
             self.publish_stop()
             return
 
-        vx, vy, wz = self.dwa_control(robot_pose, target)
+        # 7. 发布当前实际跟踪路径，方便 RViz 观察
+        self.publish_path_points(active_path)
 
-        self.prev_cmd = (vx, vy, wz)
+        # 8. 根据控制器类型生成速度
+        if self.controller_type == 'pid':
+            vx, vy, wz = self.pid_controller.compute(
+                robot_pose,
+                self.global_path,   # 这里仍然传全局路径，用于判断最终目标
+                target,             # 这里传 active_path 选出来的当前目标点
+                self.control_dt,
+            )
+
+        elif self.controller_type == 'dwa':
+            vx, vy, wz = self.dwa_control(robot_pose, target)
+            self.prev_cmd = (vx, vy, wz)
+
+        else:
+            self.get_logger().error(
+                f"Unknown controller_type={self.controller_type}. Use 'pid' or 'dwa'.",
+                throttle_duration_sec=1.0,
+            )
+            self.publish_stop()
+            return
+
+        # 9. FW-mid 当前 4T4D 档只使用 vx + wz，不使用 vy
+        vy = 0.0
+
         self.publish_cmd(vx, vy, wz)
 
     def publish_cmd(self, vx: float, vy: float, wz: float) -> None:
@@ -436,6 +691,8 @@ class LocalNavigator(Node):
 
     def publish_stop(self) -> None:
         self.prev_cmd = (0.0, 0.0, 0.0)
+        if hasattr(self, 'pid_controller'):
+            self.pid_controller.reset()
         self.cmd_pub.publish(Twist())
 
 

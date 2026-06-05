@@ -71,28 +71,83 @@ def generate_launch_description():
             parameters=[{
                 'global_frame': 'map',
                 'robot_frame': 'body',
+
+                'controller_type': 'pid',   # pid / dwa
+
+                'cmd_vel_topic': '/cmd_vel',
+                'plan_topic': '/local_navigator/global_plan',
+                'planner_service': '/astar_planner_node/get_plan',
                 'costmap_topic': '/astar_planner_node/costmap',
 
-                'max_vx': 0.25,
-                'max_vy': 0.20,
-                'max_wz': 0.6,
+                'control_rate': 10.0,
+                'lookahead_distance': 0.75,
+                'waypoint_tolerance': 0.25,
+                'goal_tolerance': 0.35,
 
-                'dwa_sim_time': 1.2,
+                # FW-mid 4T4D 模式：只用 vx + wz，不用 vy
+                'max_vx': 0.30,
+                'max_vy': 0.0,
+                'max_wz': 0.22,
+
+                # 保留 DWA 参数，controller_type='dwa' 时才主要使用
+                'dwa_sim_time': 1.0,
                 'dwa_dt': 0.1,
-                'vx_samples': 7,
-                'vy_samples': 7,
-                'wz_samples': 9,
+                'vx_samples': 9,
+                'vy_samples': 1,
+                'wz_samples': 5,
 
-                'max_acc_v': 0.35,
-                'max_acc_wz': 0.8,
+                'max_acc_v': 0.45,
+                'max_acc_wz': 0.25,
                 'allow_reverse': False,
 
                 'path_weight': 2.5,
                 'goal_weight': 1.0,
-                'heading_weight': 0.6,
-                'obstacle_weight': 3.0,
-                'smooth_weight': 0.4,
-                'speed_weight': 0.15,
+                'heading_weight': 0.08,
+                'obstacle_weight': 1.5,
+                'smooth_weight': 0.8,
+                'speed_weight': 0.8,
+
+                # PID controller 参数
+                'pid_kp_yaw': 1.10,
+                'pid_ki_yaw': 0.00,
+                'pid_kd_yaw': 0.25,
+
+                'pid_k_v': 0.55,
+                'pid_min_vx': 0.04,
+                'pid_max_vx': 0.28,
+                'pid_max_wz': 0.22,
+
+                'pid_yaw_deadband': 0.035,
+                'pid_integral_limit': 0.4,
+
+                'pid_slowdown_yaw': 0.75,
+                'pid_stop_rotate_yaw': 1.35,
+                'pid_approach_dist': 0.80,
+
+                'pid_accel_limit_v': 0.35,
+                'pid_accel_limit_wz': 0.40,
+
+                'pid_deadband_v': 0.015,
+                'pid_deadband_wz': 0.025,
+
+                # 先关闭动态避障，等 PID 稳定后再打开
+                'enable_dynamic_obstacles': True,
+                'dynamic_cloud_topic': '/fastlio2/body_cloud',
+                'dynamic_obstacle_timeout': 0.5,
+                'dynamic_x_min': -0.3,
+                'dynamic_x_max': 2.0,
+                'dynamic_y_abs': 1.0,
+                'dynamic_z_min': -0.3,
+                'dynamic_z_max': 1.0,
+                'dynamic_point_step': 5,
+                'dynamic_max_points': 120,
+                'dynamic_collision_radius': 0.42,
+                'dynamic_influence_distance': 0.85,
+                'dynamic_obstacle_weight': 4.0,
+                'dynamic_emergency_stop': True,
+                'emergency_x_min': 0.0,
+                'emergency_x_max': 0.45,
+                'emergency_y_abs': 0.38,
             }],
         ),
 
@@ -104,9 +159,13 @@ def generate_launch_description():
             parameters=[{
                 'target_ip': LaunchConfiguration('vehicle_ip'),
                 'target_port': LaunchConfiguration('vehicle_port'),
+
+                # 最后一层保护：不允许发送 vy
                 'max_vx': 0.5,
-                'max_vy': 0.5,
+                'max_vy': 0.0,
                 'max_wz_rad': 0.8,
+
+                # gear=6 对应 4T4D 档
                 'drive_gear': 6,
                 'zero_gear': 6,
             }],

@@ -4,7 +4,10 @@ setup.py
 custom_planner/__init__.py
 custom_planner/astar_node.py
 custom_planner/cmd_vel_udp_sender.py
+custom_planner/dynamic_obstacle_layer.py
+custom_planner/local_avoidance_planner.py
 custom_planner/local_navigator_node.py
+custom_planner/pid_controller.py
 custom_planner.egg-info/PKG-INFO
 custom_planner.egg-info/SOURCES.txt
 custom_planner.egg-info/dependency_links.txt
