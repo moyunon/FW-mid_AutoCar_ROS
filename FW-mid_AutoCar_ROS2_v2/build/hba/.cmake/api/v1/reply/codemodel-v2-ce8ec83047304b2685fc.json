@@ -1,0 +1,79 @@
+{
+	"configurations" : 
+	[
+		{
+			"directories" : 
+			[
+				{
+					"build" : ".",
+					"hasInstallRule" : true,
+					"jsonFile" : "directory-.-Release-4187659349a58c2da642.json",
+					"minimumCMakeVersion" : 
+					{
+						"string" : "3.12"
+					},
+					"projectIndex" : 0,
+					"source" : ".",
+					"targetIndexes" : 
+					[
+						0,
+						1,
+						2
+					]
+				}
+			],
+			"name" : "Release",
+			"projects" : 
+			[
+				{
+					"directoryIndexes" : 
+					[
+						0
+					],
+					"name" : "hba",
+					"targetIndexes" : 
+					[
+						0,
+						1,
+						2
+					]
+				}
+			],
+			"targets" : 
+			[
+				{
+					"directoryIndex" : 0,
+					"id" : "hba_node::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-hba_node-Release-13571ba0c2ea5a5e5525.json",
+					"name" : "hba_node",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "hba_uninstall::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-hba_uninstall-Release-de49346ef6fe2b43bf10.json",
+					"name" : "hba_uninstall",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "uninstall::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-uninstall-Release-c00aaea3fe7e0786a840.json",
+					"name" : "uninstall",
+					"projectIndex" : 0
+				}
+			]
+		}
+	],
+	"kind" : "codemodel",
+	"paths" : 
+	{
+		"build" : "/home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/build/hba",
+		"source" : "/home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/src/hba"
+	},
+	"version" : 
+	{
+		"major" : 2,
+		"minor" : 3
+	}
+}

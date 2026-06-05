@@ -1,17 +1,1 @@
-// generated from rosidl_adapter/resource/srv.idl.em
-// with input from interface/srv/SavePoses.srv
-// generated code does not contain a copyright notice
-
-
-module interface {
-  module srv {
-    struct SavePoses_Request {
-      string file_path;
-    };
-    struct SavePoses_Response {
-      boolean success;
-
-      string message;
-    };
-  };
-};
+/home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/build/interface/rosidl_adapter/interface/srv/SavePoses.idl

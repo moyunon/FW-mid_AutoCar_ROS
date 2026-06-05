@@ -1,0 +1,393 @@
+-- The C compiler identification is GNU 11.4.0
+-- The CXX compiler identification is GNU 11.4.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Found ament_cmake: 1.3.14 (/opt/ros/humble/share/ament_cmake/cmake)
+-- Found Python3: /usr/bin/python3 (found version "3.10.12") found components: Interpreter 
+-- Override CMake install command with custom implementation using symlinks instead of copying resources
+-- Found rclcpp: 16.0.19 (/opt/ros/humble/share/rclcpp/cmake)
+-- Found rosidl_generator_c: 3.1.8 (/opt/ros/humble/share/rosidl_generator_c/cmake)
+-- Found rosidl_adapter: 3.1.8 (/opt/ros/humble/share/rosidl_adapter/cmake)
+-- Found rosidl_generator_cpp: 3.1.8 (/opt/ros/humble/share/rosidl_generator_cpp/cmake)
+-- Using all available rosidl_typesupport_c: rosidl_typesupport_fastrtps_c;rosidl_typesupport_introspection_c
+-- Using all available rosidl_typesupport_cpp: rosidl_typesupport_fastrtps_cpp;rosidl_typesupport_introspection_cpp
+-- Found rmw_implementation_cmake: 6.1.2 (/opt/ros/humble/share/rmw_implementation_cmake/cmake)
+-- Found rmw_fastrtps_cpp: 6.2.10 (/opt/ros/humble/share/rmw_fastrtps_cpp/cmake)
+-- Found OpenSSL: /usr/lib/x86_64-linux-gnu/libcrypto.so (found version "3.0.2")  
+-- Found FastRTPS: /opt/ros/humble/include  
+-- Using RMW implementation 'rmw_fastrtps_cpp' as default
+-- Looking for pthread.h
+-- Looking for pthread.h - found
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+-- Found Threads: TRUE  
+-- Found sensor_msgs: 4.9.1 (/opt/ros/humble/share/sensor_msgs/cmake)
+-- Found interface: 0.0.0 (/home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/interface/share/interface/cmake)
+-- Found pcl_conversions: 2.4.5 (/opt/ros/humble/share/pcl_conversions/cmake)
+-- Checking for module 'eigen3'
+--   Found eigen3, version 3.4.0
+-- Found Eigen: /usr/include/eigen3 (Required is at least version "3.1") 
+-- Eigen found (include: /usr/include/eigen3, version: 3.4.0)
+-- Checking for module 'flann'
+--   Found flann, version 1.9.1
+-- Found FLANN: /usr/lib/x86_64-linux-gnu/libflann_cpp.so  
+-- FLANN found (include: /usr/include, lib: /usr/lib/x86_64-linux-gnu/libflann_cpp.so)
+-- Checking for module 'libusb-1.0'
+--   Found libusb-1.0, version 1.0.25
+-- Found libusb: /usr/lib/x86_64-linux-gnu/libusb-1.0.so  
+-- OpenNI found (version: 1.5.4.0, include: /usr/include/ni, lib: /usr/lib/libOpenNI.so;libusb::libusb)
+-- OpenNI2 found (version: 2.2.0.33, include: /usr/include/openni2, lib: /usr/lib/x86_64-linux-gnu/libOpenNI2.so;libusb::libusb)
+-- Eigen found (include: /usr/include/eigen3, version: 3.4.0)
+-- OpenNI found (version: 1.5.4.0, include: /usr/include/ni, lib: /usr/lib/libOpenNI.so;libusb::libusb)
+-- OpenNI2 found (version: 2.2.0.33, include: /usr/include/openni2, lib: /usr/lib/x86_64-linux-gnu/libOpenNI2.so;libusb::libusb)
+-- Found Qhull version 8.0.2
+-- OpenNI found (version: 1.5.4.0, include: /usr/include/ni, lib: /usr/lib/libOpenNI.so;libusb::libusb)
+-- Found PCL_COMMON: /usr/lib/x86_64-linux-gnu/libpcl_common.so  
+-- Found PCL_KDTREE: /usr/lib/x86_64-linux-gnu/libpcl_kdtree.so  
+-- Found PCL_OCTREE: /usr/lib/x86_64-linux-gnu/libpcl_octree.so  
+-- Found PCL_SEARCH: /usr/lib/x86_64-linux-gnu/libpcl_search.so  
+-- Found PCL_SAMPLE_CONSENSUS: /usr/lib/x86_64-linux-gnu/libpcl_sample_consensus.so  
+-- Found PCL_FILTERS: /usr/lib/x86_64-linux-gnu/libpcl_filters.so  
+-- Found PCL_2D: /usr/include/pcl-1.12  
+-- Found PCL_GEOMETRY: /usr/include/pcl-1.12  
+-- Found PCL_IO: /usr/lib/x86_64-linux-gnu/libpcl_io.so  
+-- Found PCL_FEATURES: /usr/lib/x86_64-linux-gnu/libpcl_features.so  
+-- Found PCL_ML: /usr/lib/x86_64-linux-gnu/libpcl_ml.so  
+-- Found PCL_SEGMENTATION: /usr/lib/x86_64-linux-gnu/libpcl_segmentation.so  
+-- Found PCL_VISUALIZATION: /usr/lib/x86_64-linux-gnu/libpcl_visualization.so  
+-- Found PCL_SURFACE: /usr/lib/x86_64-linux-gnu/libpcl_surface.so  
+-- Found PCL_REGISTRATION: /usr/lib/x86_64-linux-gnu/libpcl_registration.so  
+-- Found PCL_KEYPOINTS: /usr/lib/x86_64-linux-gnu/libpcl_keypoints.so  
+-- Found PCL_TRACKING: /usr/lib/x86_64-linux-gnu/libpcl_tracking.so  
+-- Found PCL_RECOGNITION: /usr/lib/x86_64-linux-gnu/libpcl_recognition.so  
+-- Found PCL_STEREO: /usr/lib/x86_64-linux-gnu/libpcl_stereo.so  
+-- Found PCL_APPS: /usr/lib/x86_64-linux-gnu/libpcl_apps.so  
+-- Found PCL_IN_HAND_SCANNER: /usr/include/pcl-1.12  
+-- Found PCL_MODELER: /usr/include/pcl-1.12  
+-- Found PCL_POINT_CLOUD_EDITOR: /usr/include/pcl-1.12  
+-- Found PCL_OUTOFCORE: /usr/lib/x86_64-linux-gnu/libpcl_outofcore.so  
+-- Found PCL_PEOPLE: /usr/lib/x86_64-linux-gnu/libpcl_people.so  
+-- Found Boost: /usr/lib/x86_64-linux-gnu/cmake/Boost-1.74.0/BoostConfig.cmake (found suitable version "1.74.0", minimum required is "1.65") found components: serialization system filesystem thread program_options date_time timer chrono regex 
+-- GTSAM include directory:  /usr/local/lib/cmake/GTSAM/../../../include
+[33mCMake Warning (dev) at CMakeLists.txt:30 (find_package):
+  Policy CMP0074 is not set: find_package uses <PackageName>_ROOT variables.
+  Run "cmake --help-policy CMP0074" for policy details.  Use the cmake_policy
+  command to set the policy and suppress this warning.
+
+  CMake variable PCL_ROOT is set to:
+
+    /usr
+
+  For compatibility, CMake is ignoring the variable.
+This warning is for project developers.  Use -Wno-dev to suppress it.
+[0m
+-- Found required Ceres dependency: Eigen version 3.4.0 in /usr/include/eigen3
+-- Found required Ceres dependency: glog
+-- Found required Ceres dependency: gflags
+-- Found Ceres version: 2.0.0 installed in: /usr with components: [EigenSparse, SparseLinearAlgebraLibrary, LAPACK, SuiteSparse, CXSparse, SchurSpecializations, Multithreading]
+-- Found ament_lint_auto: 0.12.15 (/opt/ros/humble/share/ament_lint_auto/cmake)
+-- Added test 'cppcheck' to perform static code analysis on C / C++ code
+-- Configured cppcheck include dirs: 
+-- Configured cppcheck exclude dirs and/or files: 
+-- Added test 'flake8' to check Python code syntax and style conventions
+-- Added test 'lint_cmake' to check CMake code style
+-- Added test 'pep257' to check Python code against some of the docstring style conventions in PEP 257
+-- Added test 'uncrustify' to check C / C++ code style
+-- Configured uncrustify additional arguments: 
+-- Added test 'xmllint' to check XML markup files
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/build/hba
+[ 20%] [32mBuilding CXX object CMakeFiles/hba_node.dir/src/hba/blam.cpp.o[0m
+[ 40%] [32mBuilding CXX object CMakeFiles/hba_node.dir/src/hba_node.cpp.o[0m
+[ 60%] [32mBuilding CXX object CMakeFiles/hba_node.dir/src/hba/commons.cpp.o[0m
+[ 80%] [32mBuilding CXX object CMakeFiles/hba_node.dir/src/hba/hba.cpp.o[0m
+[100%] [32m[1mLinking CXX executable hba_node[0m
+[100%] Built target hba_node
+-- Install configuration: "Release"
+-- Execute custom install script
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/lib/hba/hba_node
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/launch/hba_launch.py
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/config/hba.yaml
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/rviz/hba.rviz
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/lab/map.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/lab/patches/0.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/lab/patches/1.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/lab/patches/10.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/lab/patches/11.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/lab/patches/12.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/lab/patches/13.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/lab/patches/14.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/lab/patches/15.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/lab/patches/2.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/lab/patches/3.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/lab/patches/4.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/lab/patches/5.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/lab/patches/6.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/lab/patches/7.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/lab/patches/8.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/lab/patches/9.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/lab/poses.txt
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/underground/map.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/underground/patches/0.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/underground/patches/1.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/underground/patches/10.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/underground/patches/100.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/underground/patches/101.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/underground/patches/102.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/underground/patches/103.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/underground/patches/104.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/underground/patches/105.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/underground/patches/106.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/underground/patches/107.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/underground/patches/108.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/underground/patches/109.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/underground/patches/11.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/underground/patches/110.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/underground/patches/111.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/underground/patches/112.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/underground/patches/113.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/underground/patches/114.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/underground/patches/115.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/underground/patches/116.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/underground/patches/117.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/underground/patches/118.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/underground/patches/119.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/underground/patches/12.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/underground/patches/120.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/underground/patches/121.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/underground/patches/122.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/underground/patches/123.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/underground/patches/124.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/underground/patches/125.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/underground/patches/126.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/underground/patches/127.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/underground/patches/128.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/underground/patches/129.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/underground/patches/13.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/underground/patches/130.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/underground/patches/131.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/underground/patches/132.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/underground/patches/133.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/underground/patches/134.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/underground/patches/135.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/underground/patches/136.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/underground/patches/137.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/underground/patches/138.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/underground/patches/139.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/underground/patches/14.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/underground/patches/140.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/underground/patches/141.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/underground/patches/142.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/underground/patches/143.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/underground/patches/144.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/underground/patches/145.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/underground/patches/146.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/underground/patches/147.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/underground/patches/148.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/underground/patches/149.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/underground/patches/15.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/underground/patches/150.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/underground/patches/151.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/underground/patches/152.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/underground/patches/153.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/underground/patches/154.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/underground/patches/155.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/underground/patches/156.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/underground/patches/157.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/underground/patches/158.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/underground/patches/159.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/underground/patches/16.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/underground/patches/160.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/underground/patches/161.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/underground/patches/162.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/underground/patches/163.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/underground/patches/164.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/underground/patches/165.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/underground/patches/166.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/underground/patches/167.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/underground/patches/168.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/underground/patches/169.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/underground/patches/17.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/underground/patches/170.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/underground/patches/171.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/underground/patches/172.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/underground/patches/173.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/underground/patches/174.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/underground/patches/175.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/underground/patches/176.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/underground/patches/177.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/underground/patches/178.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/underground/patches/179.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/underground/patches/18.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/underground/patches/180.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/underground/patches/181.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/underground/patches/182.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/underground/patches/183.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/underground/patches/184.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/underground/patches/185.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/underground/patches/186.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/underground/patches/187.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/underground/patches/188.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/underground/patches/189.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/underground/patches/19.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/underground/patches/190.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/underground/patches/191.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/underground/patches/192.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/underground/patches/193.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/underground/patches/194.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/underground/patches/195.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/underground/patches/196.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/underground/patches/197.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/underground/patches/198.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/underground/patches/199.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/underground/patches/2.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/underground/patches/20.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/underground/patches/200.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/underground/patches/201.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/underground/patches/202.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/underground/patches/203.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/underground/patches/204.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/underground/patches/205.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/underground/patches/206.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/underground/patches/207.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/underground/patches/208.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/underground/patches/209.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/underground/patches/21.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/underground/patches/210.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/underground/patches/211.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/underground/patches/212.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/underground/patches/213.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/underground/patches/214.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/underground/patches/215.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/underground/patches/216.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/underground/patches/217.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/underground/patches/218.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/underground/patches/219.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/underground/patches/22.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/underground/patches/220.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/underground/patches/221.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/underground/patches/222.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/underground/patches/223.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/underground/patches/224.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/underground/patches/225.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/underground/patches/226.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/underground/patches/227.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/underground/patches/228.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/underground/patches/229.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/underground/patches/23.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/underground/patches/230.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/underground/patches/231.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/underground/patches/232.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/underground/patches/233.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/underground/patches/234.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/underground/patches/235.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/underground/patches/236.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/underground/patches/237.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/underground/patches/24.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/underground/patches/25.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/underground/patches/26.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/underground/patches/27.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/underground/patches/28.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/underground/patches/29.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/underground/patches/3.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/underground/patches/30.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/underground/patches/31.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/underground/patches/32.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/underground/patches/33.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/underground/patches/34.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/underground/patches/35.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/underground/patches/36.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/underground/patches/37.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/underground/patches/38.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/underground/patches/39.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/underground/patches/4.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/underground/patches/40.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/underground/patches/41.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/underground/patches/42.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/underground/patches/43.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/underground/patches/44.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/underground/patches/45.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/underground/patches/46.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/underground/patches/47.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/underground/patches/48.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/underground/patches/49.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/underground/patches/5.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/underground/patches/50.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/underground/patches/51.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/underground/patches/52.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/underground/patches/53.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/underground/patches/54.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/underground/patches/55.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/underground/patches/56.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/underground/patches/57.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/underground/patches/58.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/underground/patches/59.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/underground/patches/6.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/underground/patches/60.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/underground/patches/61.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/underground/patches/62.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/underground/patches/63.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/underground/patches/64.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/underground/patches/65.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/underground/patches/66.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/underground/patches/67.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/underground/patches/68.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/underground/patches/69.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/underground/patches/7.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/underground/patches/70.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/underground/patches/71.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/underground/patches/72.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/underground/patches/73.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/underground/patches/74.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/underground/patches/75.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/underground/patches/76.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/underground/patches/77.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/underground/patches/78.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/underground/patches/79.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/underground/patches/8.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/underground/patches/80.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/underground/patches/81.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/underground/patches/82.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/underground/patches/83.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/underground/patches/84.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/underground/patches/85.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/underground/patches/86.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/underground/patches/87.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/underground/patches/88.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/underground/patches/89.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/underground/patches/9.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/underground/patches/90.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/underground/patches/91.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/underground/patches/92.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/underground/patches/93.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/underground/patches/94.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/underground/patches/95.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/underground/patches/96.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/underground/patches/97.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/underground/patches/98.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/underground/patches/99.pcd
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/maps/underground/poses.txt
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/ament_index/resource_index/package_run_dependencies/hba
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/ament_index/resource_index/parent_prefix_path/hba
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/environment/ament_prefix_path.sh
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/environment/ament_prefix_path.dsv
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/environment/path.sh
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/environment/path.dsv
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/local_setup.bash
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/local_setup.sh
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/local_setup.zsh
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/local_setup.dsv
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/package.dsv
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/ament_index/resource_index/packages/hba
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/cmake/hbaConfig.cmake
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/cmake/hbaConfig-version.cmake
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/hba/share/hba/package.xml

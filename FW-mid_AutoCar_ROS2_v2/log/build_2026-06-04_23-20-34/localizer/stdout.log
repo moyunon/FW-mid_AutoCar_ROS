@@ -1,0 +1,23 @@
+[35m[1mConsolidate compiler generated dependencies of target localizer_node[0m
+[100%] Built target localizer_node
+-- Install configuration: "Release"
+-- Execute custom install script
+-- Up-to-date symlink: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/localizer/lib/localizer/localizer_node
+-- Up-to-date symlink: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/localizer/share/localizer/launch/localizer_launch.py
+-- Up-to-date symlink: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/localizer/share/localizer/config/localizer.yaml
+-- Up-to-date symlink: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/localizer/share/localizer/rviz/localizer.rviz
+-- Up-to-date symlink: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/localizer/share/ament_index/resource_index/package_run_dependencies/localizer
+-- Up-to-date symlink: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/localizer/share/ament_index/resource_index/parent_prefix_path/localizer
+-- Up-to-date symlink: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/localizer/share/localizer/environment/ament_prefix_path.sh
+-- Up-to-date symlink: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/localizer/share/localizer/environment/ament_prefix_path.dsv
+-- Up-to-date symlink: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/localizer/share/localizer/environment/path.sh
+-- Up-to-date symlink: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/localizer/share/localizer/environment/path.dsv
+-- Up-to-date symlink: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/localizer/share/localizer/local_setup.bash
+-- Up-to-date symlink: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/localizer/share/localizer/local_setup.sh
+-- Up-to-date symlink: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/localizer/share/localizer/local_setup.zsh
+-- Up-to-date symlink: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/localizer/share/localizer/local_setup.dsv
+-- Symlinking: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/localizer/share/localizer/package.dsv
+-- Up-to-date symlink: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/localizer/share/ament_index/resource_index/packages/localizer
+-- Up-to-date symlink: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/localizer/share/localizer/cmake/localizerConfig.cmake
+-- Up-to-date symlink: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/localizer/share/localizer/cmake/localizerConfig-version.cmake
+-- Up-to-date symlink: /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/install/localizer/share/localizer/package.xml

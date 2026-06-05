@@ -1,2 +1,1 @@
-source;share/fastlio2/environment/ament_prefix_path.sh
-source;share/fastlio2/environment/path.sh
+/home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/build/fastlio2/ament_cmake_environment_hooks/local_setup.dsv

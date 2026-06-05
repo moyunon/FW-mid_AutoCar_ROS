@@ -46,7 +46,20 @@ def generate_launch_description():
             output='screen',
             parameters=[{
                 'map_yaml_path': map_yaml,
-                'cluster_radius_px': 18,
+
+                # 关闭矩形禁行区，去掉大块红色区域
+                'enable_forbidden_zones': False,
+
+                # 下面这些参数只有 enable_forbidden_zones=True 时才生效
+                'cluster_radius_px': 2,
+                'min_cluster_area_px': 300,
+                'max_cluster_area_px': 3000,
+                'max_forbidden_width_m': 2.0,
+                'max_forbidden_height_m': 2.0,
+
+                # 保留机器人尺寸，用于 costmap 膨胀
+                'robot_length_m': 0.68,
+                'robot_width_m': 0.55,
             }],
         ),
 
@@ -57,12 +70,29 @@ def generate_launch_description():
             output='screen',
             parameters=[{
                 'global_frame': 'map',
-                'robot_frame': 'base_link',
+                'robot_frame': 'body',
+                'costmap_topic': '/astar_planner_node/costmap',
+
                 'max_vx': 0.25,
-                'max_vy': 0.25,
+                'max_vy': 0.20,
                 'max_wz': 0.6,
-                'lookahead_distance': 0.5,
-                'goal_tolerance': 0.20,
+
+                'dwa_sim_time': 1.2,
+                'dwa_dt': 0.1,
+                'vx_samples': 7,
+                'vy_samples': 7,
+                'wz_samples': 9,
+
+                'max_acc_v': 0.35,
+                'max_acc_wz': 0.8,
+                'allow_reverse': False,
+
+                'path_weight': 2.5,
+                'goal_weight': 1.0,
+                'heading_weight': 0.6,
+                'obstacle_weight': 3.0,
+                'smooth_weight': 0.4,
+                'speed_weight': 0.15,
             }],
         ),
 

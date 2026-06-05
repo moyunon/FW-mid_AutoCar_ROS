@@ -22,12 +22,21 @@ class AStarPlanner(Node):
         self.declare_parameter('robot_width_m', 0.55)  # 车宽 [cite: 90, 513]
         # 密集区域聚合像素半径 (控制黑点多近会被连成一块)
         self.declare_parameter('cluster_radius_px', 15) 
+        self.declare_parameter('enable_forbidden_zones', False)
+        self.declare_parameter('min_cluster_area_px', 300)
+        self.declare_parameter('max_cluster_area_px', 3000)
+        self.declare_parameter('max_forbidden_width_m', 2.0)
+        self.declare_parameter('max_forbidden_height_m', 2.0)
         
         map_yaml_path = self.get_parameter('map_yaml_path').value
         self.robot_l = self.get_parameter('robot_length_m').value
         self.robot_w = self.get_parameter('robot_width_m').value
         self.cluster_px = self.get_parameter('cluster_radius_px').value
-
+        self.enable_forbidden_zones = bool(self.get_parameter('enable_forbidden_zones').value)
+        self.min_cluster_area_px = int(self.get_parameter('min_cluster_area_px').value)
+        self.max_cluster_area_px = int(self.get_parameter('max_cluster_area_px').value)
+        self.max_forbidden_width_m = float(self.get_parameter('max_forbidden_width_m').value)
+        self.max_forbidden_height_m = float(self.get_parameter('max_forbidden_height_m').value)
         # ================= 接口定义 =================
         # 发布地图、成本地图、路径、禁止区域
         self.map_pub = self.create_publisher(OccupancyGrid, '~/map', 1)
@@ -60,18 +69,47 @@ class AStarPlanner(Node):
         self.grid_map[img < 128] = 100
         
         # 2. 识别密集区域：膨胀+闭运算
-        kernel = cv2.getStructuringElement(cv2.MORPH_RECT, (self.cluster_px, self.cluster_px))
-        dilated = cv2.dilate(self.grid_map, kernel)
-        contours, _ = cv2.findContours(dilated, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
-        
-        for cnt in contours:
-            if cv2.contourArea(cnt) < 50: continue # 过滤极小噪点
-            x, y, w, h = cv2.boundingRect(cnt)
-            # 转换为世界坐标范围
-            wx_min, wy_min = self.grid_to_world(x, y)
-            wx_max, wy_max = self.grid_to_world(x + w, y + h)
-            self.forbidden_rects.append((min(wx_min, wx_max), min(wy_min, wy_max), 
-                                        max(wx_min, wx_max), max(wy_min, wy_max)))
+        if self.enable_forbidden_zones:
+            kernel = cv2.getStructuringElement(
+                cv2.MORPH_RECT,
+                (self.cluster_px, self.cluster_px)
+            )
+            dilated = cv2.dilate(self.grid_map, kernel)
+            contours, _ = cv2.findContours(
+                dilated,
+                cv2.RETR_EXTERNAL,
+                cv2.CHAIN_APPROX_SIMPLE
+            )
+
+            for cnt in contours:
+                area_px = cv2.contourArea(cnt)
+
+                # 太小的是噪点，太大的通常是墙体/边界连通成的大轮廓
+                if area_px < self.min_cluster_area_px:
+                    continue
+                if area_px > self.max_cluster_area_px:
+                    continue
+
+                x, y, w, h = cv2.boundingRect(cnt)
+
+                width_m = w * self.resolution
+                height_m = h * self.resolution
+
+                # 过滤过宽/过高的矩形，避免生成覆盖整张地图的大红块
+                if width_m > self.max_forbidden_width_m:
+                    continue
+                if height_m > self.max_forbidden_height_m:
+                    continue
+
+                wx_min, wy_min = self.grid_to_world(x, y)
+                wx_max, wy_max = self.grid_to_world(x + w, y + h)
+
+                self.forbidden_rects.append((
+                    min(wx_min, wx_max),
+                    min(wy_min, wy_max),
+                    max(wx_min, wx_max),
+                    max(wy_min, wy_max)
+                ))
         
         # 3. 构建用于 A* 的膨胀代价地图
         robot_radius_px = int(math.ceil(math.hypot(self.robot_l/2, self.robot_w/2) / self.resolution))

@@ -1,7 +1,1 @@
-string pcd_path
-float32 x
-float32 y
-float32 z
-float32 yaw
-float32 pitch
-float32 roll
+/home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/build/interface/rosidl_cmake/srv/Relocalize_Request.msg

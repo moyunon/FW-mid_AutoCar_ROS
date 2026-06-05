@@ -1,2 +1,1 @@
-source;share/localizer/environment/ament_prefix_path.sh
-source;share/localizer/environment/path.sh
+/home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/build/localizer/ament_cmake_environment_hooks/local_setup.dsv

@@ -1,12 +1,1 @@
-// generated from rosidl_generator_c/resource/idl.h.em
-// with input from interface:srv/Relocalize.idl
-// generated code does not contain a copyright notice
-
-#ifndef INTERFACE__SRV__RELOCALIZE_H_
-#define INTERFACE__SRV__RELOCALIZE_H_
-
-#include "interface/srv/detail/relocalize__struct.h"
-#include "interface/srv/detail/relocalize__functions.h"
-#include "interface/srv/detail/relocalize__type_support.h"
-
-#endif  // INTERFACE__SRV__RELOCALIZE_H_
+/home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/build/interface/rosidl_generator_c/interface/srv/relocalize.h

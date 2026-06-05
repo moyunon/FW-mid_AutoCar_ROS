@@ -1,14 +1,1 @@
-octomap_server:
-  ros__parameters:
-    resolution: 0.05                # 2D 栅格分辨率 (5cm)
-    frame_id: "map"                 # 全局坐标系名称
-    base_frame_id: "map"            
-    
-    # 高度截断核心参数 (根据你的地下车库场景，避开地面反射噪声和天花板管线)
-    pointcloud_min_z: 0.1
-    pointcloud_max_z: 1.0
-    occupancy_min_z: 0.1
-    occupancy_max_z: 1.0
-    
-    sensor_model:
-      max_range: -1.0               # -1.0 表示接收所有距离的点
+/home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/src/pcd2grid/config/octomap_params.yaml

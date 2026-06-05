@@ -1,12 +1,1 @@
-// generated from rosidl_generator_cpp/resource/idl.hpp.em
-// generated code does not contain a copyright notice
-
-#ifndef INTERFACE__SRV__REFINE_MAP_HPP_
-#define INTERFACE__SRV__REFINE_MAP_HPP_
-
-#include "interface/srv/detail/refine_map__struct.hpp"
-#include "interface/srv/detail/refine_map__builder.hpp"
-#include "interface/srv/detail/refine_map__traits.hpp"
-#include "interface/srv/detail/refine_map__type_support.hpp"
-
-#endif  // INTERFACE__SRV__REFINE_MAP_HPP_
+/home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/build/interface/rosidl_generator_cpp/interface/srv/refine_map.hpp

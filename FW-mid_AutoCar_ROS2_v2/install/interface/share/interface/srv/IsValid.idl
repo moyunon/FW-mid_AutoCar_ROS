@@ -1,15 +1,1 @@
-// generated from rosidl_adapter/resource/srv.idl.em
-// with input from interface/srv/IsValid.srv
-// generated code does not contain a copyright notice
-
-
-module interface {
-  module srv {
-    struct IsValid_Request {
-      int32 code;
-    };
-    struct IsValid_Response {
-      boolean valid;
-    };
-  };
-};
+/home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/build/interface/rosidl_adapter/interface/srv/IsValid.idl
