@@ -98,6 +98,31 @@ class LocalNavigator(Node):
         self.declare_parameter('smooth_weight', 0.4)
         self.declare_parameter('speed_weight', 0.15)
 
+        self.declare_parameter('avoid_far_x', 0.90)
+        self.declare_parameter('avoid_near_x', 0.55)
+        self.declare_parameter('avoid_critical_x', 0.40)
+        self.declare_parameter('avoid_turn_yaw_thresh', 0.32)
+        self.declare_parameter('local_replan_clear_delay_sec', 1.0)
+        self.declare_parameter('local_replan_update_period', 1.0)
+        self.declare_parameter('local_replan_min_update_dist', 0.35)
+
+        self.avoid_far_x = float(self.get_parameter('avoid_far_x').value)
+        self.avoid_near_x = float(self.get_parameter('avoid_near_x').value)
+        self.avoid_critical_x = float(self.get_parameter('avoid_critical_x').value)
+        self.avoid_turn_yaw_thresh = float(self.get_parameter('avoid_turn_yaw_thresh').value)
+        self.local_replan_clear_delay_sec = float(self.get_parameter('local_replan_clear_delay_sec').value)
+        self.local_replan_update_period = float(
+            self.get_parameter('local_replan_update_period').value
+        )
+        self.local_replan_min_update_dist = float(
+            self.get_parameter('local_replan_min_update_dist').value
+)
+
+        self.avoidance_state = 'normal'   # normal / detour / turn_only / wait
+        self.last_obstacle_time = None
+        self.avoid_side = 1               # +1 or -1
+        self.avoid_side_lock_until = None
+
 
 
         self.global_frame = str(self.get_parameter('global_frame').value)
@@ -164,6 +189,8 @@ class LocalNavigator(Node):
         self.local_avoidance_path: List[Point2D] = []
         self.local_avoidance_active = False
         self.local_avoidance_last_time = None
+        self.local_avoidance_last_obstacle_time = None
+        self.local_avoidance_last_update_time = None
         # PID 控制器，保留 DWA 的同时可以通过 controller_type 切换
         self.pid_controller = PIDPathController(self)
 
@@ -259,6 +286,30 @@ class LocalNavigator(Node):
             else:
                 break
 
+    def prune_global_path_to_nearest(self, robot_x: float, robot_y: float) -> None:
+        """
+        After a local detour, reconnect to the nearest global path point,
+        instead of forcing the robot to go back to old waypoints.
+        """
+        if len(self.global_path) < 2:
+            return
+
+        best_i = 0
+        best_d = float('inf')
+
+        for i, (wx, wy) in enumerate(self.global_path):
+            d = math.hypot(wx - robot_x, wy - robot_y)
+            if d < best_d:
+                best_d = d
+                best_i = i
+
+        # Only prune if reasonably close to the global path.
+        if best_i > 0 and best_d < 1.0:
+            self.global_path = self.global_path[best_i:]
+            self.get_logger().info(
+                f"Rejoin global path at index {best_i}, dist={best_d:.2f} m."
+            )
+
     def choose_target(self, robot_x: float, robot_y: float) -> Optional[Point2D]:
         if not self.global_path:
             return None
@@ -305,6 +356,45 @@ class LocalNavigator(Node):
             msg.poses.append(p)
 
         self.plan_pub.publish(msg)
+
+    def clear_local_avoidance(self) -> None:
+        """
+        Clear local dynamic avoidance state.
+        """
+        self.local_avoidance_path = []
+        self.local_avoidance_active = False
+        self.local_avoidance_last_time = None
+        self.local_avoidance_last_obstacle_time = None
+        self.local_avoidance_last_update_time = None
+
+    def local_path_changed_enough(self, new_path: List[Point2D]) -> bool:
+        """
+        Check whether the new local path is different enough from the current one.
+        If the difference is small, keep the old path to avoid oscillation.
+        """
+        if not self.local_avoidance_path:
+            return True
+
+        if not new_path:
+            return False
+
+        old_first = self.local_avoidance_path[0]
+        new_first = new_path[0]
+
+        old_last = self.local_avoidance_path[-1]
+        new_last = new_path[-1]
+
+        d_first = math.hypot(
+            old_first[0] - new_first[0],
+            old_first[1] - new_first[1],
+        )
+
+        d_last = math.hypot(
+            old_last[0] - new_last[0],
+            old_last[1] - new_last[1],
+        )
+
+        return max(d_first, d_last) >= self.local_replan_min_update_dist
 
     def path_point_is_free(self, x: float, y: float) -> bool:
         """
@@ -557,6 +647,43 @@ class LocalNavigator(Node):
 
         return best_cmd
     
+    def get_front_obstacle_info(self):
+        """
+        Return:
+        has_obs, min_x, mean_y
+        based on dynamic_layer.local_points in body frame.
+        """
+        if not self.dynamic_layer.enabled or not self.dynamic_layer.is_fresh():
+            return False, float('inf'), 0.0
+
+        pts = []
+        for x, y in self.dynamic_layer.local_points:
+            if 0.0 <= x <= self.avoid_far_x and abs(y) <= 0.55:
+                pts.append((x, y))
+
+        if len(pts) < 5:
+            return False, float('inf'), 0.0
+
+        min_x = min(x for x, _ in pts)
+        mean_y = sum(y for _, y in pts) / len(pts)
+
+        return True, min_x, mean_y
+    
+    def make_turn_only_target(self, robot_pose, side):
+        """
+        Generate a target point in map frame.
+        The PID will rotate toward this point, but vx will be forced to 0.
+        """
+        rx, ry, yaw = robot_pose
+
+        bx = 0.80
+        by = side * 0.80
+
+        mx = rx + math.cos(yaw) * bx - math.sin(yaw) * by
+        my = ry + math.sin(yaw) * bx + math.cos(yaw) * by
+
+        return mx, my
+
     def control_loop(self) -> None:
         if self.waiting_for_plan:
             self.publish_stop()
@@ -589,18 +716,65 @@ class LocalNavigator(Node):
                 return
 
         elif self.dynamic_avoidance_mode == 'local_replan':
-            # 局部绕行模式：先尝试生成临时局部路径
-            base_target = self.choose_target(rx, ry)
-            self.update_local_avoidance_path(robot_pose, base_target)
+            has_obs, obs_min_x, obs_mean_y = self.get_front_obstacle_info()
 
-            # 如果障碍物已经很近，但局部绕行路径生成失败，则停车兜底
-            if self.dynamic_layer.should_emergency_stop() and not self.local_avoidance_active:
-                self.publish_stop()
-                self.get_logger().warn(
-                    "Dynamic obstacle too close, and no local detour found. Stop.",
-                    throttle_duration_sec=1.0,
-                )
-                return
+            if has_obs:
+                self.last_obstacle_time = self.get_clock().now()
+
+                # 选择绕行方向：
+                # 障碍物偏左，就倾向右绕；障碍物偏右，就倾向左绕。
+                if obs_mean_y > 0.05:
+                    self.avoid_side = -1
+                elif obs_mean_y < -0.05:
+                    self.avoid_side = 1
+
+                if obs_min_x <= self.avoid_critical_x:
+                    # 太近：直接停车等待
+                    self.avoidance_state = 'wait'
+                    self.publish_stop()
+                    self.get_logger().warn(
+                        f"Obstacle too close ({obs_min_x:.2f} m). Stop and wait.",
+                        throttle_duration_sec=1.0,
+                    )
+                    return
+
+                elif obs_min_x <= self.avoid_near_x:
+                    # 近距离：先原地转向，不给 vx
+                    self.avoidance_state = 'turn_only'
+
+                else:
+                    # 远距离：允许局部绕行路径
+                    self.avoidance_state = 'detour'
+
+            else:
+                # 不要一瞬间清除状态，给点云一点迟滞
+                if self.last_obstacle_time is not None:
+                    age = (self.get_clock().now() - self.last_obstacle_time).nanoseconds * 1e-9
+                    if age < self.local_replan_clear_delay_sec:
+                        # 短时间没看到障碍，先保持原状态，避免路径抖动
+                        pass
+                    else:
+                        self.avoidance_state = 'normal'
+                        self.clear_local_avoidance()
+                else:
+                    self.avoidance_state = 'normal'
+                    self.clear_local_avoidance()
+
+            if self.avoidance_state == 'detour':
+                base_target = self.choose_target(rx, ry)
+                self.update_local_avoidance_path(robot_pose, base_target)
+
+                if self.dynamic_layer.should_emergency_stop() and not self.local_avoidance_active:
+                    self.publish_stop()
+                    self.get_logger().warn(
+                        "Dynamic obstacle too close, and no local detour found. Stop.",
+                        throttle_duration_sec=1.0,
+                    )
+                    return
+
+            elif self.avoidance_state == 'turn_only':
+                # turn_only 不在这里发 cmd，后面选择 target 时会使用 turn target
+                self.clear_local_avoidance()
 
         elif self.dynamic_avoidance_mode == 'off':
             # 不使用动态避障
@@ -627,9 +801,15 @@ class LocalNavigator(Node):
             return
 
         # 5. 决定当前要跟踪哪条路径
-        #    local_replan 模式下，先跟踪局部绕行路径；
-        #    绕行路径走完后，自动回到全局路径。
-        if self.local_avoidance_active and self.local_avoidance_path:
+        #    turn_only：近距离障碍物，先原地转向
+        #    local_avoidance_active：先跟踪局部绕行路径
+        #    normal：跟踪全局路径
+        if self.avoidance_state == 'turn_only':
+            target = self.make_turn_only_target(robot_pose, self.avoid_side)
+            active_path = [target]
+            self.publish_path_points(active_path)
+
+        elif self.local_avoidance_active and self.local_avoidance_path:
             self.local_avoidance_path = self.prune_path(
                 self.local_avoidance_path,
                 rx,
@@ -637,18 +817,22 @@ class LocalNavigator(Node):
             )
 
             if not self.local_avoidance_path:
-                # 局部绕行路径已经走完，恢复全局路径
+                # 局部绕行路径走完，重新接回全局路径
                 self.clear_local_avoidance()
+                self.prune_global_path_to_nearest(rx, ry)
                 active_path = self.global_path
             else:
-                # 当前跟踪路径 = 局部绕行路径 + 原全局路径
+                # 当前实际跟踪路径 = 局部绕行路径 + 原全局路径
                 active_path = self.local_avoidance_path + self.global_path
+
+            target = self.choose_target_from_path(active_path, rx, ry)
+            self.publish_path_points(active_path)
 
         else:
             active_path = self.global_path
+            target = self.choose_target_from_path(active_path, rx, ry)
+            self.publish_path_points(active_path)
 
-        # 6. 从当前 active_path 中选择 lookahead 目标点
-        target = self.choose_target_from_path(active_path, rx, ry)
         if target is None:
             self.publish_stop()
             return
@@ -676,6 +860,9 @@ class LocalNavigator(Node):
             )
             self.publish_stop()
             return
+
+        if self.avoidance_state == 'turn_only':
+            vx = 0.0
 
         # 9. FW-mid 当前 4T4D 档只使用 vx + wz，不使用 vy
         vy = 0.0

@@ -148,6 +148,26 @@ def generate_launch_description():
                 'emergency_x_min': 0.0,
                 'emergency_x_max': 0.45,
                 'emergency_y_abs': 0.38,
+
+                'dynamic_avoidance_mode': 'local_replan',
+                'avoid_far_x': 0.90,
+                'avoid_near_x': 0.55,
+                'avoid_critical_x': 0.32,
+                'avoid_turn_yaw_thresh': 0.35,
+                'local_replan_clear_delay_sec': 1.0,
+
+                'local_replan_lateral_offset': 0.85,
+                'local_replan_forward_margin': 0.80,
+                'local_replan_rejoin_distance': 1.30,
+                'local_replan_min_obstacle_points': 10,
+                'local_replan_hold_sec': 3.0,
+                'local_replan_update_period': 1.0,
+
+                'dynamic_marker_topic': '/dynamic_obstacles_markers',
+                'dynamic_marker_frame': 'map',
+                'dynamic_marker_max_points': 300,
+                'dynamic_marker_z': 0.08,
+                'dynamic_marker_point_size': 0.08,
             }],
         ),
 

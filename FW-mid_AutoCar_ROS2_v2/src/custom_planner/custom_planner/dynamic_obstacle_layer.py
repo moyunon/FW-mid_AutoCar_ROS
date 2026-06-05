@@ -21,6 +21,8 @@ from typing import List, Tuple
 from sensor_msgs.msg import PointCloud2
 from sensor_msgs_py import point_cloud2
 from rclpy.qos import qos_profile_sensor_data
+from visualization_msgs.msg import Marker, MarkerArray
+from geometry_msgs.msg import Point
 
 
 Point2D = Tuple[float, float]
@@ -63,6 +65,13 @@ class DynamicObstacleLayer:
         self.node.declare_parameter("emergency_x_max", 0.45)
         self.node.declare_parameter("emergency_y_abs", 0.38)
 
+        # RViz visualization
+        self.node.declare_parameter("dynamic_marker_topic", "/dynamic_obstacles_markers")
+        self.node.declare_parameter("dynamic_marker_frame", "map")
+        self.node.declare_parameter("dynamic_marker_max_points", 300)
+        self.node.declare_parameter("dynamic_marker_z", 0.08)
+        self.node.declare_parameter("dynamic_marker_point_size", 0.08)
+
         self.enabled = bool(self.node.get_parameter("enable_dynamic_obstacles").value)
         self.cloud_topic = str(self.node.get_parameter("dynamic_cloud_topic").value)
         self.timeout = float(self.node.get_parameter("dynamic_obstacle_timeout").value)
@@ -84,6 +93,20 @@ class DynamicObstacleLayer:
         self.emergency_x_min = float(self.node.get_parameter("emergency_x_min").value)
         self.emergency_x_max = float(self.node.get_parameter("emergency_x_max").value)
         self.emergency_y_abs = float(self.node.get_parameter("emergency_y_abs").value)
+
+        self.marker_topic = str(self.node.get_parameter("dynamic_marker_topic").value)
+        self.marker_frame = str(self.node.get_parameter("dynamic_marker_frame").value)
+        self.marker_max_points = int(self.node.get_parameter("dynamic_marker_max_points").value)
+        self.marker_z = float(self.node.get_parameter("dynamic_marker_z").value)
+        self.marker_point_size = float(self.node.get_parameter("dynamic_marker_point_size").value)
+
+        self.obstacle_center_map = None
+
+        self.marker_pub = self.node.create_publisher(
+            MarkerArray,
+            self.marker_topic,
+            1,
+        )
 
         self.local_points: List[Point2D] = []
         self.map_points: List[Point2D] = []
@@ -168,11 +191,13 @@ class DynamicObstacleLayer:
         Convert current local obstacle points from robot frame to map frame.
 
         robot_pose:
-          x, y, yaw in map frame
+        x, y, yaw in map frame
         """
         self.map_points = []
+        self.obstacle_center_map = None
 
         if not self.enabled or not self.is_fresh():
+            self.publish_markers()
             return
 
         rx, ry, yaw = robot_pose
@@ -183,6 +208,93 @@ class DynamicObstacleLayer:
             mx = rx + c * lx - s * ly
             my = ry + s * lx + c * ly
             self.map_points.append((mx, my))
+
+        if self.map_points:
+            cx = sum(p[0] for p in self.map_points) / len(self.map_points)
+            cy = sum(p[1] for p in self.map_points) / len(self.map_points)
+            self.obstacle_center_map = (cx, cy)
+
+        self.publish_markers()
+
+    def publish_markers(self) -> None:
+        """
+        Publish dynamic obstacle points in map frame for RViz.
+        """
+        ma = MarkerArray()
+
+        stamp = self.node.get_clock().now().to_msg()
+
+        # Clear old markers first.
+        clear_marker = Marker()
+        clear_marker.header.frame_id = self.marker_frame
+        clear_marker.header.stamp = stamp
+        clear_marker.ns = "dynamic_obstacles"
+        clear_marker.id = 0
+        clear_marker.action = Marker.DELETEALL
+        ma.markers.append(clear_marker)
+
+        if not self.map_points:
+            self.marker_pub.publish(ma)
+            return
+
+        # 1. Obstacle point projection
+        points_marker = Marker()
+        points_marker.header.frame_id = self.marker_frame
+        points_marker.header.stamp = stamp
+        points_marker.ns = "dynamic_obstacles"
+        points_marker.id = 1
+        points_marker.type = Marker.POINTS
+        points_marker.action = Marker.ADD
+        points_marker.pose.orientation.w = 1.0
+
+        points_marker.scale.x = self.marker_point_size
+        points_marker.scale.y = self.marker_point_size
+        points_marker.scale.z = self.marker_point_size
+
+        # orange
+        points_marker.color.r = 1.0
+        points_marker.color.g = 0.55
+        points_marker.color.b = 0.0
+        points_marker.color.a = 0.90
+
+        for x, y in self.map_points[:self.marker_max_points]:
+            p = Point()
+            p.x = float(x)
+            p.y = float(y)
+            p.z = float(self.marker_z)
+            points_marker.points.append(p)
+
+        ma.markers.append(points_marker)
+
+        # 2. Obstacle center marker
+        if self.obstacle_center_map is not None:
+            cx, cy = self.obstacle_center_map
+
+            center_marker = Marker()
+            center_marker.header.frame_id = self.marker_frame
+            center_marker.header.stamp = stamp
+            center_marker.ns = "dynamic_obstacles"
+            center_marker.id = 2
+            center_marker.type = Marker.SPHERE
+            center_marker.action = Marker.ADD
+            center_marker.pose.position.x = float(cx)
+            center_marker.pose.position.y = float(cy)
+            center_marker.pose.position.z = float(self.marker_z + 0.08)
+            center_marker.pose.orientation.w = 1.0
+
+            center_marker.scale.x = 0.18
+            center_marker.scale.y = 0.18
+            center_marker.scale.z = 0.18
+
+            # red
+            center_marker.color.r = 1.0
+            center_marker.color.g = 0.0
+            center_marker.color.b = 0.0
+            center_marker.color.a = 0.95
+
+            ma.markers.append(center_marker)
+
+        self.marker_pub.publish(ma)
 
     def should_emergency_stop(self) -> bool:
         """
