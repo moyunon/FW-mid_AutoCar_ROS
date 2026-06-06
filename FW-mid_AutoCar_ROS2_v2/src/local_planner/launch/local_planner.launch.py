@@ -44,7 +44,7 @@ def generate_launch_description():
                 'pid_deadband_wz': 0.025,
 
                 # Dynamic obstacle
-                'enable_dynamic_obstacles': True,
+                'enable_dynamic_obstacles': False,
                 'dynamic_cloud_topic': '/fastlio2/body_cloud',
                 'dynamic_obstacle_timeout': 0.5,
                 'dynamic_x_min': -0.3,
@@ -62,7 +62,7 @@ def generate_launch_description():
                 'emergency_x_max': 0.45,
                 'emergency_y_abs': 0.38,
 
-                'dynamic_avoidance_mode': 'local_replan',
+                'dynamic_avoidance_mode': 'off',
                 'avoid_far_x': 0.90,
                 'avoid_near_x': 0.55,
                 'avoid_critical_x': 0.32,

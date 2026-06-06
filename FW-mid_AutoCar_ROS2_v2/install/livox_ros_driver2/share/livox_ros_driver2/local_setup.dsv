@@ -1,4 +1,1 @@
-source;share/livox_ros_driver2/environment/ament_prefix_path.sh
-source;share/livox_ros_driver2/environment/library_path.sh
-source;share/livox_ros_driver2/environment/path.sh
-source;share/livox_ros_driver2/environment/pythonpath.sh
+/home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/build/livox_ros_driver2/ament_cmake_environment_hooks/local_setup.dsv

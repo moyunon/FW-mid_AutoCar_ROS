@@ -20,9 +20,8 @@ ros2 service call /localizer/relocalize interface/srv/Relocalize \
 "{pcd_path: '/home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/src/hba/maps/underground/map.pcd', x: 0.0, y: 0.0, z: 0.0, yaw: 0.0, pitch: 0.0, roll: 0.0}"
 终端3： 
 source install/setup.bash
-ros2 launch custom_planner planner.launch.py vehicle_ip:=172.20.10.6
-终端3：数据发送端
-python3 ros2_sender.py
+ros2 launch ./bringup.launch.py vehicle_ip:=192.168.176.55 vehicle_port:=9999
+
 
 【建图流程】
 终端1：（原地等待几秒，等雷达初始化）
@@ -57,22 +56,28 @@ ros2 service call /hba/refine_map interface/srv/RefineMap \
 终端6：生成2d地图
 先备份旧文件：
 cd ~/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2
-mkdir -p src/custom_planner/maps/underground/backup_$(date +%Y%m%d_%H%M%S)
-cp src/custom_planner/maps/underground/map_2d.* \
-   src/custom_planner/maps/underground/backup_$(date +%Y%m%d_%H%M%S)/ 2>/dev/null
+
+MAP_DIR=src/global_planner/maps/underground
+BACKUP_DIR=map_backups/global_planner_underground/backup_$(date +%Y%m%d_%H%M%S)
+
+mkdir -p "$MAP_DIR"
+mkdir -p "$BACKUP_DIR"
+
+cp ${MAP_DIR}/map_2d.* "$BACKUP_DIR"/ 2>/dev/null || true
 运行转2d
 source install/setup.bash
 ros2 launch pcd2grid run_conversion.launch.py \
   pcd_file:=/home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/src/hba/maps/underground/map.pcd
 运行ros2 topic echo /map --once，有结果输出证明成功
 终端7：保存2d地图
-mkdir -p /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/src/custom_planner/maps/underground
+mkdir -p /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/src/global_planner/maps/underground
+
 ros2 run nav2_map_server map_saver_cli \
   -t /map \
-  -f /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/src/custom_planner/maps/underground/map_2d
+  -f /home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/src/global_planner/maps/underground/map_2d
 
 重新编译
-colcon build --packages-select custom_planner --symlink-install
+colcon build --packages-select global_planner --symlink-install
 source install/setup.bash
 
 【6.4工作记录】

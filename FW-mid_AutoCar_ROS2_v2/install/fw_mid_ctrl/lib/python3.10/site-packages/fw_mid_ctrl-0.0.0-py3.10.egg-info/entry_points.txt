@@ -1,3 +1,0 @@
-[console_scripts]
-can_driver_node = fw_mid_ctrl.can_driver_node:main
-

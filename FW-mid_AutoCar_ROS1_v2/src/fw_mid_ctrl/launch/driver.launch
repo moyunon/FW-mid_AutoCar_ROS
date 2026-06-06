@@ -1,28 +1,37 @@
 <launch>
-  <arg name="can_interface" default="can0" />
-  <arg name="bind_ip" default="0.0.0.0" />
-  <arg name="bind_port" default="9999" />
-  <arg name="allowed_sender_ip" default="" />
+  <!-- CAN interface on vehicle computer -->
+  <arg name="can_interface" default="can0"/>
+
+  <!-- UDP receiver config -->
+  <arg name="bind_ip" default="0.0.0.0"/>
+  <arg name="bind_port" default="9999"/>
+  <arg name="allowed_sender_ip" default=""/>
+
+  <!-- Safety limits for first-stage vehicle tests -->
+  <arg name="max_vx" default="0.30"/>
+  <arg name="max_vy" default="0.00"/>
+  <arg name="max_wz" default="30.0"/>
+  <arg name="cmd_timeout" default="0.5"/>
+  <arg name="send_rate" default="20.0"/>
 
   <node pkg="fw_mid_ctrl"
         type="socket_receiver_node.py"
         name="ros1_socket_receiver"
         output="screen">
-    <param name="bind_ip" value="$(arg bind_ip)" />
-    <param name="bind_port" value="$(arg bind_port)" />
-    <param name="allowed_sender_ip" value="$(arg allowed_sender_ip)" />
+    <param name="bind_ip" value="$(arg bind_ip)"/>
+    <param name="bind_port" value="$(arg bind_port)"/>
+    <param name="allowed_sender_ip" value="$(arg allowed_sender_ip)"/>
   </node>
 
   <node pkg="fw_mid_ctrl"
         type="can_driver_node.py"
         name="fw_mid_can_driver"
         output="screen">
-    <param name="can_interface" value="$(arg can_interface)" />
-    <param name="cmd_timeout" value="0.5" />
-    <param name="send_rate" value="20.0" />
-    <param name="max_vx" value="0.6" />
-    <param name="max_vy" value="0.6" />
-    <param name="max_wz" value="60.0" />
-    <param name="stop_gear" value="1" />
+    <param name="can_interface" value="$(arg can_interface)"/>
+    <param name="max_vx" value="$(arg max_vx)"/>
+    <param name="max_vy" value="$(arg max_vy)"/>
+    <param name="max_wz" value="$(arg max_wz)"/>
+    <param name="cmd_timeout" value="$(arg cmd_timeout)"/>
+    <param name="send_rate" value="$(arg send_rate)"/>
   </node>
 </launch>

@@ -261,6 +261,9 @@ CMAKE_VERBOSE_MAKEFILE:BOOL=FALSE
 //The directory containing a CMake configuration file for Ceres.
 Ceres_DIR:PATH=/usr/lib/cmake/Ceres
 
+//No help, variable specified on the command line.
+DISTRO_ROS:UNINITIALIZED=humble
+
 //Path to a file.
 EIGEN_INCLUDE_DIR:PATH=/usr/include/eigen3
 
@@ -715,6 +718,9 @@ Qt5Widgets_DIR:PATH=/usr/lib/x86_64-linux-gnu/cmake/Qt5Widgets
 
 //The directory containing a CMake configuration file for Qt5.
 Qt5_DIR:PATH=/usr/lib/x86_64-linux-gnu/cmake/Qt5
+
+//No help, variable specified on the command line.
+ROS_EDITION:UNINITIALIZED=ROS2
 
 //Name of the computer/site where compile is being run
 SITE:STRING=moyu-PC
