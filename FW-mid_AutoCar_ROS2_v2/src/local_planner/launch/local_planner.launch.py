@@ -52,10 +52,10 @@ def generate_launch_description():
                 'dynamic_x_min': -0.3,
                 'dynamic_x_max': 2.0,
                 'dynamic_y_abs': 1.0,
-                'dynamic_z_min': 0.15,
-                'dynamic_z_max': 1.2,
+                'dynamic_z_min': -0.3,
+                'dynamic_z_max': 1.0,
                 'dynamic_point_step': 5,
-                'dynamic_max_points': 80,
+                'dynamic_max_points': 120,
 
                 # Emergency stop rectangle, independent safety layer
                 'dynamic_emergency_stop': True,
