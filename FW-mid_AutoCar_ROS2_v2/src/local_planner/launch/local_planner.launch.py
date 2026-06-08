@@ -43,39 +43,45 @@ def generate_launch_description():
                 'pid_deadband_v': 0.015,
                 'pid_deadband_wz': 0.025,
 
-                # Dynamic obstacle
-                'enable_dynamic_obstacles': False,
+                # Dynamic obstacle cloud input
+                'enable_dynamic_obstacles': True,
                 'dynamic_cloud_topic': '/fastlio2/body_cloud',
                 'dynamic_obstacle_timeout': 0.5,
+
+                # Raw cloud crop range in body frame
                 'dynamic_x_min': -0.3,
                 'dynamic_x_max': 2.0,
                 'dynamic_y_abs': 1.0,
-                'dynamic_z_min': -0.3,
-                'dynamic_z_max': 1.0,
+                'dynamic_z_min': 0.15,
+                'dynamic_z_max': 1.2,
                 'dynamic_point_step': 5,
-                'dynamic_max_points': 120,
-                'dynamic_collision_radius': 0.42,
-                'dynamic_influence_distance': 0.85,
-                'dynamic_obstacle_weight': 4.0,
+                'dynamic_max_points': 80,
+
+                # Emergency stop rectangle, independent safety layer
                 'dynamic_emergency_stop': True,
                 'emergency_x_min': 0.0,
-                'emergency_x_max': 0.45,
+                'emergency_x_max': 0.50,
                 'emergency_y_abs': 0.38,
 
-                'dynamic_avoidance_mode': 'off',
-                'avoid_far_x': 0.90,
-                'avoid_near_x': 0.55,
-                'avoid_critical_x': 0.32,
-                'avoid_turn_yaw_thresh': 0.35,
-                'local_replan_clear_delay_sec': 1.0,
+                # New A* dynamic obstacle avoidance
+                'dynamic_avoidance_mode': 'astar_replan',
+                'dynamic_stop_distance': 0.50,
+                'dynamic_detect_x_min': 0.0,
+                'dynamic_detect_x_max': 2.0,
+                'dynamic_detect_y_abs': 0.55,
+                'dynamic_min_obstacle_points': 5,
 
-                'local_replan_lateral_offset': 0.85,
-                'local_replan_forward_margin': 0.80,
-                'local_replan_rejoin_distance': 1.30,
-                'local_replan_min_obstacle_points': 10,
-                'local_replan_hold_sec': 3.0,
-                'local_replan_update_period': 1.0,
+                # Dynamic obstacle history window
+                'dynamic_history_window_sec': 10.0,
+                'dynamic_history_publish_resolution': 0.10,
+                'dynamic_history_max_publish_points': 1200,
 
+                # Dynamic A* replan trigger
+                'dynamic_astar_replan_period': 1.0,
+                'dynamic_obstacle_update_dist': 0.30,
+                'dynamic_obstacle_points_topic': '/local_planner/dynamic_obstacle_points',
+
+                # Current-frame dynamic obstacle marker
                 'dynamic_marker_topic': '/dynamic_obstacles_markers',
                 'dynamic_marker_frame': 'map',
                 'dynamic_marker_max_points': 300,
