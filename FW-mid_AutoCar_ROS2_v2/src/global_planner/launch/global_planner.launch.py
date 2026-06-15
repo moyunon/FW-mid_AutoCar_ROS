@@ -29,7 +29,8 @@ def generate_launch_description():
                 'robot_width_m': 0.55,
                 'enable_dynamic_overlay': True,
                 'dynamic_obstacle_topic': '/local_planner/dynamic_obstacle_points',
-                'dynamic_inflation_radius': 0.50,
+                'dynamic_inflation_radius': 0.5,
+                'dynamic_overlay_timeout': 2.0,
             }],
         ),
         Node(

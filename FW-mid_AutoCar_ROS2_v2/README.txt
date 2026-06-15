@@ -16,11 +16,12 @@ ros2 launch livox_ros_driver2 msg_MID360_launch.py
 source install/setup.bash
 ros2 launch localizer localizer_launch.py
 调用重定位
+source install/setup.bash
 ros2 service call /localizer/relocalize interface/srv/Relocalize \
 "{pcd_path: '/home/moyu/moyu_proj/FW-mid_AutoCar_ROS/FW-mid_AutoCar_ROS2_v2/src/hba/maps/underground/map.pcd', x: 0.0, y: 0.0, z: 0.0, yaw: 0.0, pitch: 0.0, roll: 0.0}"
 终端3： 
 source install/setup.bash
-ros2 launch ./bringup.launch.py vehicle_ip:=192.168.176.55 vehicle_port:=9999
+ros2 launch ./bringup.launch.py vehicle_ip:=192.168.19.55 vehicle_port:=9999
 
 
 【建图流程】

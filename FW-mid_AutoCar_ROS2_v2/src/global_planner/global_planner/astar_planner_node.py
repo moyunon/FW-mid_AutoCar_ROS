@@ -40,6 +40,7 @@ class AStarPlanner(Node):
         self.declare_parameter('enable_dynamic_overlay', True)
         self.declare_parameter('dynamic_obstacle_topic', '/local_planner/dynamic_obstacle_points')
         self.declare_parameter('dynamic_inflation_radius', 0.50)
+        self.declare_parameter('dynamic_overlay_timeout', 2.0)
 
         map_yaml_path = str(self.get_parameter('map_yaml_path').value)
 
@@ -57,6 +58,9 @@ class AStarPlanner(Node):
         self.dynamic_obstacle_topic = str(self.get_parameter('dynamic_obstacle_topic').value)
         self.dynamic_inflation_radius = float(
             self.get_parameter('dynamic_inflation_radius').value
+        )
+        self.dynamic_overlay_timeout = float(
+            self.get_parameter('dynamic_overlay_timeout').value
         )
 
         # ================= ROS 接口 =================
@@ -77,6 +81,7 @@ class AStarPlanner(Node):
         # ================= 地图处理 =================
         self.forbidden_rects = []
         self.dynamic_points_map = []
+        self.last_dynamic_overlay_time = None
 
         self.grid_map = None
         self.static_costmap = None
@@ -90,7 +95,8 @@ class AStarPlanner(Node):
             'A* planner ready. '
             f'dynamic_overlay={self.enable_dynamic_overlay}, '
             f'dynamic_topic={self.dynamic_obstacle_topic}, '
-            f'dynamic_inflation_radius={self.dynamic_inflation_radius:.2f} m'
+            f'dynamic_inflation_radius={self.dynamic_inflation_radius:.2f} m, '
+            f'dynamic_overlay_timeout={self.dynamic_overlay_timeout:.2f} s'
         )
 
     # ───────────────────────── 地图处理 ─────────────────────────
@@ -185,6 +191,7 @@ class AStarPlanner(Node):
             (float(p.position.x), float(p.position.y))
             for p in msg.poses
         ]
+        self.last_dynamic_overlay_time = self.get_clock().now()
 
         self.current_costmap = self.build_working_costmap()
 
@@ -199,6 +206,30 @@ class AStarPlanner(Node):
                 throttle_duration_sec=1.0,
             )
 
+    def expire_dynamic_overlay_if_needed(self) -> None:
+        if not self.dynamic_points_map:
+            return
+
+        if self.dynamic_overlay_timeout <= 0.0:
+            return
+
+        if self.last_dynamic_overlay_time is None:
+            self.dynamic_points_map = []
+            return
+
+        age = (
+            self.get_clock().now() - self.last_dynamic_overlay_time
+        ).nanoseconds * 1e-9
+        if age <= self.dynamic_overlay_timeout:
+            return
+
+        self.dynamic_points_map = []
+        self.current_costmap = self.static_costmap.copy()
+        self.get_logger().warn(
+            'Dynamic obstacle overlay expired and was cleared.',
+            throttle_duration_sec=1.0,
+        )
+
     def build_working_costmap(self):
         """
         每次规划前复制静态 costmap，再叠加动态障碍物。
@@ -206,6 +237,8 @@ class AStarPlanner(Node):
         """
         if self.static_costmap is None:
             return None
+
+        self.expire_dynamic_overlay_if_needed()
 
         working = self.static_costmap.copy()
 

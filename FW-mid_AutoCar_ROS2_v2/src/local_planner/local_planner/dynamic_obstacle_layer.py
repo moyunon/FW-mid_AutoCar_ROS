@@ -47,10 +47,13 @@ class DynamicObstacleLayer:
         self.node.declare_parameter("dynamic_y_abs", 1.0)
         self.node.declare_parameter("dynamic_z_min", -0.3)
         self.node.declare_parameter("dynamic_z_max", 1.0)
+        self.node.declare_parameter("dynamic_ground_filter_enabled", True)
+        self.node.declare_parameter("dynamic_ground_z_max", 0.05)
 
         # 点云降采样，避免 DWA 每个控制周期计算量太大
         self.node.declare_parameter("dynamic_point_step", 5)
         self.node.declare_parameter("dynamic_max_points", 120)
+        self.node.declare_parameter("dynamic_cluster_distance", 0.35)
 
         # 轨迹碰撞半径和影响距离
         self.node.declare_parameter("dynamic_collision_radius", 0.42)
@@ -79,9 +82,14 @@ class DynamicObstacleLayer:
         self.y_abs = float(self.node.get_parameter("dynamic_y_abs").value)
         self.z_min = float(self.node.get_parameter("dynamic_z_min").value)
         self.z_max = float(self.node.get_parameter("dynamic_z_max").value)
+        self.ground_filter_enabled = bool(
+            self.node.get_parameter("dynamic_ground_filter_enabled").value
+        )
+        self.ground_z_max = float(self.node.get_parameter("dynamic_ground_z_max").value)
 
         self.point_step = max(1, int(self.node.get_parameter("dynamic_point_step").value))
         self.max_points = max(10, int(self.node.get_parameter("dynamic_max_points").value))
+        self.cluster_distance = float(self.node.get_parameter("dynamic_cluster_distance").value)
 
         self.collision_radius = float(self.node.get_parameter("dynamic_collision_radius").value)
         self.influence_distance = float(self.node.get_parameter("dynamic_influence_distance").value)
@@ -140,6 +148,10 @@ class DynamicObstacleLayer:
 
         pts: List[Point2D] = []
         i = 0
+        cropped_count = 0
+        ground_filtered_count = 0
+        z_min_seen = float("inf")
+        z_max_seen = float("-inf")
 
         for p in point_cloud2.read_points(
             msg,
@@ -167,6 +179,14 @@ class DynamicObstacleLayer:
             if z < self.z_min or z > self.z_max:
                 continue
 
+            cropped_count += 1
+            z_min_seen = min(z_min_seen, z)
+            z_max_seen = max(z_max_seen, z)
+
+            if self.ground_filter_enabled and z <= self.ground_z_max:
+                ground_filtered_count += 1
+                continue
+
             pts.append((x, y))
 
             if len(pts) >= self.max_points:
@@ -174,6 +194,15 @@ class DynamicObstacleLayer:
 
         self.local_points = pts
         self.last_update_time = self.node.get_clock().now()
+
+        if ground_filtered_count > 0 and not pts:
+            self.node.get_logger().info(
+                f"Dynamic cloud ground-filtered: cropped={cropped_count}, "
+                f"removed_ground={ground_filtered_count}, kept=0, "
+                f"z_range=[{z_min_seen:.2f}, {z_max_seen:.2f}], "
+                f"ground_z_max={self.ground_z_max:.2f}",
+                throttle_duration_sec=2.0,
+            )
 
     def is_fresh(self) -> bool:
         if not self.enabled:
@@ -307,6 +336,42 @@ class DynamicObstacleLayer:
                 return True
 
         return False
+
+    def largest_cluster_indices(self, points: List[Point2D]) -> List[int]:
+        if not points:
+            return []
+
+        max_dist = max(0.05, self.cluster_distance)
+        max_dist2 = max_dist * max_dist
+        visited = [False] * len(points)
+        best = []
+
+        for start_idx in range(len(points)):
+            if visited[start_idx]:
+                continue
+
+            stack = [start_idx]
+            visited[start_idx] = True
+            cluster = []
+
+            while stack:
+                idx = stack.pop()
+                cluster.append(idx)
+                px, py = points[idx]
+
+                for nb_idx, (qx, qy) in enumerate(points):
+                    if visited[nb_idx]:
+                        continue
+                    dx = px - qx
+                    dy = py - qy
+                    if dx * dx + dy * dy <= max_dist2:
+                        visited[nb_idx] = True
+                        stack.append(nb_idx)
+
+            if len(cluster) > len(best):
+                best = cluster
+
+        return best
 
     def trajectory_cost(self, traj) -> float:
         """

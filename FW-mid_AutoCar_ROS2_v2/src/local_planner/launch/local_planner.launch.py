@@ -17,9 +17,10 @@ def generate_launch_description():
                 'plan_topic': '/local_planner/global_plan',
                 'planner_service': '/astar_planner_node/get_plan',
                 'costmap_topic': '/astar_planner_node/costmap',
+                'static_map_topic': '/astar_planner_node/map',
 
                 'control_rate': 10.0,
-                'lookahead_distance': 0.75,
+                'lookahead_distance': 0.65,
                 'waypoint_tolerance': 0.25,
                 'goal_tolerance': 0.35,
                 'max_vx': 0.30,
@@ -54,8 +55,11 @@ def generate_launch_description():
                 'dynamic_y_abs': 1.0,
                 'dynamic_z_min': -0.3,
                 'dynamic_z_max': 1.0,
+                'dynamic_ground_filter_enabled': True,
+                'dynamic_ground_z_max': 0.45,
                 'dynamic_point_step': 5,
                 'dynamic_max_points': 120,
+                'dynamic_cluster_distance': 0.35,
 
                 # Emergency stop rectangle, independent safety layer
                 'dynamic_emergency_stop': True,
@@ -70,6 +74,12 @@ def generate_launch_description():
                 'dynamic_detect_x_max': 2.0,
                 'dynamic_detect_y_abs': 0.55,
                 'dynamic_min_obstacle_points': 5,
+                'dynamic_confirm_frames': 3,
+                'dynamic_center_stable_dist': 0.25,
+                'dynamic_exit_clearance': 0.30,
+                'dynamic_static_filter_enabled': True,
+                'dynamic_static_filter_radius': 0.18,
+                'dynamic_static_filter_threshold': 50,
 
                 # Dynamic obstacle history window
                 'dynamic_history_window_sec': 10.0,

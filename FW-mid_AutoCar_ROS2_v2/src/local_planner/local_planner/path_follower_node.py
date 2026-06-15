@@ -49,6 +49,7 @@ class PathFollower(Node):
         self.declare_parameter('plan_topic', '/local_planner/global_plan')
         self.declare_parameter('planner_service', '/astar_planner_node/get_plan')
         self.declare_parameter('costmap_topic', '/astar_planner_node/costmap')
+        self.declare_parameter('static_map_topic', '/astar_planner_node/map')
 
         # ── Path following ──
         self.declare_parameter('control_rate', 10.0)
@@ -66,6 +67,12 @@ class PathFollower(Node):
         self.declare_parameter('dynamic_detect_x_max', 2.0)
         self.declare_parameter('dynamic_detect_y_abs', 0.55)
         self.declare_parameter('dynamic_min_obstacle_points', 5)
+        self.declare_parameter('dynamic_confirm_frames', 3)
+        self.declare_parameter('dynamic_center_stable_dist', 0.25)
+        self.declare_parameter('dynamic_exit_clearance', 0.30)
+        self.declare_parameter('dynamic_static_filter_enabled', True)
+        self.declare_parameter('dynamic_static_filter_radius', 0.18)
+        self.declare_parameter('dynamic_static_filter_threshold', 50)
 
         self.declare_parameter('dynamic_history_window_sec', 10.0)
         self.declare_parameter('dynamic_history_publish_resolution', 0.10)
@@ -91,6 +98,7 @@ class PathFollower(Node):
         plan_topic = str(self.get_parameter('plan_topic').value)
         planner_service = str(self.get_parameter('planner_service').value)
         costmap_topic = str(self.get_parameter('costmap_topic').value)
+        static_map_topic = str(self.get_parameter('static_map_topic').value)
 
         self.dynamic_avoidance_mode = str(
             self.get_parameter('dynamic_avoidance_mode').value
@@ -110,6 +118,25 @@ class PathFollower(Node):
         )
         self.dynamic_min_obstacle_points = int(
             self.get_parameter('dynamic_min_obstacle_points').value
+        )
+        self.dynamic_confirm_frames = max(
+            1,
+            int(self.get_parameter('dynamic_confirm_frames').value),
+        )
+        self.dynamic_center_stable_dist = float(
+            self.get_parameter('dynamic_center_stable_dist').value
+        )
+        self.dynamic_exit_clearance = float(
+            self.get_parameter('dynamic_exit_clearance').value
+        )
+        self.dynamic_static_filter_enabled = bool(
+            self.get_parameter('dynamic_static_filter_enabled').value
+        )
+        self.dynamic_static_filter_radius = float(
+            self.get_parameter('dynamic_static_filter_radius').value
+        )
+        self.dynamic_static_filter_threshold = int(
+            self.get_parameter('dynamic_static_filter_threshold').value
         )
 
         self.dynamic_history_window_sec = float(
@@ -136,6 +163,7 @@ class PathFollower(Node):
         self.control_dt = 1.0 / max(control_rate, 1.0)
 
         self.costmap = None
+        self.static_map = None
         self.global_path: List[Point2D] = []
         self.goal_pose: Optional[PoseStamped] = None
         self.waiting_for_plan = False
@@ -149,6 +177,8 @@ class PathFollower(Node):
 
         self.last_dynamic_replan_time: Optional[float] = None
         self.last_dynamic_obstacle_center: Optional[Point2D] = None
+        self.candidate_obstacle_center: Optional[Point2D] = None
+        self.candidate_obstacle_count = 0
 
         # ── ROS interfaces ──
         self.cmd_pub = self.create_publisher(Twist, cmd_vel_topic, 10)
@@ -171,6 +201,13 @@ class PathFollower(Node):
             OccupancyGrid,
             costmap_topic,
             self.costmap_cb,
+            1,
+        )
+
+        self.static_map_sub = self.create_subscription(
+            OccupancyGrid,
+            static_map_topic,
+            self.static_map_cb,
             1,
         )
 
@@ -369,6 +406,92 @@ class PathFollower(Node):
 
     # ───────────────────── Dynamic obstacle history ─────────────────────
 
+    def static_map_world_to_grid(self, wx: float, wy: float):
+        if self.static_map is None:
+            return None
+
+        info = self.static_map.info
+        res = float(info.resolution)
+        if res <= 0.0:
+            return None
+
+        ox = float(info.origin.position.x)
+        oy = float(info.origin.position.y)
+        gx = int((wx - ox) / res)
+        gy = int((wy - oy) / res)
+        return gx, gy
+
+    def static_map_in_bounds(self, gx: int, gy: int) -> bool:
+        if self.static_map is None:
+            return False
+
+        return (
+            0 <= gx < int(self.static_map.info.width)
+            and 0 <= gy < int(self.static_map.info.height)
+        )
+
+    def is_static_map_occupied(self, wx: float, wy: float) -> bool:
+        """
+        Filter points already explained by the static 2D map.
+        The global planner publishes this map in map frame with zero yaw.
+        """
+        if not self.dynamic_static_filter_enabled or self.static_map is None:
+            return False
+
+        grid = self.static_map_world_to_grid(wx, wy)
+        if grid is None:
+            return False
+
+        gx, gy = grid
+        if not self.static_map_in_bounds(gx, gy):
+            return False
+
+        res = max(float(self.static_map.info.resolution), 1e-3)
+        radius_cells = int(math.ceil(self.dynamic_static_filter_radius / res))
+        width = int(self.static_map.info.width)
+        height = int(self.static_map.info.height)
+
+        for yy in range(max(0, gy - radius_cells), min(height, gy + radius_cells + 1)):
+            for xx in range(max(0, gx - radius_cells), min(width, gx + radius_cells + 1)):
+                idx = yy * width + xx
+                if idx >= len(self.static_map.data):
+                    continue
+                if int(self.static_map.data[idx]) >= self.dynamic_static_filter_threshold:
+                    return True
+
+        return False
+
+    def update_obstacle_confirmation(
+        self,
+        has_obs: bool,
+        center_map: Optional[Point2D],
+    ) -> bool:
+        if not has_obs or center_map is None:
+            self.candidate_obstacle_center = None
+            self.candidate_obstacle_count = 0
+            return False
+
+        if self.candidate_obstacle_center is None:
+            self.candidate_obstacle_center = center_map
+            self.candidate_obstacle_count = 1
+        else:
+            d = math.hypot(
+                center_map[0] - self.candidate_obstacle_center[0],
+                center_map[1] - self.candidate_obstacle_center[1],
+            )
+            if d <= self.dynamic_center_stable_dist:
+                alpha = 0.35
+                self.candidate_obstacle_center = (
+                    (1.0 - alpha) * self.candidate_obstacle_center[0] + alpha * center_map[0],
+                    (1.0 - alpha) * self.candidate_obstacle_center[1] + alpha * center_map[1],
+                )
+                self.candidate_obstacle_count += 1
+            else:
+                self.candidate_obstacle_center = center_map
+                self.candidate_obstacle_count = 1
+
+        return self.candidate_obstacle_count >= self.dynamic_confirm_frames
+
     def get_front_obstacle_info(self):
         """
         Return:
@@ -400,8 +523,16 @@ class PathFollower(Node):
             if abs(ly) > self.dynamic_detect_y_abs:
                 continue
 
+            if self.is_static_map_occupied(mx, my):
+                continue
+
             front_local.append((lx, ly))
             front_map.append((mx, my))
+
+        cluster_indices = self.dynamic_layer.largest_cluster_indices(front_local)
+        if cluster_indices:
+            front_local = [front_local[i] for i in cluster_indices]
+            front_map = [front_map[i] for i in cluster_indices]
 
         if len(front_local) < self.dynamic_min_obstacle_points:
             return False, float('inf'), None, []
@@ -478,6 +609,8 @@ class PathFollower(Node):
         self.dynamic_history = []
         self.last_dynamic_replan_time = None
         self.last_dynamic_obstacle_center = None
+        self.candidate_obstacle_center = None
+        self.candidate_obstacle_count = 0
 
         if publish:
             self.publish_dynamic_obstacle_overlay()
@@ -539,30 +672,32 @@ class PathFollower(Node):
         """
         退出避障条件：
           1. 当前雷达检测不到障碍物
-          2. 历史障碍物点到终点的最短欧氏距离 > 当前小车到终点的欧氏距离
+          2. 历史障碍物点已经位于车体后方
         """
         if current_has_obs:
-            return False
-
-        goal = self.goal_xy()
-        if goal is None:
             return False
 
         # 历史点自然过期后，如果当前也无障碍物，则允许退出
         if not self.dynamic_history:
             return True
 
-        rx, ry, _ = robot_pose
-        gx, gy = goal
+        rx, ry, yaw = robot_pose
+        c = math.cos(yaw)
+        s = math.sin(yaw)
 
-        robot_goal_dist = math.hypot(gx - rx, gy - ry)
+        newest_points = [
+            (ox, oy)
+            for t, ox, oy in self.dynamic_history
+            if self.now_sec() - t <= min(2.0, self.dynamic_history_window_sec)
+        ]
+        if not newest_points:
+            newest_points = [(ox, oy) for _, ox, oy in self.dynamic_history]
 
-        obs_goal_min_dist = min(
-            math.hypot(gx - ox, gy - oy)
-            for _, ox, oy in self.dynamic_history
+        max_obs_x_body = max(
+            c * (ox - rx) + s * (oy - ry)
+            for ox, oy in newest_points
         )
-
-        return obs_goal_min_dist > robot_goal_dist
+        return max_obs_x_body < -self.dynamic_exit_clearance
 
     def exit_avoidance_and_replan_static(self, robot_pose: Pose2D) -> None:
         self.get_logger().info(
@@ -580,6 +715,16 @@ class PathFollower(Node):
 
     def costmap_cb(self, msg: OccupancyGrid) -> None:
         self.costmap = msg
+
+    def static_map_cb(self, msg: OccupancyGrid) -> None:
+        frame = msg.header.frame_id.strip('/')
+        if frame and frame != self.global_frame:
+            self.get_logger().warn(
+                f'Static map frame is {frame}, expected {self.global_frame}. Ignore.',
+                throttle_duration_sec=2.0,
+            )
+            return
+        self.static_map = msg
 
     # ───────────────────── Main control loop ─────────────────────
 
@@ -601,25 +746,37 @@ class PathFollower(Node):
         # 1. Update current dynamic obstacle layer: body -> map
         self.dynamic_layer.update_map_points(robot_pose)
 
-        # 2. Dynamic A* avoidance state machine
+        # 2. Independent close-range safety stop.
+        if self.dynamic_layer.should_emergency_stop():
+            self.avoidance_state = 'wait'
+            self.publish_stop()
+            self.get_logger().warn(
+                'Dynamic obstacle emergency stop.',
+                throttle_duration_sec=1.0,
+            )
+            return
+
+        # 3. Dynamic A* avoidance state machine
         if self.dynamic_avoidance_mode == 'off':
             if self.avoidance_state != 'normal':
                 self.avoidance_state = 'normal'
                 self.clear_dynamic_history(publish=True)
 
         elif self.dynamic_avoidance_mode == 'stop':
-            if self.dynamic_layer.should_emergency_stop():
-                self.publish_stop()
-                self.get_logger().warn(
-                    'Dynamic obstacle emergency stop.',
-                    throttle_duration_sec=1.0,
-                )
-                return
+            pass
 
         elif self.dynamic_avoidance_mode == 'astar_replan':
             has_obs, obs_min_x, obs_center, front_map_points = self.get_front_obstacle_info()
 
-            self.update_dynamic_history(has_obs, front_map_points)
+            confirmed_has_obs = self.update_obstacle_confirmation(has_obs, obs_center)
+            history_has_obs = confirmed_has_obs or (
+                has_obs and self.avoidance_state in ('avoiding', 'wait')
+            )
+
+            self.update_dynamic_history(
+                history_has_obs,
+                front_map_points if history_has_obs else [],
+            )
 
             # 只要处于避障相关状态，就持续发布历史 overlay。
             # 当前雷达看不到障碍物时，也不会用空点覆盖历史。
@@ -645,7 +802,7 @@ class PathFollower(Node):
                     return
 
             # 0.5 m 以外、2.0 m 以内，进入动态 A* 避障
-            if has_obs and obs_min_x > self.dynamic_stop_distance:
+            if confirmed_has_obs and obs_min_x > self.dynamic_stop_distance:
                 if self.avoidance_state != 'avoiding':
                     self.get_logger().warn(
                         f'Enter dynamic A* avoidance. obs_min_x={obs_min_x:.2f} m.'
@@ -695,10 +852,10 @@ class PathFollower(Node):
             )
             self.avoidance_state = 'normal'
 
-        # 3. Prune passed waypoints
+        # 4. Prune passed waypoints
         self.prune_path(self.global_path, rx, ry)
 
-        # 4. Check goal reached
+        # 5. Check goal reached
         final_x, final_y = self.global_path[-1]
         if math.hypot(final_x - rx, final_y - ry) < self.goal_tolerance:
             self.global_path = []
@@ -708,7 +865,7 @@ class PathFollower(Node):
             self.get_logger().info('Goal reached.')
             return
 
-        # 5. Select target from current global_path
+        # 6. Select target from current global_path
         active_path = self.global_path
         target = self.choose_target_from_path(active_path, rx, ry)
         self.publish_path_points(active_path)
@@ -717,7 +874,7 @@ class PathFollower(Node):
             self.publish_stop()
             return
 
-        # 6. PID control
+        # 7. PID control
         vx, vy, wz = self.pid_controller.compute(
             robot_pose,
             self.global_path,
