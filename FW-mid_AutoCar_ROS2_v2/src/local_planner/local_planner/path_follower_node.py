@@ -30,8 +30,14 @@ from common_utils import (
     Point2D,
     Pose2D,
 )
-from controller import PIDPathController
+from controller import PIDPathController, PurePursuitController
 from local_planner.dynamic_obstacle_layer import DynamicObstacleLayer
+from local_planner.path_processing import (
+    PathPoint,
+    path_to_ros_msg,
+    poses_to_xy,
+    process_path,
+)
 
 import tf2_ros
 
@@ -43,6 +49,7 @@ class PathFollower(Node):
         # ── TF ──
         self.declare_parameter('global_frame', 'map')
         self.declare_parameter('robot_frame', 'base_link')
+        self.declare_parameter('planning_frame', 'base_link')
 
         # ── Topics & services ──
         self.declare_parameter('cmd_vel_topic', '/cmd_vel')
@@ -56,8 +63,18 @@ class PathFollower(Node):
         self.declare_parameter('lookahead_distance', 0.5)
         self.declare_parameter('waypoint_tolerance', 0.15)
         self.declare_parameter('goal_tolerance', 0.20)
-        self.declare_parameter('max_vx', 0.25)
-        self.declare_parameter('max_wz', 0.60)
+        self.declare_parameter('tracking_controller', 'pid')
+
+        # ── Path post-processing ──
+        self.declare_parameter('path_enable_shortcut', True)
+        self.declare_parameter('path_enable_smoothing', True)
+        self.declare_parameter('path_resample_ds', 0.10)
+        self.declare_parameter('path_smooth_weight_data', 0.20)
+        self.declare_parameter('path_smooth_weight_smooth', 0.35)
+        self.declare_parameter('path_smooth_max_iter', 80)
+        self.declare_parameter('path_smooth_tolerance', 1e-4)
+        self.declare_parameter('path_collision_check_step', 0.05)
+        self.declare_parameter('path_occupied_threshold', 50)
 
         # ── New dynamic A* avoidance ──
         self.declare_parameter('dynamic_avoidance_mode', 'astar_replan')  # off / stop / astar_replan
@@ -81,16 +98,53 @@ class PathFollower(Node):
         self.declare_parameter('dynamic_astar_replan_period', 1.0)
         self.declare_parameter('dynamic_obstacle_update_dist', 0.30)
         self.declare_parameter('dynamic_obstacle_points_topic', '/local_planner/dynamic_obstacle_points')
+        self.declare_parameter('dynamic_keep_moving_during_replan', True)
+        self.declare_parameter('dynamic_replan_slow_vx_limit', 0.08)
+        self.declare_parameter('dynamic_replan_slow_wz_limit', 0.12)
 
         # ── Read parameters ──
         self.global_frame = str(self.get_parameter('global_frame').value)
         self.robot_frame = str(self.get_parameter('robot_frame').value)
+        self.planning_frame = str(self.get_parameter('planning_frame').value)
 
         self.lookahead_distance = float(self.get_parameter('lookahead_distance').value)
         self.waypoint_tolerance = float(self.get_parameter('waypoint_tolerance').value)
         self.goal_tolerance = float(self.get_parameter('goal_tolerance').value)
-        self.max_vx = float(self.get_parameter('max_vx').value)
-        self.max_wz = float(self.get_parameter('max_wz').value)
+        self.tracking_controller = str(
+            self.get_parameter('tracking_controller').value
+        ).strip().lower()
+        if self.tracking_controller not in ('pure_pursuit', 'pid'):
+            self.get_logger().warn(
+                f'Unknown tracking_controller={self.tracking_controller}. '
+                'Fallback to pid.'
+            )
+            self.tracking_controller = 'pid'
+
+        self.path_enable_shortcut = bool(
+            self.get_parameter('path_enable_shortcut').value
+        )
+        self.path_enable_smoothing = bool(
+            self.get_parameter('path_enable_smoothing').value
+        )
+        self.path_resample_ds = float(self.get_parameter('path_resample_ds').value)
+        self.path_smooth_weight_data = float(
+            self.get_parameter('path_smooth_weight_data').value
+        )
+        self.path_smooth_weight_smooth = float(
+            self.get_parameter('path_smooth_weight_smooth').value
+        )
+        self.path_smooth_max_iter = int(
+            self.get_parameter('path_smooth_max_iter').value
+        )
+        self.path_smooth_tolerance = float(
+            self.get_parameter('path_smooth_tolerance').value
+        )
+        self.path_collision_check_step = float(
+            self.get_parameter('path_collision_check_step').value
+        )
+        self.path_occupied_threshold = int(
+            self.get_parameter('path_occupied_threshold').value
+        )
 
         control_rate = float(self.get_parameter('control_rate').value)
 
@@ -158,13 +212,22 @@ class PathFollower(Node):
         self.dynamic_obstacle_points_topic = str(
             self.get_parameter('dynamic_obstacle_points_topic').value
         )
+        self.dynamic_keep_moving_during_replan = bool(
+            self.get_parameter('dynamic_keep_moving_during_replan').value
+        )
+        self.dynamic_replan_slow_vx_limit = float(
+            self.get_parameter('dynamic_replan_slow_vx_limit').value
+        )
+        self.dynamic_replan_slow_wz_limit = float(
+            self.get_parameter('dynamic_replan_slow_wz_limit').value
+        )
 
         # ── State ──
         self.control_dt = 1.0 / max(control_rate, 1.0)
 
         self.costmap = None
         self.static_map = None
-        self.global_path: List[Point2D] = []
+        self.global_path: List[PathPoint] = []
         self.goal_pose: Optional[PoseStamped] = None
         self.waiting_for_plan = False
         self.pending_plan_kind = 'normal'
@@ -219,13 +282,16 @@ class PathFollower(Node):
         # ── Sub-modules ──
         self.dynamic_layer = DynamicObstacleLayer(self, self.robot_frame)
         self.pid_controller = PIDPathController(self)
+        self.pure_pursuit_controller = PurePursuitController(self)
 
         self.create_timer(self.control_dt, self.control_loop)
 
         self.get_logger().info(
             f'Path follower ready. TF: {self.global_frame}->{self.robot_frame}, '
+            f'planning_frame={self.planning_frame}, '
             f'cmd_vel={cmd_vel_topic}, planner={planner_service}, '
-            f'dynamic_mode={self.dynamic_avoidance_mode}'
+            f'dynamic_mode={self.dynamic_avoidance_mode}, '
+            f'tracking_controller={self.tracking_controller}'
         )
 
     # ───────────────────── basic helpers ─────────────────────
@@ -233,17 +299,17 @@ class PathFollower(Node):
     def now_sec(self) -> float:
         return self.get_clock().now().nanoseconds * 1e-9
 
-    def get_robot_pose(self) -> Optional[Pose2D]:
+    def get_frame_pose(self, frame: str) -> Optional[Pose2D]:
         try:
             trans = self.tf_buffer.lookup_transform(
                 self.global_frame,
-                self.robot_frame,
+                frame,
                 Time(),
                 timeout=rclpy.duration.Duration(seconds=0.05),
             )
         except Exception as exc:
             self.get_logger().warn(
-                f'No TF {self.global_frame}->{self.robot_frame}: {exc}',
+                f'No TF {self.global_frame}->{frame}: {exc}',
                 throttle_duration_sec=1.0,
             )
             return None
@@ -252,6 +318,14 @@ class PathFollower(Node):
         y = trans.transform.translation.y
         yaw = yaw_from_quaternion(trans.transform.rotation)
         return x, y, yaw
+
+    def get_robot_pose(self) -> Optional[Pose2D]:
+        return self.get_frame_pose(self.robot_frame)
+
+    def get_planning_pose(self, current_robot_pose: Optional[Pose2D] = None) -> Optional[Pose2D]:
+        if self.planning_frame == self.robot_frame and current_robot_pose is not None:
+            return current_robot_pose
+        return self.get_frame_pose(self.planning_frame)
 
     def goal_xy(self) -> Optional[Point2D]:
         if self.goal_pose is None:
@@ -282,7 +356,7 @@ class PathFollower(Node):
         self.clear_dynamic_history(publish=True)
 
         self.publish_stop()
-        self.pid_controller.reset()
+        self.reset_controllers()
 
         ok = self.request_plan(robot_pose, kind='normal')
         if ok:
@@ -301,11 +375,19 @@ class PathFollower(Node):
             self.get_logger().error('A* planner service not available.')
             return False
 
+        planning_pose = self.get_planning_pose(robot_pose)
+        if planning_pose is None:
+            self.publish_stop()
+            self.get_logger().warn(
+                f'Cannot request plan: planning_frame={self.planning_frame} unavailable.'
+            )
+            return False
+
         start = PoseStamped()
         start.header.frame_id = self.global_frame
         start.header.stamp = self.get_clock().now().to_msg()
-        start.pose.position.x = float(robot_pose[0])
-        start.pose.position.y = float(robot_pose[1])
+        start.pose.position.x = float(planning_pose[0])
+        start.pose.position.y = float(planning_pose[1])
         start.pose.orientation.w = 1.0
 
         req = GetPlan.Request()
@@ -339,69 +421,85 @@ class PathFollower(Node):
                 self.avoidance_state = 'wait'
             return
 
-        self.global_path = [
-            (p.pose.position.x, p.pose.position.y)
-            for p in res.plan.poses
-        ]
+        raw_points = poses_to_xy(res.plan)
+        self.global_path = self.process_planned_path(raw_points)
 
-        self.plan_pub.publish(res.plan)
-        self.pid_controller.reset()
+        if not self.global_path:
+            self.publish_stop()
+            self.get_logger().warn(f'Path post-processing returned empty path. kind={kind}')
+            if kind == 'avoidance':
+                self.avoidance_state = 'wait'
+            return
+
+        self.publish_path_points(self.global_path)
+        if kind != 'avoidance' or not self.dynamic_keep_moving_during_replan:
+            self.reset_controllers()
 
         if kind == 'avoidance':
             self.avoidance_state = 'avoiding'
             self.get_logger().warn(
-                f'Dynamic A* path accepted: {len(self.global_path)} points.'
+                f'Dynamic A* path accepted: raw={len(raw_points)}, '
+                f'processed={len(self.global_path)} points.'
             )
         else:
             self.avoidance_state = 'normal'
             self.get_logger().info(
-                f'Static A* path accepted: {len(self.global_path)} points.'
+                f'Static A* path accepted: raw={len(raw_points)}, '
+                f'processed={len(self.global_path)} points.'
             )
 
     # ───────────────────── Path helpers ─────────────────────
 
+    def process_planned_path(self, raw_points: List[Point2D]) -> List[PathPoint]:
+        checker = self.is_costmap_occupied if self.costmap is not None else None
+        return process_path(
+            raw_points,
+            enable_shortcut=self.path_enable_shortcut,
+            enable_smoothing=self.path_enable_smoothing,
+            resample_ds=self.path_resample_ds,
+            smooth_weight_data=self.path_smooth_weight_data,
+            smooth_weight_smooth=self.path_smooth_weight_smooth,
+            smooth_max_iter=self.path_smooth_max_iter,
+            smooth_tolerance=self.path_smooth_tolerance,
+            collision_check_step=self.path_collision_check_step,
+            is_occupied=checker,
+        )
+
     def choose_target_from_path(
         self,
-        path: List[Point2D],
+        path: List[PathPoint],
         robot_x: float,
         robot_y: float,
-    ) -> Optional[Point2D]:
+    ) -> Optional[PathPoint]:
         if not path:
             return None
 
-        for wx, wy in path:
-            if math.hypot(wx - robot_x, wy - robot_y) >= self.lookahead_distance:
-                return wx, wy
+        for point in path:
+            if math.hypot(point.x - robot_x, point.y - robot_y) >= self.lookahead_distance:
+                return point
 
         return path[-1]
 
     def prune_path(
         self,
-        path: List[Point2D],
+        path: List[PathPoint],
         robot_x: float,
         robot_y: float,
-    ) -> List[Point2D]:
+    ) -> List[PathPoint]:
         while len(path) > 1:
-            wx, wy = path[0]
-            if math.hypot(wx - robot_x, wy - robot_y) < self.waypoint_tolerance:
+            point = path[0]
+            if math.hypot(point.x - robot_x, point.y - robot_y) < self.waypoint_tolerance:
                 path.pop(0)
             else:
                 break
         return path
 
-    def publish_path_points(self, points: List[Point2D]) -> None:
-        msg = Path()
-        msg.header.frame_id = self.global_frame
-        msg.header.stamp = self.get_clock().now().to_msg()
-
-        for x, y in points:
-            p = PoseStamped()
-            p.header = msg.header
-            p.pose.position.x = float(x)
-            p.pose.position.y = float(y)
-            p.pose.orientation.w = 1.0
-            msg.poses.append(p)
-
+    def publish_path_points(self, points: List[PathPoint]) -> None:
+        msg = path_to_ros_msg(
+            points,
+            self.global_frame,
+            self.get_clock().now().to_msg(),
+        )
         self.plan_pub.publish(msg)
 
     # ───────────────────── Dynamic obstacle history ─────────────────────
@@ -460,6 +558,49 @@ class PathFollower(Node):
                     return True
 
         return False
+
+    def costmap_world_to_grid(self, wx: float, wy: float):
+        if self.costmap is None:
+            return None
+
+        info = self.costmap.info
+        res = float(info.resolution)
+        if res <= 0.0:
+            return None
+
+        ox = float(info.origin.position.x)
+        oy = float(info.origin.position.y)
+        gx = int((wx - ox) / res)
+        gy = int((wy - oy) / res)
+        return gx, gy
+
+    def costmap_in_bounds(self, gx: int, gy: int) -> bool:
+        if self.costmap is None:
+            return False
+
+        return (
+            0 <= gx < int(self.costmap.info.width)
+            and 0 <= gy < int(self.costmap.info.height)
+        )
+
+    def is_costmap_occupied(self, wx: float, wy: float) -> bool:
+        if self.costmap is None:
+            return False
+
+        grid = self.costmap_world_to_grid(wx, wy)
+        if grid is None:
+            return True
+
+        gx, gy = grid
+        if not self.costmap_in_bounds(gx, gy):
+            return True
+
+        width = int(self.costmap.info.width)
+        idx = gy * width + gx
+        if idx < 0 or idx >= len(self.costmap.data):
+            return True
+
+        return int(self.costmap.data[idx]) >= self.path_occupied_threshold
 
     def update_obstacle_confirmation(
         self,
@@ -728,8 +869,18 @@ class PathFollower(Node):
 
     # ───────────────────── Main control loop ─────────────────────
 
+    def is_dynamic_replan_pending(self) -> bool:
+        return (
+            self.waiting_for_plan
+            and self.dynamic_keep_moving_during_replan
+            and bool(self.global_path)
+            and self.pending_plan_kind in ('avoidance', 'normal')
+        )
+
     def control_loop(self) -> None:
-        if self.waiting_for_plan:
+        dynamic_replan_pending = self.is_dynamic_replan_pending()
+
+        if self.waiting_for_plan and not dynamic_replan_pending:
             self.publish_stop()
             return
 
@@ -757,7 +908,11 @@ class PathFollower(Node):
             return
 
         # 3. Dynamic A* avoidance state machine
-        if self.dynamic_avoidance_mode == 'off':
+        if dynamic_replan_pending:
+            if self.dynamic_history:
+                self.publish_dynamic_obstacle_overlay()
+
+        elif self.dynamic_avoidance_mode == 'off':
             if self.avoidance_state != 'normal':
                 self.avoidance_state = 'normal'
                 self.clear_dynamic_history(publish=True)
@@ -798,7 +953,6 @@ class PathFollower(Node):
             if self.avoidance_state in ('avoiding', 'wait'):
                 if self.should_exit_avoidance(robot_pose, has_obs):
                     self.exit_avoidance_and_replan_static(robot_pose)
-                    self.publish_stop()
                     return
 
             # 0.5 m 以外、2.0 m 以内，进入动态 A* 避障
@@ -818,10 +972,15 @@ class PathFollower(Node):
                     force=force,
                 )
 
-                # 动态 A* 请求发出后先停车，等新路径回来
                 if replanned:
-                    self.publish_stop()
-                    return
+                    if not self.dynamic_keep_moving_during_replan:
+                        self.publish_stop()
+                        return
+                    dynamic_replan_pending = True
+                    self.get_logger().info(
+                        'Dynamic A* replan pending: keep moving slowly on current path.',
+                        throttle_duration_sec=1.0,
+                    )
 
             # 等待状态：当前没看到障碍物，但还没满足退出条件，则尝试用历史障碍物重规划绕行
             elif self.avoidance_state == 'wait':
@@ -833,11 +992,17 @@ class PathFollower(Node):
                         force=True,
                     )
                     if replanned:
+                        if not self.dynamic_keep_moving_during_replan:
+                            self.publish_stop()
+                            return
+                        dynamic_replan_pending = True
+                    else:
                         self.publish_stop()
                         return
 
-                self.publish_stop()
-                return
+                if not dynamic_replan_pending:
+                    self.publish_stop()
+                    return
 
             # avoiding 且当前看不到障碍物：
             # 不清空历史，继续跟踪已有的动态 A* 路径，直到满足退出条件
@@ -856,8 +1021,8 @@ class PathFollower(Node):
         self.prune_path(self.global_path, rx, ry)
 
         # 5. Check goal reached
-        final_x, final_y = self.global_path[-1]
-        if math.hypot(final_x - rx, final_y - ry) < self.goal_tolerance:
+        final_point = self.global_path[-1]
+        if math.hypot(final_point.x - rx, final_point.y - ry) < self.goal_tolerance:
             self.global_path = []
             self.avoidance_state = 'normal'
             self.clear_dynamic_history(publish=True)
@@ -874,16 +1039,33 @@ class PathFollower(Node):
             self.publish_stop()
             return
 
-        # 7. PID control
-        vx, vy, wz = self.pid_controller.compute(
-            robot_pose,
-            self.global_path,
-            target,
-            self.control_dt,
-        )
+        # 7. Path tracking control
+        if self.tracking_controller == 'pure_pursuit':
+            vx, vy, wz = self.pure_pursuit_controller.compute(
+                robot_pose,
+                self.global_path,
+                target,
+                self.control_dt,
+                obstacle_speed_scale=1.0,
+            )
+        else:
+            vx, vy, wz = self.pid_controller.compute(
+                robot_pose,
+                self.global_path,
+                target,
+                self.control_dt,
+            )
 
         # FW-mid 4T4D: vx + wz only
         vy = 0.0
+
+        if dynamic_replan_pending:
+            vx = min(vx, self.dynamic_replan_slow_vx_limit)
+            wz = max(
+                -self.dynamic_replan_slow_wz_limit,
+                min(self.dynamic_replan_slow_wz_limit, wz),
+            )
+
         self.publish_cmd(vx, vy, wz)
 
     # ───────────────────── Publishers ─────────────────────
@@ -895,8 +1077,12 @@ class PathFollower(Node):
         msg.angular.z = float(wz)
         self.cmd_pub.publish(msg)
 
-    def publish_stop(self) -> None:
+    def reset_controllers(self) -> None:
         self.pid_controller.reset()
+        self.pure_pursuit_controller.reset()
+
+    def publish_stop(self) -> None:
+        self.reset_controllers()
         self.cmd_pub.publish(Twist())
 
 

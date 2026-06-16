@@ -20,6 +20,7 @@ from typing import List
 
 from sensor_msgs.msg import PointCloud2
 from sensor_msgs_py import point_cloud2
+from rclpy.time import Time
 from rclpy.qos import qos_profile_sensor_data
 from visualization_msgs.msg import Marker, MarkerArray
 from geometry_msgs.msg import Point
@@ -37,6 +38,7 @@ class DynamicObstacleLayer:
 
         # 点云输入，建议使用 FAST-LIO 的 body_cloud，因为它通常已经在 body 坐标系下
         self.node.declare_parameter("dynamic_cloud_topic", "/fastlio2/body_cloud")
+        self.node.declare_parameter("dynamic_transform_cloud_to_robot", True)
 
         # 点云有效时间，超过这个时间认为动态障碍物信息过期
         self.node.declare_parameter("dynamic_obstacle_timeout", 0.5)
@@ -62,6 +64,8 @@ class DynamicObstacleLayer:
 
         # 前方紧急停车区域
         self.node.declare_parameter("dynamic_emergency_stop", True)
+        self.node.declare_parameter("emergency_stop_mode", "rectangle")
+        self.node.declare_parameter("dynamic_center_stop_radius", 0.45)
         self.node.declare_parameter("emergency_x_min", 0.0)
         self.node.declare_parameter("emergency_x_max", 0.45)
         self.node.declare_parameter("emergency_y_abs", 0.38)
@@ -75,6 +79,9 @@ class DynamicObstacleLayer:
 
         self.enabled = bool(self.node.get_parameter("enable_dynamic_obstacles").value)
         self.cloud_topic = str(self.node.get_parameter("dynamic_cloud_topic").value)
+        self.transform_cloud_to_robot = bool(
+            self.node.get_parameter("dynamic_transform_cloud_to_robot").value
+        )
         self.timeout = float(self.node.get_parameter("dynamic_obstacle_timeout").value)
 
         self.x_min = float(self.node.get_parameter("dynamic_x_min").value)
@@ -96,6 +103,21 @@ class DynamicObstacleLayer:
         self.weight = float(self.node.get_parameter("dynamic_obstacle_weight").value)
 
         self.use_emergency_stop = bool(self.node.get_parameter("dynamic_emergency_stop").value)
+        self.emergency_stop_mode = str(
+            self.node.get_parameter("emergency_stop_mode").value
+        ).strip().lower()
+        if self.emergency_stop_mode in ("center", "point"):
+            self.emergency_stop_mode = "center_envelope"
+        if self.emergency_stop_mode not in ("rectangle", "center_envelope"):
+            self.node.get_logger().warn(
+                f"Unknown emergency_stop_mode={self.emergency_stop_mode}. "
+                "Fallback to rectangle."
+            )
+            self.emergency_stop_mode = "rectangle"
+        self.center_stop_radius = max(
+            0.0,
+            float(self.node.get_parameter("dynamic_center_stop_radius").value),
+        )
         self.emergency_x_min = float(self.node.get_parameter("emergency_x_min").value)
         self.emergency_x_max = float(self.node.get_parameter("emergency_x_max").value)
         self.emergency_y_abs = float(self.node.get_parameter("emergency_y_abs").value)
@@ -106,6 +128,7 @@ class DynamicObstacleLayer:
         self.marker_z = float(self.node.get_parameter("dynamic_marker_z").value)
         self.marker_point_size = float(self.node.get_parameter("dynamic_marker_point_size").value)
 
+        self.tf_buffer = getattr(self.node, "tf_buffer", None)
         self.obstacle_center_map = None
 
         self.marker_pub = self.node.create_publisher(
@@ -127,23 +150,74 @@ class DynamicObstacleLayer:
             )
             self.node.get_logger().info(
                 f"Dynamic obstacle layer enabled. cloud_topic={self.cloud_topic}, "
-                f"robot_frame={self.robot_frame}"
+                f"robot_frame={self.robot_frame}, "
+                f"transform_cloud_to_robot={self.transform_cloud_to_robot}, "
+                f"emergency_stop_mode={self.emergency_stop_mode}, "
+                f"center_stop_radius={self.center_stop_radius:.2f}"
             )
         else:
             self.sub = None
             self.node.get_logger().info("Dynamic obstacle layer disabled.")
 
+    def lookup_cloud_to_robot_transform(self, cloud_frame: str):
+        if not cloud_frame or cloud_frame == self.robot_frame:
+            return None
+
+        if not self.transform_cloud_to_robot:
+            self.node.get_logger().warn(
+                f"Dynamic cloud frame is '{cloud_frame}', expected '{self.robot_frame}'. "
+                f"Skip this cloud because transform_cloud_to_robot is disabled.",
+                throttle_duration_sec=2.0,
+            )
+            return False
+
+        if self.tf_buffer is None:
+            self.node.get_logger().warn(
+                "Dynamic cloud transform requested but node has no tf_buffer.",
+                throttle_duration_sec=2.0,
+            )
+            return False
+
+        try:
+            return self.tf_buffer.lookup_transform(
+                self.robot_frame,
+                cloud_frame,
+                Time(),
+            )
+        except Exception as exc:
+            self.node.get_logger().warn(
+                f"Cannot transform dynamic cloud {cloud_frame}->{self.robot_frame}: {exc}",
+                throttle_duration_sec=2.0,
+            )
+            return False
+
+    @staticmethod
+    def transform_point(x: float, y: float, z: float, transform):
+        if transform is None:
+            return x, y, z
+
+        q = transform.transform.rotation
+        t = transform.transform.translation
+
+        # Quaternion rotate vector, then translate.
+        uv_x = q.y * z - q.z * y
+        uv_y = q.z * x - q.x * z
+        uv_z = q.x * y - q.y * x
+
+        uuv_x = q.y * uv_z - q.z * uv_y
+        uuv_y = q.z * uv_x - q.x * uv_z
+        uuv_z = q.x * uv_y - q.y * uv_x
+
+        rx = x + 2.0 * (q.w * uv_x + uuv_x) + t.x
+        ry = y + 2.0 * (q.w * uv_y + uuv_y) + t.y
+        rz = z + 2.0 * (q.w * uv_z + uuv_z) + t.z
+        return rx, ry, rz
+
     def cloud_cb(self, msg: PointCloud2) -> None:
         frame = msg.header.frame_id.strip("/")
 
-        # 第一版要求点云最好在 robot_frame/body 下。
-        # 如果不是，先直接警告并跳过，避免坐标系用错导致误刹车。
-        if frame and frame != self.robot_frame:
-            self.node.get_logger().warn(
-                f"Dynamic cloud frame is '{frame}', expected '{self.robot_frame}'. "
-                f"Skip this cloud. Use /fastlio2/body_cloud or transform cloud first.",
-                throttle_duration_sec=2.0,
-            )
+        cloud_to_robot = self.lookup_cloud_to_robot_transform(frame)
+        if cloud_to_robot is False:
             return
 
         pts: List[Point2D] = []
@@ -171,6 +245,8 @@ class DynamicObstacleLayer:
                 x = float(p["x"])
                 y = float(p["y"])
                 z = float(p["z"])
+
+            x, y, z = self.transform_point(x, y, z, cloud_to_robot)
 
             if x < self.x_min or x > self.x_max:
                 continue
@@ -325,10 +401,28 @@ class DynamicObstacleLayer:
 
     def should_emergency_stop(self) -> bool:
         """
-        Check a small rectangle in front of robot.
+        Check the independent close-range safety stop.
+
+        rectangle:
+          Stop when obstacle points enter a small rectangle in front of robot.
+
+        center_envelope:
+          Stop when the robot reference point enters the obstacle envelope.
+          In robot_frame this is equivalent to an obstacle point being within
+          center_stop_radius of (0, 0). The emergency_x_min guard keeps this as
+          a forward-driving safety stop and avoids reacting to tiny rear points.
         This is independent from DWA and can be reused by PID / MPC later.
         """
         if not self.enabled or not self.use_emergency_stop or not self.is_fresh():
+            return False
+
+        if self.emergency_stop_mode == "center_envelope":
+            radius2 = self.center_stop_radius * self.center_stop_radius
+            if radius2 <= 0.0:
+                return False
+            for x, y in self.local_points:
+                if x >= self.emergency_x_min and x * x + y * y <= radius2:
+                    return True
             return False
 
         for x, y in self.local_points:

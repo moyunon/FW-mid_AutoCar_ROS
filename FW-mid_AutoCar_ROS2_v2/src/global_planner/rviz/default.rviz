@@ -9,6 +9,8 @@ Panels:
         - /Map1
         - /Costmap1
         - /Forbidden Zones1
+        - /Dynamic Obstacles1
+        - /Dynamic Obstacle Points1
         - /AStar Visual Plan1
         - /Local Navigator Plan1
         - /TF1
@@ -90,6 +92,38 @@ Visualization Manager:
         History Policy: Keep Last
         Reliability Policy: Reliable
         Value: /astar_planner_node/forbidden_zones
+      Value: true
+    - Class: rviz_default_plugins/MarkerArray
+      Enabled: true
+      Name: Dynamic Obstacles
+      Namespaces:
+        dynamic_obstacles: true
+      Topic:
+        Depth: 5
+        Durability Policy: Volatile
+        History Policy: Keep Last
+        Reliability Policy: Reliable
+        Value: /dynamic_obstacles_markers
+      Value: true
+    - Alpha: 1
+      Arrow Length: 0.3
+      Axes Length: 0.3
+      Axes Radius: 0.01
+      Class: rviz_default_plugins/PoseArray
+      Color: 255; 85; 0
+      Enabled: true
+      Head Length: 0.07
+      Head Radius: 0.03
+      Name: Dynamic Obstacle Points
+      Shaft Length: 0.12
+      Shaft Radius: 0.01
+      Shape: Arrow
+      Topic:
+        Depth: 5
+        Durability Policy: Volatile
+        History Policy: Keep Last
+        Reliability Policy: Reliable
+        Value: /local_planner/dynamic_obstacle_points
       Value: true
     - Alpha: 1
       Buffer Length: 1

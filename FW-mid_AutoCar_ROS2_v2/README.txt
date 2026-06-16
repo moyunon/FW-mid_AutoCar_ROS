@@ -6,7 +6,7 @@ source devel/setup.bash
 
 roslaunch fw_mid_ctrl driver.launch \
   can_interface:=can0 \
-  allowed_sender_ip:=172.20.10.5（电脑无线网卡ip）
+  allowed_sender_ip:=192.168.19.112（电脑无线网卡ip）
   
 电脑端（ROS2）
 终端1：小车雷达运行驱动
