@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>FW-mid AutoCar自主导航系统设计与开发报告</title>
+  <style>
+    body {
+      font-family: "Noto Serif CJK SC", "SimSun", "Times New Roman", serif;
+      line-height: 1.25;
+      color: #111;
+      margin: 40px auto;
+      max-width: 980px;
+      font-size: 15px;
+    }
+    h1, h2, h3, h4 {
+      font-family: "Noto Sans CJK SC", "SimHei", Arial, sans-serif;
+      font-weight: 700;
+      margin-top: 1.2em;
+      margin-bottom: 0.55em;
+    }
+    h1 {
+      text-align: center;
+      font-size: 28px;
+      margin-top: 2.6em;
+      margin-bottom: 1.5em;
+    }
+    h2 {
+      font-size: 21px;
+      border-bottom: 1px solid #333;
+      padding-bottom: 0.25em;
+    }
+    h3 {
+      font-size: 17px;
+    }
+    p {
+      text-indent: 2em;
+      margin: 0.55em 0;
+    }
+    .cover {
+      min-height: 760px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .cover-title {
+      font-size: 30px;
+      font-weight: 700;
+      text-align: center;
+      margin-bottom: 80px;
+    }
+    .cover-table {
+      width: 62%;
+      margin: 0 auto;
+      border-collapse: collapse;
+      font-size: 18px;
+    }
+    .cover-table td {
+      border: none;
+      padding: 12px 8px;
+    }
+    .cover-table td:first-child {
+      width: 34%;
+      text-align: right;
+      font-weight: 700;
+    }
+    .cover-table td:last-child {
+      border-bottom: 1px solid #111;
+      text-align: center;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 0.9em 0 1.1em 0;
+    }
+    th, td {
+      border: 1px solid #333;
+      padding: 8px 10px;
+      vertical-align: top;
+    }
+    th {
+      background: #f2f2f2;
+      text-align: center;
+    }
+    pre {
+      background: #f7f7f7;
+      border: 1px solid #ccc;
+      padding: 12px 14px;
+      overflow-x: auto;
+      margin: 0.9em 0 1.1em 0;
+      font-family: "Consolas", "Courier New", monospace;
+      font-size: 13px;
+      line-height: 1.25;
+      white-space: pre;
+    }
+    code {
+      font-family: "Consolas", "Courier New", monospace;
+      font-size: 0.96em;
+    }
+    ul, ol {
+      margin-top: 0.45em;
+      margin-bottom: 0.8em;
+    }
+    li {
+      margin: 0.25em 0;
+    }
+    .keywords {
+      text-indent: 0;
+      margin-top: 0.8em;
+      font-weight: 700;
+    }
+    .no-indent {
+      text-indent: 0;
+    }
+    .page-break {
+      page-break-after: always;
+    }
+  </style>
+</head>
+<body>
+  <section class="cover">
+    <div class="cover-title">FW-mid AutoCar自主导航系统设计与开发报告</div>
+    <table class="cover-table">
+      <tr><td>学院</td><td>电子与信息工程学院</td></tr>
+      <tr><td>专业</td><td>自动化</td></tr>
+      <tr><td>学号</td><td>待填写</td></tr>
+      <tr><td>姓名</td><td>待填写</td></tr>
+      <tr><td>指导教师</td><td>待填写</td></tr>
+      <tr><td>日期</td><td>2026年7月1日</td></tr>
+    </table>
+  </section>
+
+  <div class="page-break"></div>
+
+  <h2>摘要</h2>
+  <p>本项目面向FW-mid低速移动平台，设计并实现了一套适用于室内、地下车库等弱GPS或无GPS环境的自主导航系统。系统采用ROS1/ROS2混合框架：ROS2导航计算端负责Livox MID360三维激光雷达与IMU数据接入、FAST-LIO2激光惯性里程计、PCD点云地图重定位、二维栅格地图A*全局规划、动态障碍物检测、路径后处理、PID/Pure Pursuit路径跟踪以及速度指令UDP下发；ROS1车机端负责UDP命令接收、控制指令安全限幅、SocketCAN帧封装和底盘反馈解析。</p>
+  <p>系统将坐标系组织为<code>map -> lidar -> body -> base_link</code>，其中<code>base_link</code>定义为小车车体地面投影中心，并作为规划起点与控制反馈的统一参考点。规划层在静态膨胀栅格地图基础上叠加动态障碍物历史点，使用圆形包络更新代价地图并触发动态A*重规划。控制层固定工作于FW-mid 4T4D模式，输出量限定为前向线速度<code>vx</code>与偏航角速度<code>wz</code>，横向速度<code>vy</code>保持为零。实车联调流程验证了从点云感知、重定位、路径规划、动态避障到CAN底盘执行的闭环链路。</p>
+  <p class="keywords">关键词：自主导航；ROS2；ROS1；激光惯性里程计；FAST-LIO2；A*路径规划；动态障碍物检测；路径跟踪控制</p>
+
+  <h2>ABSTRACT</h2>
+  <p>This project develops an autonomous navigation system for a FW-mid low-speed mobile robot in GPS-denied environments such as indoor spaces and underground parking lots. The system is implemented on a hybrid ROS1/ROS2 framework. The ROS2 navigation computer integrates Livox MID360 LiDAR and IMU input, FAST-LIO2 LiDAR-inertial odometry, PCD-map relocalization, 2D occupancy-grid A* planning, dynamic obstacle detection, path post-processing, PID/Pure Pursuit path tracking, and UDP velocity-command forwarding. The ROS1 vehicle computer receives UDP commands, applies safety limits, packs SocketCAN control frames, and parses chassis feedback.</p>
+  <p>The transform chain is organized as <code>map -> lidar -> body -> base_link</code>, where <code>base_link</code> denotes the ground-projected vehicle center and is used as the unified reference frame for planning and control. The planning layer overlays dynamic obstacle history points onto the static inflated costmap and triggers dynamic A* replanning. The control layer operates in FW-mid 4T4D mode, where only forward velocity <code>vx</code> and yaw rate <code>wz</code> are commanded, while lateral velocity <code>vy</code> is fixed to zero. Vehicle tests verify the complete closed loop from point-cloud perception and relocalization to path planning, dynamic avoidance, and CAN-based chassis execution.</p>
+  <p class="keywords">Keywords: autonomous navigation; ROS2; ROS1; LiDAR-inertial odometry; FAST-LIO2; A* path planning; dynamic obstacle detection; path tracking control</p>
+
+  <h2>一、引言</h2>
+  <p>低速自动驾驶小车在地下车库、楼宇通道、实验室与室内物流场景中具有典型应用需求。此类环境通常存在GPS信号不可用、视觉纹理重复、空间边界狭窄、临时障碍物频繁出现等特点，因此系统需要依靠三维激光雷达、IMU、点云地图与局部几何约束形成闭环导航能力。</p>
+  <p>本系统原型的开发目标为：在FW-mid四轮差速移动平台上，构建一套由雷达感知、FAST-LIO2里程计、点云重定位、栅格地图全局规划、动态障碍物检测、路径后处理与路径跟踪控制组成的完整分布式导航架构。系统运行时由ROS2侧完成定位、规划和速度生成，由ROS1侧完成底盘控制协议转换，从而适配已有车机软件栈与CAN硬件接口。</p>
+  <p>项目当前重点为4T4D工作模式下的低速自主导航闭环。该模式下，车辆控制指令不使用横向速度分量，控制器需要将横向路径误差转换为偏航角速度修正量，以<code>vx + wz</code>形式驱动车辆沿规划路径运动。</p>
+
+  <h2>二、系统架构与功能包划分</h2>
+
+  <h3>2.1 代码库总体结构</h3>
+  <p>项目根目录为<code>FW-mid_AutoCar_ROS</code>，其中<code>FW-mid_AutoCar_ROS2_v2</code>为导航计算端工作空间，<code>FW-mid_AutoCar_ROS1_v2</code>为车机控制端工作空间。ROS2工作空间包含C++定位建图模块、Python规划控制模块、ROS2接口定义、地图文件和顶层启动文件；ROS1工作空间包含UDP接收节点、SocketCAN驱动节点和对应launch文件。</p>
+
+  <table>
+    <tr>
+      <th>功能包</th>
+      <th>实现类型</th>
+      <th>主要职责</th>
+    </tr>
+    <tr>
+      <td><code>livox_ros_driver2</code></td>
+      <td>C++驱动</td>
+      <td>接入Livox MID360点云与IMU，发布<code>/livox/lidar</code>与<code>/livox/imu</code>。</td>
+    </tr>
+    <tr>
+      <td><code>fastlio2</code></td>
+      <td>C++雷达惯性里程计</td>
+      <td>执行点云与IMU时间同步、IMU预积分、点云去畸变、IESKF状态估计和局部点云地图维护。</td>
+    </tr>
+    <tr>
+      <td><code>localizer</code></td>
+      <td>C++点云重定位</td>
+      <td>通过<code>/relocalize</code>加载PCD地图，使用粗到细两阶段ICP估计<code>map -> lidar</code>变换。</td>
+    </tr>
+    <tr>
+      <td><code>global_planner</code></td>
+      <td>Python全局规划</td>
+      <td>读取二维栅格地图，构建静态膨胀costmap，叠加动态障碍物overlay，提供A*规划服务。</td>
+    </tr>
+    <tr>
+      <td><code>local_planner</code></td>
+      <td>Python局部规划协调</td>
+      <td>接收RViz目标点，调用A*服务，执行路径后处理、动态障碍物检测、动态重规划和控制循环。</td>
+    </tr>
+    <tr>
+      <td><code>controller</code></td>
+      <td>Python控制器</td>
+      <td>实现4T4D模式下的PID路径跟踪控制器与Pure Pursuit可切换控制器。</td>
+    </tr>
+    <tr>
+      <td><code>cmd_vel_bridge</code></td>
+      <td>Python速度桥接</td>
+      <td>订阅ROS2 <code>/cmd_vel</code>，限幅后转换为UDP JSON并发送到车机端。</td>
+    </tr>
+    <tr>
+      <td><code>fw_mid_ctrl</code></td>
+      <td>Python车载CAN控制</td>
+      <td>ROS1侧接收UDP控制字典，执行超时停车、速度限幅、CAN帧打包和底盘反馈解析。</td>
+    </tr>
+    <tr>
+      <td><code>common_utils</code></td>
+      <td>Python通用工具</td>
+      <td>提供角度归一化、坐标变换、速度限幅和二维点/位姿类型别名。</td>
+    </tr>
+    <tr>
+      <td><code>interface</code></td>
+      <td>ROS2自定义接口</td>
+      <td>定义<code>Relocalize</code>、<code>SaveMaps</code>、<code>RefineMap</code>、<code>SavePoses</code>、<code>IsValid</code>服务。</td>
+    </tr>
+    <tr>
+      <td><code>pcd2grid</code></td>
+      <td>PCD转栅格辅助</td>
+      <td>通过<code>pcl_ros</code>和<code>octomap_server</code>将优化PCD地图转换为二维<code>/map</code>。</td>
+    </tr>
+  </table>
+
+  <p>除上述核心包外，ROS2工作空间还包含<code>pgo</code>和<code>hba</code>两个地图维护模块。<code>pgo</code>基于关键帧、ICP回环检测与GTSAM iSAM2执行位姿图优化；<code>hba</code>基于分层BA执行离线地图一致性优化，并生成可用于重定位与二维栅格转换的PCD地图。</p>
+
+  <h3>2.2 坐标系与TF树</h3>
+  <p>系统关键坐标系定义为<code>map -> lidar -> body -> base_link</code>。其中，<code>map</code>为全局地图坐标系，二维栅格地图、A*路径、RViz目标点和动态障碍物overlay均在该坐标系下表达；<code>lidar</code>为FAST-LIO2局部世界系，由FAST-LIO2作为里程计世界坐标系发布；<code>body</code>为FAST-LIO2估计的运动体坐标系；<code>base_link</code>为车体地面投影中心，用作规划与控制参考点。</p>
+  <p>车辆实测外参为：雷达/IMU相对车体投影中心的位移为<code>x = 0.37 m</code>、<code>y = 0.00 m</code>、<code>z = 0.78 m</code>，绕Y轴俯仰角为<code>pitch = +45°</code>。由于FAST-LIO2已经发布<code>lidar -> body</code>，为了保持TF树单父节点结构，<code>local_planner.launch.py</code>发布逆变换<code>body -> base_link</code>，位移约为<code>(0.28991, 0.0, -0.81317) m</code>，旋转为<code>pitch = -45°</code>。该设计使规划起点从车体中心生成，而非从雷达或IMU安装点生成。</p>
+
+  <pre>map
+ └── lidar              FAST-LIO2局部世界系，经localizer与map对齐
+      └── body          FAST-LIO2运动体坐标系
+           └── base_link 车体地面投影中心，规划与控制参考点</pre>
+
+  <h2>三、系统核心流程设计</h2>
+
+  <h3>3.1 系统总体数据流与控制链路</h3>
+  <p>系统运行时，感知数据由Livox MID360进入ROS2导航端，经过里程计、重定位、规划、局部避障和控制器生成<code>/cmd_vel</code>；随后速度桥接节点将标准Twist消息转换为底盘控制JSON，通过UDP发送至ROS1车机端；车机端将命令字典转换为FW-mid扩展CAN帧并周期性发送至<code>can0</code>。</p>
+
+  <pre>[Livox MID360]
+      |
+      v
+[livox_ros_driver2] -- /livox/lidar, /livox/imu
+      |
+      v
+[fastlio2] -- /fastlio2/body_cloud, /fastlio2/lio_odom, TF: lidar -> body
+      |
+      v
+[localizer] -- ICP relocalization, TF: map -> lidar
+      |
+      v
+[global_planner] -- /astar_planner_node/get_plan, static + dynamic costmap
+      |
+      v
+[local_planner] -- path post-processing, obstacle state machine, controller
+      |
+      v
+[/cmd_vel]
+      |
+      v
+[cmd_vel_bridge] -- UDP JSON {"gear","vx","vy","wz"}
+      |
+      v
+[ROS1 fw_mid_ctrl] -- /fw_mid/command_dict -> SocketCAN can0
+      |
+      v
+[FW-mid chassis]</pre>
+
+  <h3>3.2 建图与地图维护流程</h3>
+  <p>建图流程以Livox CustomMsg和IMU为输入。<code>fastlio2</code>节点将CustomMsg转换为PCL点云，并将点云时间戳与IMU缓存对齐。<code>MapBuilder</code>首先执行IMU初始化，获得重力方向、陀螺零偏和初始协方差；随后进入地图初始化阶段，将首帧点云变换至世界系并构建初始ikd-tree地图；进入MAPPING状态后，系统执行IMU预测、点云去畸变、平面残差构造、IESKF迭代更新和增量地图插入。</p>
+  <p>地图维护侧通过<code>pgo</code>保存关键帧点云和位姿，可输出<code>map.pcd</code>、<code>poses.txt</code>与<code>patches/</code>。若需要提高地图一致性，则通过<code>hba</code>读取patches和poses，执行分层BA优化并发布优化后的全局点云。最终通过<code>pcd2grid</code>调用<code>pcl_ros/pcd_to_pointcloud</code>和<code>octomap_server</code>，将PCD地图投影为二维占据栅格，再由<code>map_saver_cli</code>保存为<code>map_2d.yaml</code>和<code>map_2d.pgm</code>。</p>
+
+  <pre>[Livox CustomMsg + IMU]
+      |
+      v
+[livox2PCL] -> [按点时间curvature排序]
+      |
+      v
+[IMU Buffer + LiDAR Buffer同步]
+      |
+      v
+[MapBuilder::process]
+      |
+      +--> IMU_INIT: 统计IMU均值、初始化重力与零偏
+      |
+      +--> MAP_INIT: 首帧点云转换至world/lidar并建立ikd-tree
+      |
+      +--> MAPPING: IMU预测 -> 点云去畸变 -> 平面约束 -> IESKF更新 -> 增量地图插入
+      |
+      v
+[/fastlio2/body_cloud, /fastlio2/world_cloud, /fastlio2/lio_odom]
+      |
+      v
+[pgo/save_maps] -> map.pcd + poses.txt + patches/
+      |
+      v
+[hba/refine_map] -> 分层BA优化地图一致性
+      |
+      v
+[pcd2grid + octomap_server] -> /map
+      |
+      v
+[map_saver_cli] -> map_2d.yaml + map_2d.pgm</pre>
+
+  <h3>3.3 重定位与路径规划控制流程</h3>
+  <p>重定位阶段通过<code>/relocalize</code>服务加载PCD地图，并由请求参数给出<code>x,y,z,yaw,pitch,roll</code>初始位姿。<code>localizer</code>使用粗分辨率点云执行快速ICP，再使用精细分辨率点云执行二次ICP。配准成功后，根据当前FAST-LIO局部位姿计算<code>map -> lidar</code>偏移并周期性广播TF。</p>
+  <p>运行期规划控制闭环由RViz发布<code>/goal_pose</code>触发。<code>local_planner</code>读取<code>map -> base_link</code>位姿作为规划起点，调用<code>/astar_planner_node/get_plan</code>获得全局路径，并对路径执行shortcut、重采样、梯度平滑、碰撞检查和中心差分航向角生成。动态障碍物由<code>/fastlio2/body_cloud</code>转换至<code>base_link</code>，进行空间裁剪、地面过滤、降采样、聚类与静态地图过滤。当障碍物在前方区域连续稳定检测达到3帧后，系统将动态点转换至<code>map</code>坐标系并以0.5m半径圆形包络写入全局costmap，触发动态A*重规划。</p>
+
+  <pre>[/relocalize]
+      |
+      v
+[加载PCD地图 + 初始位姿]
+      |
+      v
+[粗ICP rough] -> [精ICP refine]
+      |
+      v
+[计算 map -> lidar 偏移并广播TF]
+
+[RViz /goal_pose]
+      |
+      v
+[读取 map -> base_link，构造A*起点]
+      |
+      v
+[global_planner A*]
+      |
+      v
+[Shortcut -> Resample(ds=0.10m) -> Gradient Smoothing -> Collision Check -> Center Diff Yaw]
+      |
+      v
+[PID/Pure Pursuit 4T4D path tracking]
+
+[/fastlio2/body_cloud]
+      |
+      v
+[body -> base_link TF]
+      |
+      v
+[x/y/z裁剪 + 地面过滤(z <= 0.08m) + 降采样 + 聚类 + 静态地图过滤]
+      |
+      v
+[连续稳定检测3帧]
+      |
+      v
+[动态点转换至map，0.5m圆形overlay，cost=100]
+      |
+      v
+[动态A*重规划]
+      |
+      +--> 重规划等待期：vx <= 0.08m/s, |wz| <= 0.12rad/s
+      |
+      +--> center_envelope急停：中心包络半径0.45m</pre>
+
+  <h2>四、核心算法实现内理与技术细节</h2>
+
+  <h3>4.1 FAST-LIO2状态估计与局部点云地图</h3>
+  <p><code>fastlio2</code>的核心状态机位于<code>MapBuilder::process</code>。状态<code>IMU_INIT</code>用于积累一定数量IMU数据并初始化重力、陀螺偏置、外参与协方差；状态<code>MAP_INIT</code>将首帧点云由雷达系转换至世界系并构建ikd-tree；状态<code>MAPPING</code>调用<code>LidarProcessor::process</code>执行点云滤波、局部地图裁剪、IESKF更新和增量点云插入。</p>
+  <p>IMU处理器在每帧点云时间范围内执行预测，并利用每个点的相对时间完成运动补偿。激光处理器对当前点云进行体素降采样，并在ikd-tree中搜索近邻点，通过平面拟合建立点到平面残差。IESKF使用该残差构造Hessian与梯度项，迭代更新旋转、位置、外参、速度、陀螺偏置和加速度计偏置。当前配置中<code>esti_il = false</code>，因此外参保持固定。</p>
+
+  <h3>4.2 路径后处理流水线</h3>
+  <p>A*规划器返回的路径仅包含离散二维点。直接跟踪原始折线会造成局部折角大、目标点跳变和控制指令不连续。因此<code>local_planner/path_processing.py</code>对原始路径执行五步后处理。</p>
+
+  <ol>
+    <li><strong>Shortcut。</strong>在路径点之间执行射线碰撞检查，若两点间线段不穿越障碍，则删除中间冗余折线点。碰撞采样间隔由<code>path_collision_check_step = 0.05m</code>控制。</li>
+    <li><strong>Resample。</strong>按照固定距离对路径进行均匀重采样，默认<code>ds = 0.10m</code>，用于降低目标点选择的离散跳变。</li>
+    <li><strong>Gradient Smoothing。</strong>对中间路径点执行梯度平滑，数据保持权重为<code>0.20</code>，平滑权重为<code>0.35</code>，最大迭代次数为<code>80</code>，收敛阈值为<code>1e-4</code>。每次更新候选点时均检查相邻线段是否碰撞。</li>
+    <li><strong>Collision Check。</strong>平滑结束后对整条路径再次执行碰撞检测。若平滑路径穿越障碍，则回退至平滑前路径。</li>
+    <li><strong>Center Diff Yaw。</strong>在最终<code>x/y</code>几何路径上计算航向角。首点使用前向差分，末点使用后向差分，中间点使用中心差分。该顺序保证先优化路径几何形状，再计算航向角。</li>
+  </ol>
+
+  <h3>4.3 动态障碍物检测与动态A*重规划</h3>
+  <p>动态障碍物层订阅<code>/fastlio2/body_cloud</code>。由于规划和控制参考系为<code>base_link</code>，该层首先通过TF将点云从<code>body</code>转换至<code>base_link</code>。随后进行范围裁剪：<code>x</code>方向默认保留<code>-0.3m</code>至<code>3.0m</code>，<code>|y|</code>方向默认保留<code>1.5m</code>以内，<code>z</code>方向保留<code>-0.3m</code>至<code>1.0m</code>。地面过滤启用时，低于<code>z = 0.08m</code>的点不参与动态障碍检测。</p>
+  <p>局部规划主循环进一步筛选前方动态障碍物，检测区域为<code>x > 0.0m</code>、<code>x <= 2.0m</code>、<code>|y| <= 0.7m</code>。系统通过静态地图邻域查询剔除已经由地图解释的固定结构，再对剩余点进行基于距离的聚类。当最大聚类点数不少于5，且障碍中心在<code>0.25m</code>范围内连续稳定出现3帧后，系统确认进入动态避障逻辑。</p>
+  <p>动态障碍物点转换到<code>map</code>坐标系后写入历史窗口，窗口长度为3s，发布分辨率为0.10m。全局规划器接收<code>/local_planner/dynamic_obstacle_points</code>后，在静态costmap副本上以<code>dynamic_inflation_radius = 0.5m</code>绘制圆形占据区域，代价值设为100。A*扩展邻居时拒绝代价值大于50的栅格，因此该overlay直接形成不可通行区域。若障碍物过近，即<code>obs_min_x <= 0.50m</code>，系统进入等待状态并发布零速度。若障碍物在0.5m以外且已确认稳定，则触发动态A*重规划；重规划期间可沿旧路径低速继续跟踪，限速为<code>vx <= 0.08m/s</code>、<code>|wz| <= 0.12rad/s</code>。</p>
+
+  <h3>4.4 4T4D运动学控制解耦</h3>
+  <p>FW-mid当前固定使用4T4D模式，控制命令仅使用前向速度<code>vx</code>和偏航角速度<code>wz</code>，横向速度<code>vy</code>固定为0。该约束要求控制器不能直接通过横向速度修正横向误差，而必须将横向误差转换为角速度修正量。</p>
+  <p>默认PID控制器首先将目标点误差由地图坐标系转换至车体坐标系：</p>
+
+  <pre>x_body = cos(yaw) * dx + sin(yaw) * dy
+y_body = -sin(yaw) * dx + cos(yaw) * dy</pre>
+
+  <p>其中<code>x_body</code>表示目标点在车体前向上的误差，用于生成<code>vx</code>；<code>y_body</code>表示目标点横向偏差，通过<code>atan2(y_body, max(0.05, x_body))</code>构造横向角误差。控制器同时读取路径点自带的<code>target.yaw</code>，计算路径航向误差，并将二者按权重组合：</p>
+
+  <pre>lateral_error = atan2(y_body, max(0.05, x_body))
+heading_error = normalize_angle(target_yaw - robot_yaw)
+yaw_error = heading_error + pid_kp_lateral * lateral_error</pre>
+
+  <p>前向速度由<code>x_body</code>方向误差的PID项生成，角速度由<code>yaw_error</code>的PID项生成。接近终点时，系统按剩余距离降低前向速度；当<code>|yaw_error|</code>超过<code>pid_stop_rotate_yaw</code>时，前向速度置零，使车辆优先完成原地转向。控制器还通过限加速度机制约束速度变化量，避免路径切换、避障重规划和起停过程中的速度突变。</p>
+
+  <h3>4.5 Pure Pursuit可切换控制器</h3>
+  <p>Pure Pursuit控制器作为可切换方案保留。该控制器同样在4T4D约束下工作，输出为<code>vx, 0.0, wz</code>。其核心几何量为前瞻目标点在车体坐标系下的位置，令<code>Ld^2 = x_body^2 + y_body^2</code>，曲率计算为：</p>
+
+  <pre>curvature = 2.0 * y_body / Ld^2
+wz = vx * curvature + pp_heading_gain * heading_error</pre>
+
+  <p>前向速度由<code>x_body</code>生成，并受最大速度、终点逼近距离、曲率减速和障碍物速度因子约束。若目标点相对车体方向偏差过大，则将<code>vx</code>置零以优先旋转。该方案适合平滑路径条件下的几何跟踪，PID方案则在当前系统中作为默认控制器使用。</p>
+
+  <h3>4.6 ROS2至ROS1底盘通讯</h3>
+  <p><code>cmd_vel_bridge</code>订阅ROS2标准<code>geometry_msgs/Twist</code>消息，将<code>linear.x</code>映射为<code>vx</code>，将<code>linear.y</code>映射为<code>vy</code>，将<code>angular.z</code>由弧度每秒转换为角度每秒并映射为<code>wz</code>。当前launch中<code>max_vy = 0.0</code>，因此桥接层进一步保证横向速度不下发。</p>
+  <p>车机端<code>socket_receiver_node.py</code>监听UDP端口9999，校验发送方IP后将JSON命令发布至<code>/fw_mid/command_dict</code>。<code>can_driver_node.py</code>以20Hz周期发送控制帧，若超过<code>cmd_timeout = 0.5s</code>未收到新指令，则发送停车命令。CAN控制帧使用扩展ID<code>0x18C4D1D0</code>，其中<code>vx</code>和<code>vy</code>按<code>0.001m/s/bit</code>量化，<code>wz</code>按<code>0.01deg/s/bit</code>量化，并加入4位alive counter与BCC异或校验。</p>
+
+  <h2>五、技术总结与后续优化方向</h2>
+
+  <h3>5.1 技术总结</h3>
+  <p>本项目形成了面向FW-mid小车的全链路自主导航实现。系统在ROS2侧完成Livox MID360点云与IMU接入、FAST-LIO2激光惯性里程计、PCD地图重定位、二维A*规划、动态障碍物检测、路径后处理和4T4D路径跟踪控制；在ROS1侧完成UDP命令接收、CAN控制帧封装、超时停车和底盘反馈解析。工程中显式将<code>base_link</code>设置为规划和控制参考点，避免传感器安装点与车体控制点不一致导致的路径起点偏差。</p>
+  <p>地下车库运行流程中，系统支持先建图、再PGO保存地图、HBA优化地图、PCD转二维栅格、重定位加载PCD、RViz下发目标点和底盘执行控制的完整闭环。当前控制参数采用低速限幅配置，适合第一阶段实车联调和低速导航验证。</p>
+
+  <h3>5.2 后续优化方向</h3>
+  <ol>
+    <li>将动态障碍物overlay由点级圆形叠加升级为聚类轮廓、凸包或椭圆包络，以减少稀疏点造成的过度膨胀。</li>
+    <li>在局部规划层增加短时轨迹碰撞预测，基于当前速度指令与车辆几何尺寸预测未来数秒内的占据区域。</li>
+    <li>将路径平滑参数按静态全局路径和动态避障路径分开配置，使避障路径在狭窄区域保留更高的障碍约束强度。</li>
+    <li>为PID控制引入基于速度的动态前瞻距离机制，例如<code>Ld = Ld_min + k * vx</code>，降低低速转弯和高速直线段对同一前瞻距离的依赖。</li>
+    <li>为移动障碍物引入速度估计与占据轨迹预测，将当前静态历史点overlay扩展为时间相关的预测占据区域。</li>
+  </ol>
+
+  <h2>六、附录与参考文献</h2>
+
+  <h3>6.1 核心实现代码摘录</h3>
+  <p class="no-indent"><strong>摘录一：FAST-LIO2 MapBuilder状态机。</strong></p>
+  <pre>void MapBuilder::process(SyncPackage &package)
+{
+    if (m_status == BuilderStatus::IMU_INIT)
+    {
+        if (m_imu_processor->initialize(package))
+            m_status = BuilderStatus::MAP_INIT;
+        return;
+    }
+
+    m_imu_processor->undistort(package);
+
+    if (m_status == BuilderStatus::MAP_INIT)
+    {
+        CloudType::Ptr cloud_world =
+            LidarProcessor::transformCloud(
+                package.cloud,
+                m_lidar_processor->r_wl(),
+                m_lidar_processor->t_wl());
+        m_lidar_processor->initCloudMap(cloud_world->points);
+        m_status = BuilderStatus::MAPPING;
+        return;
+    }
+
+    m_lidar_processor->process(package);
+}</pre>
+
+  <p class="no-indent"><strong>摘录二：4T4D PID误差解耦控制。</strong></p>
+  <pre>x_body = math.cos(yaw) * dx + math.sin(yaw) * dy
+y_body = -math.sin(yaw) * dx + math.cos(yaw) * dy
+
+x_error = max(0.0, x_body)
+lateral_error = math.atan2(y_body, max(0.05, x_body))
+heading_error = normalize_angle(target_yaw - yaw)
+yaw_error = heading_error + self.kp_lateral * lateral_error
+yaw_error = normalize_angle(yaw_error)
+
+wz = (
+    self.kp_yaw * yaw_error +
+    self.ki_yaw * self.yaw_integral +
+    self.kd_yaw * yaw_derivative
+)
+vx = (
+    self.k_v * x_error +
+    self.ki_v * self.x_integral +
+    self.kd_v * x_derivative
+)
+
+return vx, 0.0, wz</pre>
+
+  <p class="no-indent"><strong>摘录三：路径后处理流水线。</strong></p>
+  <pre>if enable_shortcut and is_occupied is not None:
+    points = shortcut_path(points, is_occupied, collision_check_step)
+
+points = resample_path(points, resample_ds)
+
+if enable_smoothing and is_occupied is not None:
+    points = smooth_path_gradient(
+        points,
+        is_occupied,
+        collision_check_step,
+        smooth_weight_data,
+        smooth_weight_smooth,
+        smooth_max_iter,
+        smooth_tolerance,
+    )
+    points = resample_path(points, resample_ds)
+
+return compute_center_diff_yaw(points)</pre>
+
+  <h3>6.2 参考文献</h3>
+  <ol>
+    <li>Xu W., Cai Y., He D., Lin J., Zhang F. FAST-LIO2: Fast Direct LiDAR-Inertial Odometry. IEEE Transactions on Robotics, 2022.</li>
+    <li>Zhang J., Singh S. LOAM: Lidar Odometry and Mapping in Real-time. Robotics: Science and Systems, 2014.</li>
+    <li>Koenig N., Howard A. Design and Use Paradigms for Gazebo, an Open-Source Multi-Robot Simulator. IEEE/RSJ International Conference on Intelligent Robots and Systems, 2004.</li>
+    <li>Quigley M., Conley K., Gerkey B., et al. ROS: an open-source Robot Operating System. ICRA Workshop on Open Source Software, 2009.</li>
+    <li>Macenski S., Foote T., Gerkey B., Lalancette C., Woodall W. Robot Operating System 2: Design, architecture, and uses in the wild. Science Robotics, 2022.</li>
+    <li>Kaess M., Johannsson H., Roberts R., Ila V., Leonard J. J., Dellaert F. iSAM2: Incremental smoothing and mapping using the Bayes tree. The International Journal of Robotics Research, 2012.</li>
+    <li>Hart P. E., Nilsson N. J., Raphael B. A Formal Basis for the Heuristic Determination of Minimum Cost Paths. IEEE Transactions on Systems Science and Cybernetics, 1968.</li>
+    <li>Coulter R. C. Implementation of the Pure Pursuit Path Tracking Algorithm. Carnegie Mellon University Robotics Institute, 1992.</li>
+    <li>Livox Technology. Livox ROS Driver 2 Technical Documentation.</li>
+    <li>Open Robotics. ROS 2 Humble Documentation.</li>
+  </ol>
+</body>
+</html>
